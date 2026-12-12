@@ -244,7 +244,7 @@ if(key=='pick'){B(7,4,6,7,'y');B(4,7,12,9,'w');R(8,10,4,3,'p')}else{B(5,9,10,7,'
 
 </script>
 <script>
-let zoom=0,tour,boost=0,charge=0,velocity=0,steering=0,rank=4,trial=false,oldRide=0,roadTime=0,travel=0,foes=[],finger=null
+let sideSpeed=0,follow=0,drift=0,kick=0,turnAt=()=>0,zoom=0,tour,boost=0,charge=0,velocity=0,steering=0,rank=4,trial=false,oldRide=0,roadTime=0,travel=0,foes=[],finger=null
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
 function circuit(){
 const V=T.Vector3,group=()=>new T.Group(),world=new T.Scene(),camera=new T.PerspectiveCamera(61,1,.08,195)
@@ -277,11 +277,11 @@ void main(){
 vec2 p=clip.xy/clip.w*.5+.5;float a=abs(st.x),d=st.y;
 float grit=h(floor(st*62.))-.5;
 float wave=h(floor(st*vec2(13.,76.)))-.5;
-vec2 r=vec2(p.x,1.-p.y)+vec2(grit*.003,wave*.007+grit*.007)*(1.-wet*.52);
+vec2 r=vec2(p.x,1.-p.y)+vec2(grit*.003,wave*.004+grit*.0025)*(1.-wet*.52);
 vec4 sky=texture2D(refl,r);
 vec3 mirrorColor=sky.rgb+(1.-sky.a)*vec3(.47,.57,.94);
-float gloss=.245+wet*.16+.14*smoothstep(0.,.56,p.y);
-vec3 base=vec3(.079,.071,.144)*(.93+.16*grit-.24*pow(a/6.,3.));
+float gloss=.158+wet*.199+.083*smoothstep(0.,.56,p.y);
+vec3 base=vec3(.062,.053,.115)*(.93+.16*grit-.24*pow(a/6.,3.));
 base+=vec3(.05,.063,.115)*smoothstep(5.18,5.25,a);
 base=mix(base,mirrorColor,gloss);
 float aa=min(.09,fwidth(a));
@@ -338,8 +338,9 @@ c.fillStyle=i%2?'#fffcea90':'#22234499';c.fillRect(x,y,32,i%3?4:9);c.fillRect(x,
 c.fillStyle='#ffffff22';c.beginPath();c.moveTo(0,70);c.lineTo(w,350);c.lineTo(w,450);c.lineTo(0,165);c.fill()})
 mats['glass'+i]=new T.MeshLambertMaterial({map,emissiveMap:map,emissive:0xffffff,emissiveIntensity:.32})}
 let floor=new T.Mesh(new T.PlaneGeometry(600,600),new T.MeshBasicMaterial({color:0x696995}));floor.rotation.x=-Math.PI/2;floor.position.y=-.25;world.add(floor)
+turnAt=d=>frame(d).r.dot(frame(d+9).v)
 let lanes=360,stepLen=len/lanes
-let lowBall=new T.SphereGeometry(.5,9,7)
+let lowBall=new T.SphereGeometry(.5,12,8)
 let route=Array.from({length:lanes},(_,i)=>frame(i*stepLen))
 function decorate(i){
 let f=route[i],K=stepLen+.065
@@ -352,7 +353,7 @@ obj(cube,i%4<2?'#fc4368':'#fff4e4',X(5.94),.36,.45,.74,K)
 obj(cube,navy,X(5.95),.8,.48,.21,K)
 obj(cube,i%8<4?'ice':'snow',X(5.69),.78,.05,.076,K)
 obj(cube,'#aca1ba',X(9.8),.03,7.4,.36,K*1.14)
-if(i%6===0&&Math.abs(turn)>.099&&Math.sign(turn)===-side){
+if(i%9===0&&Math.abs(turn)>.105&&Math.sign(turn)===-side){
 obj(tube,navy,X(6.42),1.45,.13,2.9,.13)
 obj(panel,'turn'+Math.sign(turn),X(6.37),2.15,3.64,1.4,1,0,face*.56)}
 if(i%12===4){
@@ -365,20 +366,24 @@ if(i%5===0){
 let bloom=(i>50&&i<131)||(i>241&&i<305),tall=2.95+rand()*1.41
 obj(tube,'#674052',X(8.18),1.65,.41,2.93,.41)
 obj(cube,'#f5deb2',X(8.18),.48,1.97,.72,2.05)
-obj(lowBall,bloom?'#ee79a0':pine,X(8.18),tall,3.47,3.26,3.64)
+obj(lowBall,bloom?'#ee79a0':pine,X(8.18),tall,3.94,3.58,3.79)
 obj(lowBall,bloom?'#ffb2cc':'#66cf84',X(8.16),tall+.97,3.16,2.68,3.12)
 obj(lowBall,bloom?'#ffc7da':'#8bdd81',X(7.62),tall+.36,1.95,1.93,2.31,1.15)}
 if(i%6===0){
 let n=Math.floor(rand()*8),j=Math.floor(rand()*7),w=K*5.74,wall=['#ffe6cf','#ffe7ad','#bed2ff','#fff4e8'][i/6%4]
-let H=9+rand()*24
+let H=(i>52&&i<125&&side===1||i>236&&i<315&&side===-1)?3+rand()*3:6+rand()*23
 obj(cube,'glass'+j,X(16.8),H*.5+3,9.2,H,w)
 obj(cube,wall,X(16.8),H+3,9.48,.49,w+.25)
+if(i%24===0){obj(tube,navy,X(16.8),H+6,.23,6,.23);obj(ball,'hot',X(16.8),H+9,.65,.65,.65)}
+if(j%2===0){for(let offset of [-.45,.45])obj(cube,wall,X(12.23),H/2+3,.49,H,.34,w*offset)}
 obj(cube,navy,X(16.8),H+3.54,5,1.4,w*.7)
 obj(cube,wall,X(15.16),2.97,8,5.79,w)
 obj(cube,'#324878',X(11.09),1.88,.34,3.01,w*.93)
 for(let k=-2;k<=2;k++)obj(cube,'#fff4db',X(10.86),1.88,.12,3.17,.133,k*w*.176)
 obj(panel,'shop'+n,X(10.74),4.72,w*.97,2,1,0,face)
 obj(cube,swatches[n],X(10.51),3.54,1.44,.25,w)
+if(i%18===6)for(let k=-3;k<=3;k++)obj(cube,'snow',X(10.46),3.54,1.59,.28,w/14,k*w/7)
+for(let k=-1;k<=1;k++){obj(cube,'lamp',X(10.88),2.94,.089,.12,w*.21,k*w*.29);obj(cube,swatches[n],X(10.865),1.19,.09,.19,w*.263,k*w*.29)}
 obj(cube,'lamp',X(9.78),3.48,.064,.114,w)
 if(i%18===0){
 obj(panel,'shop'+n,X(10.63),8.84,4.8,1.39,1,0,face*.54,Math.PI/2)
@@ -407,7 +412,19 @@ for(let i=0;i<lanes;i++)decorate(i)
 for(let i=0;i<90;i++){
 let a=i*.06981,h=18+rand()*52
 put(null,cube,'glass'+i%7,68+Math.cos(a)*181,h/2,Math.sin(a)*188,14,h,14)}
-for(let {shape,mat,arr} of batch.values()){let mesh=new T.InstancedMesh(shape,mat,arr.length);arr.forEach((matrix,i)=>mesh.setMatrixAt(i,matrix));world.add(mesh)}
+let staticSets=[]
+for(let {shape,mat,arr} of batch.values()){
+let mesh=new T.InstancedMesh(shape,mat,arr.length);mesh.frustumCulled=false
+mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);world.add(mesh);staticSets.push({mesh,arr})}
+let sector=-1
+function limitBuildings(d){
+let k=Math.floor(d/14);if(k===sector)return;sector=k
+let center=frame(14*k+7).o
+for(let {mesh,arr} of staticSets){
+let n=0
+for(let mat of arr){let m=mat.elements
+if((m[12]-center.x)**2+(m[14]-center.z)**2<143**2)mesh.setMatrixAt(n++,mat)}
+mesh.count=n;mesh.visible=n>0;mesh.instanceMatrix.needsUpdate=true}}
 const shadow=new T.MeshBasicMaterial({color:0x201632,transparent:true,opacity:.34,depthWrite:false})
 function shade(g,w,l){let sh=new T.Mesh(ball,shadow);sh.position.y=.07;sh.scale.set(w,.04,l);g.add(sh)}
 const fur=['#e8a365','#fa9b25','#473838','#bcbcc4'],milk=['#fff7f2','#fff7ec','#f0a468','#d9d8de'],collars=['#ea485b','#009b99','#ff762e','#926add']
@@ -669,7 +686,7 @@ return function(){
 if(mode==='home'){present();return}
 if(lastKind!==data.dog){for(let p of others)world.remove(p.g);others=[3,5,7].map((l,i)=>pilot(l,[red,blue,green][i],(data.dog+i+1)%4));lastKind=data.dog}
 if(!player||player.l!==runLevel||player.kind!==data.dog){if(player)world.remove(player.g);player=pilot(runLevel,levels[runLevel].color,data.dog)}
-let d=travel+4,f=frame(d),bend=clamp((lane-x)*.94+steering*.35,-1,1)
+let d=travel+4,f=frame(d),bend=clamp((lane-x)*.27+steering*.51,-1,1)
 pose(player,d,x*3.15,bend)
 others.forEach((p,i)=>{let gap=foes[i]-travel;p.g.visible=intro<=.26&&gap>-1&&gap<92;p.g.scale.setScalar(.49);if(p.g.visible){let drift=Math.sin(foes[i]*.05+i*2);pose(p,d+gap,[-3.8,3.8,-1.35][i]+drift*.71,drift*.29)}})
 Object.values(targets).forEach(g=>g.visible=false)
@@ -678,26 +695,26 @@ let g=targets[key],fr=frame(d+(row.z-5.43)*1.83);g.visible=true;g.position.copy(
 let ratio=W/H,camD=Math.max(8.6,4.67/ratio),q=T.MathUtils.smoothstep(intro,.01,1.18)
 let turn=f.r.dot(frame(d+9).v)
 let cur=clamp(turn*2.7,-1,1)
-let heading=frame(d+7).v
-let lateral=x*2.33
+let heading=frame(d+7.7).v
+let lateral=follow*2.66
 let Hcam=camD*.432+.15
 camera.position.copy(f.at(lateral,Hcam)).addScaledVector(heading,-camD)
-let aim=f.at(x*1.11,1.21).addScaledVector(heading,6.82)
+let aim=f.at(x*1.38,1.21).addScaledVector(heading,6.82)
 camera.lookAt(aim)
 $('drive').className=q>0?'launch':''
 fillLight.intensity=.47+.94*q;fillLight.position.copy(f.v).multiplyScalar(4*q-2).add(new V(1,2,0))
 let rideScale=.49+.51*q
 player.g.scale.setScalar(rideScale)
-player.body.rotation.z-=cur*.25*(1-q)
-player.body.rotation.y-=cur*.115
+player.body.rotation.z-=cur*(.235+.135*drift)*(1-q)
+player.body.rotation.y-=cur*(.115+.24*drift)
 if(q>0){
 let theta=q*Math.PI,dist=camD*(1-q)+Math.max(8.72,3.97/ratio)*q
 camera.position.copy(f.at(5.23*Math.sin(theta),2.29*q+Hcam*(1-q))).addScaledVector(f.v,-dist*Math.cos(theta))
 camera.lookAt(f.at(0,1.21+.905*q).addScaledVector(f.v,6.82*(1-q)**4))}
 camera.rotateZ((cur*.048+bend*.035)*(1-q))
 camera.aspect=ratio;camera.fov=58+zoom*9-5*q;camera.updateProjectionMatrix()
-streaks.forEach((g,i)=>{g.visible=boost>0&&!stun;g.position.copy(f.at(x*3.15+(i?1:-1)*.19)).addScaledVector(f.v,-1.66);g.rotation.y=f.yaw;g.scale.z=1+.18*Math.sin(t*64)})
-drawMap(d)
+streaks.forEach((g,i)=>{g.visible=(boost>0||kick>0||drift>.12)&&!stun;g.position.copy(f.at(x*3.15+(i?1:-1)*.19)).addScaledVector(f.v,-1.66);g.rotation.y=f.yaw;g.scale.z=(boost||kick?1:drift*.5)+.12*Math.sin(t*64);g.position.addScaledVector(f.v,.95*(1-g.scale.z));g.children[0].material=drift>=1?mats.lemon:mats.ice})
+drawMap(d);limitBuildings(d)
 world.fog.color.set(weather?'#adbedf':'#ffdbe0')
 road.uniforms.wet.value=weather===1?1:0
 if(mirror.width!==Math.round(410*ratio))mirror.setSize(Math.round(410*ratio),410)
@@ -725,7 +742,7 @@ for(let k in art){tex[k]=new T.CanvasTexture(art[k]);tex[k].magFilter=tex[k].min
 gl=new T.WebGLRenderer({canvas:$('world'),alpha:true,antialias:true});resize();tour=circuit()
 }catch(e){console.warn(e);gl=null;$('world').style.display='none'}}
 function resize(){
-W=$('game').clientWidth;H=$('game').clientHeight;ratio=Math.min(devicePixelRatio,2);$('game').style.setProperty('--cw',W/100+'px');$('game').style.setProperty('--ch',H/100+'px');Y=H*.32;F=.78*H;scale=W/H/1.316
+W=$('game').clientWidth;H=$('game').clientHeight;ratio=Math.min(devicePixelRatio,1.7);$('game').style.setProperty('--cw',W/100+'px');$('game').style.setProperty('--ch',H/100+'px');Y=H*.32;F=.78*H;scale=W/H/1.316
 for(let id of ['sky','front']){let a=$(id);a.width=W*ratio;a.height=H*ratio;a.getContext('2d').setTransform(ratio,0,0,ratio,0,0)}
 if(gl){gl.setPixelRatio(ratio);gl.setSize(W,H,false);cam.aspect=W/H;cam.fov=360/Math.PI*Math.atan(H/2/F);cam.setViewOffset(W,H,0,H/2-Y,W,H)}
 }
@@ -753,7 +770,7 @@ c=$('sky').getContext('2d');c.clearRect(0,0,W,H)
 let sky=c.createLinearGradient(0,0,0,H*.34);sky.addColorStop(0,weather?'#7993b1':'#4994f8');sky.addColorStop(.7,weather?'#c5d4ea':'#bddfff');sky.addColorStop(1,'#ffcfc5');c.fillStyle=sky;c.fillRect(0,0,W,H)
 for(let i=0;i<7;i++){let u=((i*.31+t*.01)%1.4-.2)*W,v=(.095+i%3*.047)*H;oval(u,v,W*.14,14,'#ffffff99');oval(u+10,v-10,24,17,'#ffffff99')}
 tour();c=$('front').getContext('2d');c.clearRect(0,0,W,H)
-if(boost>0){c.strokeStyle='#fff9aecc';c.lineWidth=3;for(let i=0;i<24;i++){let a=i*Math.PI/12,z=.39+(i*.217+t*2)% .34;c.beginPath();c.moveTo(W*(.5+Math.cos(a)*z),H*(.5+Math.sin(a)*z));c.lineTo(W*(.5+Math.cos(a)*(z+.14)),H*(.5+Math.sin(a)*(z+.14)));c.stroke()}}
+if(boost>0||kick>0){c.strokeStyle='#fff9aecc';c.lineWidth=3;for(let i=0;i<24;i++){let a=i*Math.PI/12,z=.39+(i*.217+t*2)% .34;c.beginPath();c.moveTo(W*(.5+Math.cos(a)*z),H*(.5+Math.sin(a)*z));c.lineTo(W*(.5+Math.cos(a)*(z+.14)),H*(.5+Math.sin(a)*(z+.14)));c.stroke()}}
 }else{
 $('sky').getContext('2d').imageSmoothingEnabled=false;$('front').getContext('2d').imageSmoothingEnabled=false
 used=0;c=$('sky').getContext('2d');c.clearRect(0,0,W,H)
@@ -801,7 +818,7 @@ $('hint').textContent=next&&data.cash>=next.cost?'차고에서 '+next.name+' 구
 if(!next)$('hint').textContent='모든 탈것 수집 완료 · 최고 일급에 도전!'
 return}
 $('raceHud').innerHTML='<b>'+rank+'</b> / 4'+(trial?' 시승':'')+'<br><strong>'+Math.round(velocity*([.8,1.65,2.15,3.4,3.8,4,4.2,4.4,4.6,4.8][runLevel]))+'</strong> km/h'
-$('boost').textContent=boost>0?'⚡ 가속 중':charge===100?'⚡ 부스터':'⚡ '+charge+'%'
+$('boost').textContent=boost>0?'⚡ 가속 중':kick>0?'⚡ 코너 가속':drift>=1?'✦ 충전 완료':charge===100?'⚡ 부스터':'⚡ '+charge+'%'
 $('boost').disabled=charge<100||boost>0
 $('task').textContent=(loaded?'🟢 배달':'🟡 픽업')+' '+(['왼쪽','중앙','오른쪽'][(rows.find(r=>r.type==='goal')||{l:0}).l+1])+' · '+count+'건'+(rush?' · 피크타임':'')
 $('clock').textContent=Math.max(0,Math.ceil(timer))+'초'
@@ -838,7 +855,7 @@ function ladder(){
 show('ladder');modal('탈것  '+(data.level+1)+' / '+levels.length,'<small>보유한 탈것을 누르면 바꿔 탈 수 있어요</small><div class="ladder" id="levels"></div>',[['차고로',shop,false,'big'],['홈으로',home]])
 levels.forEach((lv,i)=>{let bt=document.createElement('button');bt.disabled=i>data.level;bt.innerHTML='Lv.'+(i+1)+' '+lv.name+' · '+(i>data.level?man(lv.cost):i===selected?'선택 중':'보유')+'<small>건당 '+won(lv.fee)+' · '+lv.quote+'</small>';bt.onclick=()=>equip(i);$('levels').append(bt)})}
 function start(){
-if(showBike)previewRide(false);zoom=boost=charge=velocity=steering=travel=0;rank=4;finger=null;foes=[4,9,15];
+if(showBike)previewRide(false);sideSpeed=follow=drift=kick=zoom=boost=charge=velocity=steering=travel=0;rank=4;finger=null;foes=[4,9,15];
 runLevel=selected;intro=runLevel>=3?1.9:0;weather=rain=snow=tips=fares=chain=0;firstSky=Math.random()<.5?1:2;weatherTimes=[5+Math.random()*3,16+Math.random()*3,23+Math.random()*3,36+Math.random()*4];timer=45;rows=[];count=pay=x=lane=dist=stun=combo=hits=notice=0;loaded=false;settled=false;rush=false;show('run');spawn(23,0);tone(550)}
 function spawn(z,l=Math.floor(Math.random()*3)-1){
 let other=[-1,0,1].filter(v=>v!=l);if(Math.random()<.5)other.reverse();
@@ -865,20 +882,30 @@ timer-=dt;if(timer<=0)return finish();
 weather=skyAt(45-timer)
 if((notice-=dt)<0)$('toast').textContent='';
 if(timer<=15&&!rush){rush=true;toast('피크타임! 콜이 몰려온다 🔥');tone(900)}
-boost=Math.max(0,boost-dt);zoom+=((boost>0?1:0)-zoom)*(1-Math.exp(-dt*6))
+boost=Math.max(0,boost-dt);kick=Math.max(0,kick-dt);zoom+=((boost>0?1:kick>0?.57:0)-zoom)*(1-Math.exp(-dt*6))
 if(finger&&finger.hold&&timer<finger.since-.21)lane=clamp(lane+finger.dir*dt*2.65,-1.42,1.42)
-steering=(lane-x)*2.5
-x+=(lane-x)*(1-Math.exp(-dt*9));stun=Math.max(0,stun-dt);
+let delta=x-lane, spring=16, v=sideSpeed+spring*delta, fade=Math.exp(-spring*dt)
+x=clamp(lane+(delta+v*dt)*fade,-1.42,1.42)
+sideSpeed=clamp((sideSpeed-v*spring*dt)*fade,-7,7)
+follow+=(x-follow)*(1-Math.exp(-dt*13))
+steering=sideSpeed*.31
+stun=Math.max(0,stun-dt)
+let corner=turnAt(travel+4),inside=Math.abs(corner)>.135&&x*Math.sign(corner)>.57&&Math.abs(x)<1.31
+if(stun){drift=kick=0}
+else if(runLevel>0&&inside&&!kick&&!boost)drift=Math.min(1,drift+dt*2.35)
+else{
+if(drift>=1&&!boost){kick=.84;tone(965,.11)}
+drift=0}
 let speed=(levels[runLevel].speed+(45-timer)*.035)*(1+.08*data.motor)*(rush?1.18:1);
 let bend=Math.sin(travel*.045)*.12
-velocity=stun?0:speed*(boost>0?1.42:1)*(Math.abs(x)>1.31?.7:1)
+velocity=stun?0:speed*(boost>0?1.42:kick>0?1.23:1)*(Math.abs(x)>1.31?.7:1)
 let d=dt*velocity;dist+=d;travel+=d*1.83
 foes=foes.map((v,i)=>v+dt*speed*1.83*(.89+i*.053+.045*Math.cos(t+i)))
 rank=1+foes.filter(v=>v>travel).length
 for(let r of rows){
 r.z-=d;if(!r.done&&r.z<=5.43){r.done=true;
 if(Math.abs(r.l-x)<(r.type==="cone"?.37:.52)){
-if(r.type=='cone'){stun=1.2-data.shield*.2;combo=0;if(!loaded){tone(175);toast("쿵! 빈 가방 · 변상 없음",true);continue}hits++;loaded=false;pay-=loss;tone(120,.3);toast('오배달!!\n음식값 변상 −24,000원',true)}
+if(r.type=='cone'){kick=drift=0;stun=1.2-data.shield*.2;combo=0;if(!loaded){tone(175);toast("쿵! 빈 가방 · 변상 없음",true);continue}hits++;loaded=false;pay-=loss;tone(120,.3);toast('오배달!!\n음식값 변상 −24,000원',true)}
 else if(r.type=='coin'){pay+=300;tips+=300;tone(1050);toast('코인 +300원')}
 else if(!loaded){loaded=true;tone(740);toast('픽업 완료 · 기본 '+won(levels[runLevel].fee+data.box*800))}
 else{loaded=false;charge=Math.min(100,charge+50);count++;combo++;let base=levels[runLevel].fee+data.box*800,extra=Math.min(combo-1,5)*200,price=base+extra+weather*1000;fares+=base;chain+=extra;if(weather===1)rain++;if(weather===2)snow++;pay+=price;tone(1200);toast('배달 완료 +'+won(price)+(weather?'\n기상할증 '+won(weather*1000)+' 포함':''))}
@@ -904,7 +931,7 @@ if(Math.abs(delta)>7||!finger.hold){finger.hold=false;lane=clamp(finger.initial+
 function release(){finger=null;if(mode==='run')lane=clamp(Math.round(lane),-1,1)}
 let evs=window.PointerEvent?['pointerdown','pointermove','pointerup','pointercancel']:['touchstart','touchmove','touchend','touchcancel']
 evs.forEach((ev,i)=>$('drive').addEventListener(ev,[steer,drag,release,release][i]))
-$('pause').onclick=()=>{show('pause');modal('잠깐 정차 중','비 +1,000원 · 눈 +2,000원 / 건<br>픽업 후 충돌 시 음식값 24,000원 변상<br>두 건 배달하면 부스터 충전<br>1위 완주 시 5,000원 추가<br>탭으로 이동 · 드래그로 조향',[['계속 달리기',()=>show('run'),false,'big'],['그만두고 정산',()=>finish(true)]])}
+$('pause').onclick=()=>{show('pause');modal('잠깐 정차 중','비 +1,000원 · 눈 +2,000원 / 건<br>픽업 후 충돌 시 음식값 24,000원 변상<br>두 건 배달하면 부스터 충전<br>1위 완주 시 5,000원 추가<br>탭으로 이동 · 드래그로 조향<br>탈것으로 코너 안쪽을 타고 나오면 자동 가속',[['계속 달리기',()=>show('run'),false,'big'],['그만두고 정산',()=>finish(true)]])}
 $('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'×':'♪';tone(650)}
 onkeydown=e=>{if(e.repeat)return;if(e.code==='Space'&&mode==='run'){e.preventDefault();accelerate()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key=='Escape'&&mode=='run')$('pause').click()}
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='run')$('pause').click()}
