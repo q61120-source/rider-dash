@@ -105,11 +105,23 @@ h1{top:10%;font-size:min(15vw,8.6vh);transform:rotate(-4deg);letter-spacing:-.09
 #drive.launch+#toast:not(:empty){top:12%}
 #drive footer button{height:min(7.4vh,17vw);border-radius:20px;background:#fffcf3e8;box-shadow:0 3px 0 #2f183b}
 #drive #boost:not(:disabled){background:linear-gradient(120deg,#7dfffa,#39dcff)}
+#home:before{top:58.9%;height:3.8%;width:52%;left:24%}
+#angle{position:absolute;top:62.7%;height:4.35%;display:flex;border:1px solid #704e3629;background:#fff8ebcc;border-radius:999px;padding:2px;gap:1px;z-index:2}
+#angle button{background:transparent;color:#694434;min-width:13vw;min-width:min(13vw,6.4vh);height:100%;box-shadow:none;border:none;border-radius:999px;padding:0;font-size:min(3.45vw,1.7vh)}
+#angle button[aria-pressed=true]{color:#fff;background:#322844}
+#demo,#backRide{top:38%;font-size:min(2.9vw,1.46vh);padding:6px 8px}
+#dogs{top:68.25%;height:11.8%}
+#dogs canvas{width:min(96%,7.5vh)}
+#hint{bottom:16.15%}
+#career{top:28.45%}
+#career p{margin:1px}
+#career strong{font-size:min(4.8vw,2.48vh)}
+#drive #raceHud small{display:block;color:#63485e;font-weight:900;font-size:min(2.9vw,1.44vh);margin:4px 0 1px}
 </style>
 <main id="game"><div id="boot-note">게임을 준비하고 있어요<br>이 안내가 계속 보이면 파일 미리보기에서 실행이 제한된 상태일 수 있어요<br>브라우저에서 게임 페이지를 열어 주세요</div>
 <canvas id="sky"></canvas><canvas id="world"></canvas><canvas id="front"></canvas>
 <header><div class="pill"><i>₩</i><b id="money"></b></div><div class="pill" id="clock" hidden></div><button id="sound" aria-label="소리">♪</button><button id="pause" hidden>Ⅱ</button></header>
-<section id="home"><h1><span>딸배</span>키우기</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button><div id="dogs" aria-label="강아지 선택"><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>바둑이</button><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button></div><div id="hint">45초 동안 최대한 많이 배달해 봐!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
+<section id="home"><h1><span>딸배</span>키우기</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>바둑이</button></div><div id="hint">45초 동안 최대한 많이 배달해 봐!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
 <section id="drive" hidden><canvas width="240" height="240" id="course"></canvas><div id="raceHud"></div><div id="task"></div><div id="daily"><span id="income"></span><div id="skyInfo"></div><progress id="progress" value="0" max="50000"></progress></div><footer><button id="left">◀</button><button id="boost">⚡ 0%</button><button id="right">▶</button></footer></section>
 <div id="toast"></div><section id="dialog" hidden><article id="card"></article></section>
 </main>
@@ -121,8 +133,8 @@ try{Object.assign(data,JSON.parse(localStorage.riderV2))}catch{}
 for(let k of ['cash','total','best','motor','box','shield','level','bestDay','days'])if(!Number.isFinite(data[k])||data[k]<0)data[k]=0;
 for(let k of ['motor','box','shield'])data[k]=Math.min(4,Math.floor(data[k]));
 const levels=[
-['도보배달',0,8,3000,'두 발로 번 돈이 제일 귀하다'],
-['자전거',20000,9.4,3300,'이제 언덕만 없으면 돼'],
+['도보',0,8,3000,'네 발로 첫 배달 출발!'],
+['자전거',20000,9.4,3300,'좀 낡았어도 잘 굴러가요!'],
 ['전기자전거',50000,10.6,3600,'오르막도 출근길도 가뿐하게'],
 ['시티 100',90000,11.7,4000,'드디어 시동 걸었다!'],
 ['PCX',150000,12.8,4500,'이제 제법 기사님 같다'],
@@ -137,12 +149,17 @@ let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[]
 const loss=24000
 let showBike=false,intro=0
 const puppies=['바둑이','시바견','블랙탄','실버푸들']
-if(!Number.isInteger(data.dog)||!puppies[data.dog])data.dog=0
+if(!Number.isInteger(data.dog)||!puppies[data.dog])data.dog=1
 function chooseDog(i,persist=true){
 data.dog=i;if(persist)save()
 for(let j=0;j<4;j++)$('dog'+j).setAttribute('aria-pressed',String(j===i))
 }
-let selected=data.level,runLevel=0,hits=0,settled=false,rush=false;
+let viewAngle=0
+for(let i=0;i<3;i++)$('angle'+i).onclick=()=>{
+viewAngle=i
+for(let j=0;j<3;j++)$('angle'+j).setAttribute('aria-pressed',String(i===j))}
+const chosenByURL=['#walk','#cycle','#electric'].indexOf(window.location?.hash)
+let selected=chosenByURL>=0&&chosenByURL<=data.level?chosenByURL:data.level,runLevel=0,hits=0,settled=false,rush=false;
 const won=n=>n.toLocaleString('ko-KR')+'원';
 const man=n=>(n/10000)+'만 원';
 function save(){try{localStorage.riderV2=JSON.stringify(data)}catch{}}
@@ -427,7 +444,7 @@ if((m[12]-center.x)**2+(m[14]-center.z)**2<143**2)mesh.setMatrixAt(n++,mat)}
 mesh.count=n;mesh.visible=n>0;mesh.instanceMatrix.needsUpdate=true}}
 const shadow=new T.MeshBasicMaterial({color:0x201632,transparent:true,opacity:.34,depthWrite:false})
 function shade(g,w,l){let sh=new T.Mesh(ball,shadow);sh.position.y=.07;sh.scale.set(w,.04,l);g.add(sh)}
-const fur=['#e8a365','#fa9b25','#473838','#bcbcc4'],milk=['#fff7f2','#fff7ec','#f0a468','#d9d8de'],collars=['#ea485b','#009b99','#ff762e','#926add']
+const fur=['#efca9e','#fba32c','#3c3432','#c4c3ca'],milk=['#fff0d7','#fff7ec','#f3b176','#e0dde0'],collars=['#ea485b','#009b99','#ff762e','#926add']
 const smooth=new T.SphereGeometry(.5,36,26)
 const velvet=new T.MeshStandardMaterial({vertexColors:true,roughness:.86}),cache={}
 function sculpt(parent,key,x,y,z,w,h,l,paint,curls=false){
@@ -449,15 +466,15 @@ const signedPow=(x,n)=>Math.sign(x)*Math.pow(Math.abs(x),n)
 const satin=new T.MeshStandardMaterial({vertexColors:true,roughness:.55})
 function puppy(kind,riding){
 let head=group(),ears=[],gold=kind===0,shiba=kind===1,tan=kind===2,poodle=kind===3
-let coat=new T.Color(fur[kind]),cream=new T.Color(milk[kind]),fade=T.MathUtils.smoothstep
-let face=sculpt(head,'pup'+kind+riding,0,0,0,riding?1.158:1.05,riding?.894:.97,.927,p=>{
+let coat=new T.Color(gold&&riding?'#e8a365':fur[kind]),cream=new T.Color(milk[kind]),fade=T.MathUtils.smoothstep
+let face=sculpt(head,'pup'+kind+riding,0,0,0,riding?1.158:tan?.943:poodle?.98:1.063,riding?.894:tan?.95:.897,.927,p=>{
 let {x,y,z}=p
 let front=fade(-z,.04,.49)
-x=signedPow(x,.82)*(1-y*.085);y=signedPow(y,.77)
+x=signedPow(x,riding?.82:.911)*(1-y*(riding?.085:.163));y=signedPow(y,riding?.77:.821)
 let mx=Math.abs(x),nose=Math.exp(-13*x*x-18*(y+.28)**2)
 let c=coat.clone()
-if(gold||shiba){
-let cheek=gold?-.544+.436*Math.exp(-7.25*x*x):-.372+.245*Math.exp(-10*x*x)
+if(gold&&!riding){c.lerp(cream,front*(1-fade(y,-.37,.318)))}else if(gold||shiba){
+let cheek=gold?-.544+.436*Math.exp(-7.25*x*x):-.37+.203*Math.exp(-11*x*x)
 let stripe=gold?1-fade(mx,.067+.25*Math.max(0,.33-y),.12+.28*Math.max(0,.33-y)):0
 if(gold&&!riding)stripe*=1-fade(y,.865,1)
 c.lerp(cream,Math.max(1-fade(y,cheek-.046,cheek+.046),stripe)*front)
@@ -471,34 +488,29 @@ function dot(color,x,y,z,w,h,d,rz=0){return put(head,smooth,color,x,y,z,w,h,d,rz
 for(let side of [-1,1]){
 let ear=group();head.add(ear);ears.push(ear)
 if(!riding){
-if(gold){
-ear.position.set(.70*side,.764,-.16);ear.rotation.z=.58*side
-sculpt(ear,'honeyEar',0,-.402,-.224,.358,.558,.34,p=>{
-p.x=signedPow(p.x,.79)*(1-.114*p.y);p.y=signedPow(p.y,.84)
-return new T.Color('#d98648').multiplyScalar(.95+.17*p.y)})}
-else if(poodle){
-ear.position.set(side*.77,.46,0);ear.rotation.z=side*.31
-sculpt(ear,'cloud',0,-.61,-.025,.39,.65,.438,p=>{p.x*=1-.32*p.y;return new T.Color('#aaaab4').multiplyScalar(.94+.12*p.y)},true)}
+if(poodle){
+ear.position.set(side*.799,.394,0);ear.rotation.z=side*.31
+sculpt(ear,'cloud',0,-.51,-.025,.383,.546,.424,p=>{p.x*=1-.32*p.y;return new T.Color('#aaaab4').multiplyScalar(.94+.12*p.y)},true)}
 else{
 ear.position.set(side*.65,.48,.035);ear.rotation.z=-side*(tan?.34:.42)
-sculpt(ear,'ear'+kind,0,.233,0,.37,tan?.67:.554,.302,p=>{
+sculpt(ear,'ear'+kind,0,.233,0,.37,tan?.638:.457,.302,p=>{
 let y=p.y;p.x*=1-.454*y;p.z*=1-.41*y
 let inside=fade(-p.z,.55,.69)*fade(y,-.52,-.33)
 p.z+=.17*inside
-return coat.clone().lerp(new T.Color(tan?'#eaa16c':'#ffab7a'),inside)})}}
-if(tan||shiba)dot(milk[kind],side*.342,.192,-.878,.191,.112,.099,side*(tan?.4:.11))
-let ex=side*(riding?.406:.418),ey=riding?-.126:-.049
-dot(gold?'#512d24':'#312328',ex,ey,-.889,.196,.226,.148)
+return coat.clone().lerp(new T.Color(tan?'#eaa16c':gold?'#ffe3c1':'#ff8e6c'),inside)})}}
+if(tan||shiba||gold&&!riding)dot(milk[kind],side*.316,.212,-.868,.191,.112,.099,side*(tan?.4:.11))
+let ex=side*(riding?.406:.354),ey=riding?-.126:-.044
+dot(gold&&riding?'#512d24':'#241c1b',ex,ey,-.889,.196,.226,.148)
 dot('#fff3dd',ex+.031,ey+.045,-.951,.025,.026,.012)
 }
-if(tan)dot(milk[kind],0,-.449,-.871,1.173,.57,.412)
-if(!riding||poodle){
-if(poodle){dot('#ab3c39',0,-.485,-.943,.36,.19,.13);dot('#ff7580',0,-.548,-.986,.26,.31,.127)}
+if(tan)dot(milk[kind],0,-.43,-.871,1.213,.653,.427)
+if(poodle||gold&&!riding){
+if(poodle||gold){dot('#ab3c39',0,-.485,-.943,.36,.19,.13);dot('#ff7580',0,-.548,-.986,.26,.31,.127)}
 for(let s of [-1,1])dot(milk[kind],s*.149,poodle&&riding?-.311:-.379,-.981,.445,.327,.231,s*.124)}
 if(riding&&!poodle){
 if(!cache.smile)cache.smile=new T.TubeGeometry(new T.CatmullRomCurve3([[-.162,-.331],[-.105,-.362],[0,-.308],[.105,-.362],[.162,-.331]].map(([x,y])=>new V(x,y,-1.065))),22,.021,8,false)
 put(head,cache.smile,'#40231d',0,0,0,1,1,1)}
-sculpt(head,'buttonNose',0,riding?-.203:-.245,-1.083,riding?.101:.176,riding?.069:.122,.104,p=>{p.x*=1+.26*p.y;return new T.Color(gold&&!riding?'#583435':'#2d1e1f')})
+sculpt(head,'buttonNose',0,riding?-.203:-.245,-1.083,riding?.101:.158,riding?.069:.122,.104,p=>{p.x*=1+.26*p.y;return new T.Color('#2d1e1f')})
 head.userData.ears=ears;return head}
 const rounded=new T.BoxGeometry(1,1,1,8,8,8)
 let pos=rounded.attributes.position
@@ -533,21 +545,188 @@ if(!cache.piping){seam.pop();cache.piping=new T.TubeGeometry(new T.CatmullRomCur
 head.add(new T.Mesh(cache[key],satin))
 put(head,cache.piping,['#754032','#883f2c','#354373','#56527b'][kind],0,0,0,1,1,1)
 }
-function pilot(l,col,kind){
-if(l>=3)col=l<=4?paints[kind]:col
+// Foot deliveries use a separate quadruped rig. The long axis of the dog is -Z.
+function segment(m,a,b){
+let v=b.clone().sub(a)
+m.position.copy(a).lerp(b,.5)
+m.scale.y=v.length()
+m.quaternion.setFromUnitVectors(upAxis,v.normalize());return m}
+const upAxis=new V(0,1,0)
+function strut(parent,col,d,a,b){
+return segment(put(parent,tube,col,0,0,0,d,1,d),new V(...a),new V(...b))}
+function basePilot(l,kind){
+let g=group(),body=group(),head=puppy(kind,false)
+g.add(body);body.add(head);world.add(g);shade(g,1.95,l?3.6:2.96)
+return {g,body,head,kind,l,wheels:[],feet:[]}}
+function courier(kind){
+let p=basePilot(0,kind),{body,head,feet}=p,coat=fur[kind],sock=milk[kind]
+let chest=group();body.add(chest);p.chest=chest
+head.scale.setScalar(1.005);head.position.set(0,1.665,-.906)
+sculpt(chest,'runner'+kind,0,0,0,.69,.653,1.062,v=>{
+v.x*=1-.075*v.z
+return new T.Color(coat).lerp(new T.Color(sock),T.MathUtils.smoothstep(.1,.78,-v.y-v.z*.28))},kind===3)
+let tail=group();chest.add(tail);p.tail=tail
+tail.position.set(.075,.025,.877)
+put(tail,smooth,coat,0,.125,.261,.335,.411,.688,0,-.432)
+put(tail,smooth,kind===2?coat:sock,0,.394,.497,.299,.524,.328,0,.284)
+if(kind===3)put(tail,smooth,sock,0,.544,.52,.51,.51,.5)
+for(let rear of [false,true])for(let side of [-1,1]){
+let leg=group();body.add(leg);leg.position.x=side*(rear?.409:.389)
+let upper=put(leg,smooth,coat,0,0,0,rear?.54:.43,.6,rear?.568:.452)
+let lower=put(leg,smooth,coat,0,0,0,.317,.54,.328)
+let toe=put(leg,smooth,sock,0,0,0,.37,.318,.463)
+let pad=put(leg,smooth,kind===2?'#663d31':'#df9282',0,0,0,.183,.064,.202)
+feet.push({rear,side,leg,upper,lower,toe,pad})}
+return p}
+function gait(p,phase,pace){
+let {chest,head,tail}=p,beat=Math.PI*2*phase,reach=Math.sin(beat),spring=Math.sin(beat*2-.76)
+let rise=.91+(.093*spring+.026*reach)*pace
+chest.position.y=rise;chest.rotation.x=-.096*reach*pace;chest.rotation.z=.032*Math.cos(beat)*pace
+head.position.y=rise+.893+.062*Math.cos(beat+.3)*pace
+head.rotation.x=.056*reach*pace;head.rotation.z+=.038*Math.cos(beat)
+tail.rotation.z=Math.cos(beat)*.66;tail.rotation.x=.32+Math.sin(beat+.55)*.217
+
+head.userData.ears.forEach((ear,i)=>{ear.rotation.x=-.28*pace+.26*Math.sin(beat*2+.6+i*.12)*pace})
+for(let {rear,side,upper,lower,toe,pad} of p.feet){
+let t=(phase+(rear?.50:0)+(side>0?.168:0))%1
+let ground=.36,u=Math.max(0,(t-ground)/(1-ground)),lift=Math.sin(u*Math.PI)*pace
+let stride=(t<ground?2*t/ground-1:Math.cos(Math.PI*u))*pace
+let z=rear?.599:-.56,footY=.158+.398*lift
+let end=new V(0,footY,z+stride*.464)
+let hip=new V(0,rise+.015+(rear?.087:-.087)*reach*pace,z)
+let mid=hip.clone().lerp(end,.51)
+mid.z+=(rear?-1:1)*(.095+.189*lift)
+segment(upper,hip,mid);upper.scale.y+=.363
+segment(lower,mid,end);lower.scale.y+=.201
+toe.position.copy(end);toe.position.z-=.055
+toe.rotation.x=-lift*(rear?1.23:.72)
+pad.position.copy(toe.position).add(new V(0,-.135,.008).applyQuaternion(toe.quaternion));pad.rotation.x=toe.rotation.x}}
+
+function atRest(kind){
+let p=basePilot(0,kind),{body,head}=p
+head.position.set(0,2.225,-.08);head.scale.setScalar(1.135)
+let coat=fur[kind],cream=milk[kind]
+sculpt(body,'sitting'+kind,0,.927,0,.862,.88,.772,v=>{
+v.x*=1-.167*v.y
+return new T.Color(coat).lerp(new T.Color(cream),kind===2?0:T.MathUtils.smoothstep(-v.z,.47,.71)).multiplyScalar(1-.32*Math.max(0,v.y)**2)},kind===3)
+for(let s of [-1,1]){
+put(body,smooth,coat,s*.72,.673,.131,.645,1.111,.86,-s*.209)
+put(body,smooth,cream,s*.817,.213,.119,.39,.326,.474)
+let paw=kind===2?coat:cream
+put(body,smooth,paw,s*.455,.505,-.377,.503,.973,.581,-s*.049)
+put(body,smooth,cream,s*.465,.162,-.462,.462,.308,.474)}
+p.tail=pupTail(body,kind,.72,.694)
+return p}
+function pupTail(body,kind,y,z){
+let tail=group();body.add(tail);tail.position.set(0,y,z)
+put(tail,smooth,fur[kind],0,.101,.165,.341,.368,.519,0,-.438)
+put(tail,smooth,kind===2?fur[kind]:milk[kind],0,.279,.327,.295,.406,.285,0,-.19)
+if(kind===3)put(tail,smooth,milk[kind],0,.357,.32,.493,.489,.488)
+return tail}
+function hoop(r,t,arc=Math.PI*2){
+let key='wheel'+[r,t,arc].join('/')
+return cache[key]||(cache[key]=new T.TorusGeometry(r,t,8,44,arc))}
+function bicycle(l,kind){
+let p=basePilot(l,kind),{body,head,wheels,feet}=p,E=l===2
+let add=(...a)=>put(body,...a),bar=(col,d,a,b)=>strut(body,col,d,a,b)
+let tyre=E?'#30283a':'#9d9fa1',steel=E?'#475067':'#c3c4c5',frame=E?'#09ceb4':'#b3b5b7',leather=E?navy:'#949394',rim=E?'#71fff1':'#d9d8d6',r=E?.632:.59
+p.radius=r;head.scale.setScalar(.978);head.position.set(0,2.982,-.159)
+for(let s of [-1,1]){
+let wheel=group();wheel.position.set(0,r,s*1.217);wheels.push(wheel);body.add(wheel)
+let thickness=E?.132:.095
+put(wheel,hoop(r-thickness,thickness),tyre,0,0,0,1,1,1,0,0,Math.PI/2)
+put(wheel,hoop(r-thickness*1.9,E?.04:.033),rim,0,0,0,1,1,1,0,0,Math.PI/2)
+let n=3
+for(let j=0;j<n;j++)put(wheel,tube,steel,0,0,0,E?.067:.066,2*(r-2*thickness),E?.067:.066,0,Math.PI*j/n)
+put(wheel,tube,steel,0,0,0,E&&s>0?.417:.186,E?.368:.229,E&&s>0?.417:.186,Math.PI/2)
+if(E)put(wheel,tube,frame,0,0,0,.138,.381,.138,Math.PI/2)
+else put(wheel,tube,'#e8e4e1',0,0,0,.095,.266,.095,Math.PI/2)
+let guard=add(hoop(r+.047,.058,2.42),E?navy:'#f27862',0,r,s*1.217,1,1,E?3.22:2.92,0,.36-.29*s,Math.PI/2)
+}
+let axle=[0,.693,-.034],seat=[0,1.398,.249],post=[0,1.423,-.858]
+bar(frame,.135,axle,seat);bar(frame,E?.229:.097,axle,post)
+if(E)bar(frame,.154,[0,1.187,.219],post)
+for(let s of [-1,1]){
+let hub=[s*.122,r,1.217]
+bar(frame,.076,seat,hub);bar(steel,.064,axle,hub)
+if(E)bar(steel,.073,hub,[s*.267,1.435,1.45])
+bar(E?navy:frame,E?.114:.079,[s*.139,r,-1.217],[s*.106,1.423,-.858])}
+bar(steel,.128,seat,[0,1.536,.249])
+add(smooth,E?navy:'#ba584b',0,1.373,.179,.777,.194,.853)
+bar(steel,.108,post,[0,1.838,-.813])
+if(!cache.handlebars)cache.handlebars=new T.TubeGeometry(new T.CatmullRomCurve3([[-.91,2.029,-.701],[-.58,2.025,-.757],[-.286,1.863,-.814],[0,1.849,-.818],[.286,1.863,-.814],[.58,2.025,-.757],[.91,2.029,-.701]].map(v=>new V(...v))),32,.049,10,false)
+add(cache.handlebars,steel,0,0,0,1,1,1)
+p.tail=pupTail(body,kind,1.692,.654)
+if(E){add(rounded,navy,0,1.459,1.334,.925,.086,.774)
+add(rounded,'#4e2d29',0,1.375,1.673,.587,.238,.129)
+add(rounded,'hot',0,1.392,1.753,.531,.128,.057)}
+add(tube,steel,0,.693,-.034,.384,.282,.384,Math.PI/2)
+add(tube,leather,0,.693,-.034,.237,.303,.237,Math.PI/2)
+if(E){
+// Battery and illuminated drive indicators are visible from both sides and behind.
+add(rounded,navy,0,1.013,-.46,.435,.309,.965,0,.686)
+for(let s of [-1,1]){
+for(let j=0;j<3;j++)add(rounded,'ice',s*.221,.916+j*.077,-.331-j*.102,.023,.154,.062,0,.613)
+add(rounded,navy,s*.505,1.122,1.095,.262,.551,.832)
+add(rounded,frame,s*.505,1.118,1.499,.268,.514,.089)
+add(rounded,navy,s*.505,1.128,1.552,.209,.39,.045)
+for(let j=0;j<3;j++)add(rounded,'ice',s*.505,1.02+.109*j,1.582,.153,.064,.029)}
+add(rounded,navy,0,1.785,-1.014,.596,.328,.318)
+add(rounded,'ice',0,1.788,-1.179,.483,.182,.061)
+add(rounded,navy,0,2.042,-.797,.294,.212,.088,0,.18)
+add(rounded,frame,0,2.053,-.841,.226,.128,.038,0,.18)
+}else{
+// A few scuffs on the faded frame and fork.
+for(let f of [.12,.21,.78,.88])add(tube,'#a59286',0,.693+f*.705,-.034+.283*f,.14,.042,.14,0,.38)
+for(let s of [-1,1]){
+bar(steel,.089,[s*.142,r,-1.217],[s*.201,1.366,-.896])
+bar(steel,.083,[0,1.426,-.858],[s*.204,1.365,-.896])}
+}
+sculpt(body,'pedaller'+kind,0,1.923,.079,.692,.713,.665,v=>{
+v.z-=.24*v.y
+return new T.Color(fur[kind]).lerp(new T.Color(milk[kind]),kind===2?0:T.MathUtils.smoothstep(-v.z,.46,.79))},kind===3)
+for(let s of [-1,1]){
+add(tube,leather,.768*s,2.033,-.733,.158,.344,.158,Math.PI/2)
+for(let x of [.612,.936])add(tube,steel,s*x,2.033,-.733,.209,.046,.209,Math.PI/2)
+add(smooth,fur[kind],s*.562,1.946,-.356,.431,.432,.915,0,.128,-s*.1)
+add(smooth,milk[kind],s*.688,2.131,-.731,.374,.333,.356)
+let thigh=add(smooth,fur[kind],0,0,0,.522,.67,.563)
+let calf=add(smooth,fur[kind],0,0,0,.376,.423,.411)
+let paw=group();body.add(paw);put(paw,smooth,milk[kind],0,0,0,.425,.297,.483)
+if(kind===0||kind===2)for(let [x,z,w] of [[0,.034,.15],[-.117,-.057,.072],[0,-.105,.079],[.117,-.057,.072]])put(paw,smooth,kind===2?'#9c4e32':'#eeac96',x,-.135,z,w,.068,w*.96)
+let crank=add(tube,steel,0,0,0,.063,.268,.063)
+let pedal=add(rounded,leather,0,0,0,.379,.094,.278)
+feet.push({s,thigh,calf,paw,crank,pedal})}
+return p}
+function pedalCycle(p,a){
+for(let {s,thigh,calf,paw,crank,pedal} of p.feet){
+let t=a+(s<0?Math.PI:0)
+let joint=new V(s*.557,.693+.227*Math.cos(t),-.078-.226*Math.sin(t))
+let hip=new V(s*.489,1.641,.132)
+let ankle=joint.clone().add(new V(0,.205,.036))
+let knee=hip.clone().lerp(ankle,.51)
+knee.z-=Math.sqrt(Math.max(.018,.337-hip.distanceToSquared(ankle)*.25))
+segment(thigh,hip,knee);thigh.scale.y+=.282
+segment(calf,knee,ankle);calf.scale.y+=.192
+paw.position.copy(ankle);paw.position.z-=.084;paw.rotation.x=1.036+.235*Math.cos(t)
+pedal.position.copy(joint)
+segment(crank,new V(s*.153,.693,-.034),new V(s*.407,joint.y,joint.z))}
+p.head.position.y=2.982+.028*Math.cos(a*2)
+p.tail.rotation.z=.28*Math.sin(a)}
+function pilot(l,col,kind,preview=false){
+if(l===0)return preview?atRest(kind):courier(kind)
+if(l<=2)return bicycle(l,kind)
+col=l<=4?paints[kind]:col
 let g=group(),body=group(),feet=[],wheels=[];world.add(g);g.add(body);shade(g,1.9,2.6)
-let add=(...args)=>put(body,...args),bike=l>=3,walk=l===0
-if(!walk){
-for(let z of (bike?[-1.266,1.05]:[-.81,.81])){
+let add=(...args)=>put(body,...args)
+for(let z of [-1.266,1.05]){
 let wheel=group();wheel.position.set(0,.47,z);body.add(wheel);wheels.push(wheel)
-if(bike){
 if(!cache.tire)cache.tire=new T.LatheGeometry(Array.from({length:31},(_,i)=>{
 let a=Math.PI*i/30;return new T.Vector2(.476*signedPow(Math.sin(a),.57),-.384*signedPow(Math.cos(a),.72))}),48)
 put(wheel,cache.tire,'#493638',0,0,0,1,1,1,Math.PI/2)
-}else put(wheel,ring,dark,0,0,0,1,1,bike?1.75:.75,0,0,Math.PI/2)
-put(wheel,tube,'#9db6cc',0,0,0,.42,bike?.41:.15,.42,Math.PI/2)
-put(wheel,cube,white,0,0,0,bike?.42:.16,.55,.06)}
-if(bike){
+
+put(wheel,tube,'#9db6cc',0,0,0,.42,.41,.42,Math.PI/2)
+put(wheel,cube,white,0,0,0,.42,.55,.06)}
 let brown='#704033',metal='#c2ac9b'
 add(rounded,col,0,.55,.065,1.4,.47,2.52)
 add(rounded,col,0,.918,.794,1.57,1.04,1.53)
@@ -573,30 +752,16 @@ add(rounded,'#b62d2a',0,.905,1.567,.766,.243,.127)
 add(rounded,'#ff6f50',0,.945,1.611,.655,.092,.08)
 add(rounded,white,0,.633,1.575,.509,.195,.061)
 if(l>=8)add(rounded,yellow,0,1.18,1.525,1.15,.08,.14)
-}else{add(cube,col,0,.89,0,.17,.4,1.9);add(ball,dark,0,1.23,0,.83,.25,1.6)
-if(l===2)add(cube,green,0,.74,.41,.42,.56,.57)}
-}
 for(let side of [-1,1]){
-let leg=group();body.add(leg);leg.position.set(side*(walk?.458:.49),walk?.78:1.23,walk?-.36:0);feet.push(leg)
-if(bike){put(leg,smooth,fur[kind],0,-.14,-.19,.434,.69,.61);put(leg,smooth,milk[kind],0,-.397,-.365,.387,.291,.492)}
-else{
-put(leg,smooth,fur[kind],0,walk?-.213:-.45,-.09,walk?.51:.38,walk?1.03:.98,.56)
-put(leg,smooth,milk[kind],0,walk?-.558:-.85,-.162,.454,.383,.63)}
-if(walk){
-add(smooth,fur[kind],side*.72,.882,.156,.597,1.195,.835,-side*.19)
-add(smooth,milk[kind],side*.81,.294,.045,.426,.323,.556)}
-else{
-add(smooth,fur[kind],side*.5,bike?1.985:1.58,bike?-.37:-.27,.41,.438,bike?.97:.92)
-add(smooth,milk[kind],side*.52,bike?2.024:1.53,bike?-.813:-.63,.326,.258,.342)}}
-sculpt(body,'body'+kind,0,walk?1.045:1.56,0,walk?.942:.62,walk?.85:.74,walk?.765:.54,p=>{
+let leg=group();body.add(leg);leg.position.set(side*.49,1.23,0);feet.push(leg)
+put(leg,smooth,fur[kind],0,-.14,-.19,.434,.69,.61);put(leg,smooth,milk[kind],0,-.397,-.365,.387,.291,.492)
+add(smooth,fur[kind],side*.5,1.985,-.37,.41,.438,.97)
+add(smooth,milk[kind],side*.52,2.024,-.813,.326,.258,.342)}
+sculpt(body,'body'+kind,0,1.56,0,.62,.74,.54,p=>{
 p.x*=1-.18*p.y
 return new T.Color(fur[kind]).lerp(new T.Color(milk[kind]),kind===2?0:T.MathUtils.smoothstep(-p.z,.46,.79)).multiplyScalar(1-.34*Math.max(0,p.y)**2)},kind===3)
-let head=puppy(kind,bike);if(bike)helmet(head,kind);body.add(head);head.position.set(0,walk?2.50:bike?2.887:2.91,-.1)
-if(walk)head.scale.setScalar(1.12)
-if(!walk&&!bike){
-add(tube,collars[kind],0,2.06,-.08,1.09,.26,1)
-add(ball,yellow,0,2,-.59,.19,.21,.1)}
-let pack=group();body.add(pack);pack.position.set(0,bike?1.736:1.67,bike?1.147:.71);pack.scale.setScalar(bike?.86:1)
+let head=puppy(kind,true);helmet(head,kind);body.add(head);head.position.set(0,2.887,-.1)
+let pack=group();body.add(pack);pack.position.set(0,1.736,1.147);pack.scale.setScalar(.86)
 put(pack,rounded,collars[kind],0,0,0,1.25,1,.87)
 put(pack,rounded,'#573447',0,.282,0,1.29,.12,.904)
 put(pack,rounded,collars[kind],0,.394,0,1.32,.21,.93)
@@ -623,20 +788,35 @@ ctx.drawImage(gl.domElement,(w-n)/2,(H-n)/2,n,n,0,0,160,160);h.visible=false
 done=true}
 let preview=showBike?4:selected;if(!model||model.kind!==data.dog||model.l!==preview){
 if(model)studio.remove(model.g)
-model=pilot(preview,levels[preview].color,data.dog);studio.add(model.g)}
-focus(preview>=3?7.05:7.28,preview===0?1.98:2.085,-9)
-model.g.rotation.y=preview>=3?.068*Math.sin(t*1.36):.02+.23*Math.sin(t*.92)
-model.head.rotation.y=(preview>=3?.027:.13)*Math.sin(t*1.35)
-model.head.rotation.z=.036*Math.sin(t*2)
-model.head.position.y=(preview===0?2.50:preview>=3?2.888:2.91)+.035*Math.sin(t*3.2)
-model.g.position.y=.04*Math.sin(t*2.1)
+model=pilot(preview,levels[preview].color,data.dog,true);studio.add(model.g)}
+let walk=preview===0,cycle=preview===1||preview===2
+let size=walk?6.65:8.12
+focus(Math.max(size,2.04/aspect),size*.218,-9)
+model.g.rotation.y=viewAngle*Math.PI/2
+model.head.rotation.y=.024*Math.sin(t*1.92)
+model.head.rotation.z=.019*Math.sin(t*2)
+if(cycle){
+pedalCycle(model,t*2.7)
+model.wheels.forEach(w=>w.rotation.x=-t*5.4)
+}else{
+model.head.position.y=(walk?2.225:2.888)+.024*Math.sin(t*3.2)
+if(walk)model.tail.rotation.z=Math.sin(t*6)*.59}
+model.g.position.y=.015*Math.sin(t*2.1)
 gl.render(studio,portrait)
 }
 function pose(p,d,u,bend){
-let f=frame(d);p.g.position.copy(f.at(u));p.g.rotation.y=f.yaw;p.body.rotation.z=-bend*.24;p.body.rotation.y=-bend*.13
-p.head.rotation.y=-bend*.39+.12*Math.sin(t*2);p.head.rotation.z=-bend*.11;p.head.userData.ears.forEach(e=>e.rotation.x=-.1+.12*Math.sin(t*10));p.feet.forEach((leg,i)=>leg.rotation.x=p.l<3?Math.sin(d*2+i*Math.PI)*.64:-.27)
+let f=frame(d);p.g.position.copy(f.at(u));p.g.rotation.y=f.yaw
+p.body.rotation.z=-bend*(p.l?.24:.08);p.body.rotation.y=-bend*.13
+p.head.rotation.y=-bend*.34+.074*Math.sin(t*2);p.head.rotation.z=-bend*.079
+if(!p.l){gait(p,d/6.56,stun&&p===player?0:1);return}
+if(p.l<3){
+pedalCycle(p,d*(p.l===1?.595:.398))
+p.wheels.forEach(w=>w.rotation.x=-d/p.radius)
+p.head.userData.ears.forEach(e=>e.rotation.x=-.054+.069*Math.sin(d*1.4))
+return}
+p.feet.forEach(leg=>leg.rotation.x=-.27)
 p.wheels.forEach(w=>w.rotation.x=-d/.47)
-p.body.position.y=p.l===0?.085*Math.abs(Math.sin(d*2)):.013*Math.sin(d*2)}
+p.body.position.y=.013*Math.sin(d*2)}
 let targets={}
 function goalMap(drop){
 return canvasMap(192,192,(c,w,h)=>{
@@ -684,11 +864,11 @@ put(g,cone,'snow',0,.26,-.38,.27,1.48,.27,0,1.57)
 streaks.push(g)}
 return function(){
 if(mode==='home'){present();return}
-if(lastKind!==data.dog){for(let p of others)world.remove(p.g);others=[3,5,7].map((l,i)=>pilot(l,[red,blue,green][i],(data.dog+i+1)%4));lastKind=data.dog}
+let lineup=data.dog*4+Math.min(3,runLevel);if(lastKind!==lineup){for(let p of others)world.remove(p.g);others=(runLevel<3?[runLevel,runLevel,runLevel]:[3,5,7]).map((l,i)=>pilot(l,[red,blue,green][i],(data.dog+i+1)%4));lastKind=lineup}
 if(!player||player.l!==runLevel||player.kind!==data.dog){if(player)world.remove(player.g);player=pilot(runLevel,levels[runLevel].color,data.dog)}
 let d=travel+4,f=frame(d),bend=clamp((lane-x)*.27+steering*.51,-1,1)
 pose(player,d,x*3.15,bend)
-others.forEach((p,i)=>{let gap=foes[i]-travel;p.g.visible=intro<=.26&&gap>-1&&gap<92;p.g.scale.setScalar(.49);if(p.g.visible){let drift=Math.sin(foes[i]*.05+i*2);pose(p,d+gap,[-3.8,3.8,-1.35][i]+drift*.71,drift*.29)}})
+others.forEach((p,i)=>{let gap=foes[i]-travel;p.g.visible=intro<=.26&&gap>-1&&gap<92;p.g.scale.setScalar(p.l===0?.557:.49);if(p.g.visible){let drift=Math.sin(foes[i]*.05+i*2);pose(p,d+gap,[-3.8,3.8,-1.35][i]+drift*.71,drift*.29)}})
 Object.values(targets).forEach(g=>g.visible=false)
 for(let row of rows){if(row.done)continue;let key=row.type==='goal'?(loaded?'drop':'pick'):row.type;if(key==='cone'&&targets.cone.visible)key='extra'
 let g=targets[key],fr=frame(d+(row.z-5.43)*1.83);g.visible=true;g.position.copy(fr.at(row.l*3.15));g.rotation.y=fr.yaw+(key==='coin'?t*3:0);if(key==='pick'||key==='drop')g.children[1].position.y=2.08+.12*Math.sin(t*5)}
@@ -703,9 +883,9 @@ let aim=f.at(x*1.38,1.21).addScaledVector(heading,6.82)
 camera.lookAt(aim)
 $('drive').className=q>0?'launch':''
 fillLight.intensity=.47+.94*q;fillLight.position.copy(f.v).multiplyScalar(4*q-2).add(new V(1,2,0))
-let rideScale=.49+.51*q
+let rideScale=runLevel===0?.557:.49+.51*q
 player.g.scale.setScalar(rideScale)
-player.body.rotation.z-=cur*(.235+.135*drift)*(1-q)
+player.body.rotation.z-=cur*(runLevel===0?.07:.235+.135*drift)*(1-q)
 player.body.rotation.y-=cur*(.115+.24*drift)
 if(q>0){
 let theta=q*Math.PI,dist=camD*(1-q)+Math.max(8.72,3.97/ratio)*q
@@ -713,7 +893,7 @@ camera.position.copy(f.at(5.23*Math.sin(theta),2.29*q+Hcam*(1-q))).addScaledVect
 camera.lookAt(f.at(0,1.21+.905*q).addScaledVector(f.v,6.82*(1-q)**4))}
 camera.rotateZ((cur*.048+bend*.035)*(1-q))
 camera.aspect=ratio;camera.fov=58+zoom*9-5*q;camera.updateProjectionMatrix()
-streaks.forEach((g,i)=>{g.visible=(boost>0||kick>0||drift>.12)&&!stun;g.position.copy(f.at(x*3.15+(i?1:-1)*.19)).addScaledVector(f.v,-1.66);g.rotation.y=f.yaw;g.scale.z=(boost||kick?1:drift*.5)+.12*Math.sin(t*64);g.position.addScaledVector(f.v,.95*(1-g.scale.z));g.children[0].material=drift>=1?mats.lemon:mats.ice})
+streaks.forEach((g,i)=>{g.visible=runLevel>0&&(boost>0||kick>0||drift>.12)&&!stun;g.position.copy(f.at(x*3.15+(i?1:-1)*.19)).addScaledVector(f.v,-1.66);g.rotation.y=f.yaw;g.scale.z=(boost||kick?1:drift*.5)+.12*Math.sin(t*64);g.position.addScaledVector(f.v,.95*(1-g.scale.z));g.children[0].material=drift>=1?mats.lemon:mats.ice})
 drawMap(d);limitBuildings(d)
 world.fog.color.set(weather?'#adbedf':'#ffdbe0')
 road.uniforms.wet.value=weather===1?1:0
@@ -812,12 +992,12 @@ function refresh(){
 let running=mode==='run'||mode==='pause',lv=levels[selected],next=levels[data.level+1]
 $('money').textContent=Math.max(0,data.cash+(running&&!trial?pay:0)).toLocaleString('ko-KR')
 if(!running){
-$('rank').textContent='Lv.'+(selected+1)+' '+lv.name+' · 탈것 보기'
+$('rank').textContent=showBike?'PCX · 무료 시승':'Lv.'+(selected+1)+' '+lv.name+' · 탈것 보기'
 $('career').innerHTML='<strong>'+(next?data.cash>=next.cost?next.name+' 구매 가능':next.name+'까지 '+won(next.cost-data.cash):'최고 일급 '+won(data.bestDay))+'</strong><p>“'+lv.quote+'”</p><small>기본 '+won(lv.fee)+' / 건 · 누적 '+data.total+'건</small>'
 $('hint').textContent=next&&data.cash>=next.cost?'차고에서 '+next.name+' 구매 가능!':'배달 한 건에 '+won(lv.fee+data.box*800)+'부터 · 45초 도전!'
 if(!next)$('hint').textContent='모든 탈것 수집 완료 · 최고 일급에 도전!'
 return}
-$('raceHud').innerHTML='<b>'+rank+'</b> / 4'+(trial?' 시승':'')+'<br><strong>'+Math.round(velocity*([.8,1.65,2.15,3.4,3.8,4,4.2,4.4,4.6,4.8][runLevel]))+'</strong> km/h'
+$('raceHud').innerHTML='<b>'+rank+'</b> / 4'+(trial?' 시승':'')+'<br><strong>'+Math.round(velocity*([.8,1.65,2.15,3.4,3.8,4,4.2,4.4,4.6,4.8][runLevel]))+'</strong> km/h<small>Lv.'+(runLevel+1)+' '+levels[runLevel].name+'</small>'
 $('boost').textContent=boost>0?'⚡ 가속 중':kick>0?'⚡ 코너 가속':drift>=1?'✦ 충전 완료':charge===100?'⚡ 부스터':'⚡ '+charge+'%'
 $('boost').disabled=charge<100||boost>0
 $('task').textContent=(loaded?'🟢 배달':'🟡 픽업')+' '+(['왼쪽','중앙','오른쪽'][(rows.find(r=>r.type==='goal')||{l:0}).l+1])+' · '+count+'건'+(rush?' · 피크타임':'')
@@ -852,7 +1032,7 @@ let l=data[k],cost=(l+1)*5000
 return [n+' Lv.'+l+'　'+(l==4?'MAX':won(cost))+'<small>'+d+'</small>',()=>{if(data.cash<cost||l>=4)return;data.cash-=cost;data[k]++;tone(990);save();rider();gear()},l>=4||data.cash<cost]})
 modal('장비 강화','보유 '+won(data.cash)+'<small>모든 탈것에 적용돼요</small>',[...opts,['차고로',shop,false,'big']])}
 function ladder(){
-show('ladder');modal('탈것  '+(data.level+1)+' / '+levels.length,'<small>보유한 탈것을 누르면 바꿔 탈 수 있어요</small><div class="ladder" id="levels"></div>',[['차고로',shop,false,'big'],['홈으로',home]])
+if(showBike)previewRide(false);show('ladder');modal('탈것  '+(data.level+1)+' / '+levels.length,'<small>보유한 탈것을 누르면 바꿔 탈 수 있어요</small><div class="ladder" id="levels"></div>',[['차고로',shop,false,'big'],['홈으로',home]])
 levels.forEach((lv,i)=>{let bt=document.createElement('button');bt.disabled=i>data.level;bt.innerHTML='Lv.'+(i+1)+' '+lv.name+' · '+(i>data.level?man(lv.cost):i===selected?'선택 중':'보유')+'<small>건당 '+won(lv.fee)+' · '+lv.quote+'</small>';bt.onclick=()=>equip(i);$('levels').append(bt)})}
 function start(){
 if(showBike)previewRide(false);sideSpeed=follow=drift=kick=zoom=boost=charge=velocity=steering=travel=0;rank=4;finger=null;foes=[4,9,15];
@@ -915,7 +1095,7 @@ rows=rows.filter(r=>!r.done);if(!rows.some(r=>r.type=='goal'))spawn(Math.min(25,
 refresh();}
 function move(s){if(mode=='run')lane=clamp(Math.round(lane)+s,-1,1)}
 function accelerate(){if(mode==='run'&&charge>=100&&boost<=0){boost=2.4;charge=0;tone(1250);toast('⚡ 부스터!')}}
-function previewRide(value){showBike=value;$('demo').textContent=value?'무료 시승 ▶':'PCX 미리보기';$('backRide').hidden=!value;$('hint').textContent=value?'PCX 시승은 보유금에 영향을 주지 않아요':'강아지를 골라 배달을 시작하세요'}
+function previewRide(value){showBike=value;refresh();$('demo').textContent=value?'무료 시승 ▶':'PCX 미리보기';$('backRide').hidden=!value;$('hint').textContent=value?'PCX 시승은 보유금에 영향을 주지 않아요':'강아지를 골라 배달을 시작하세요'}
 $('backRide').onclick=()=>previewRide(false)
 $('demo').onclick=()=>{if(!showBike){previewRide(true);return}previewRide(false);oldRide=selected;trial=true;selected=4;rider();start();toast('PCX 시승 · 수입 저장 안 됨')}
 $('boost').onclick=accelerate
@@ -939,6 +1119,6 @@ let last=performance.now()
 function loop(now){let dt=Math.min(.08,(now-last)/1000);last=now;t+=dt;if(mode=='run'){if(intro>0)intro=Math.max(0,intro-dt);else step(dt)}else if(mode=='home')dist+=dt*2;draw();requestAnimationFrame(loop)}
 for(let i=0;i<4;i++)$('dog'+i).onclick=()=>{chooseDog(i);tone(540+80*i)}
 chooseDog(data.dog)
-onresize=resize;if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);resize();home();if(window.location?.hash==='#scooter'){chooseDog(0,false);previewRide(true)}$('boot-note').hidden=true;init();requestAnimationFrame(loop)
+onresize=resize;if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);resize();home();$('boot-note').hidden=true;init();requestAnimationFrame(loop)
 </script></html>
 
