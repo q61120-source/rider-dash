@@ -374,6 +374,18 @@ function save(){try{localStorage.riderV2=JSON.stringify(data)}catch{}}
 let c,W,H,F,Y,scale,ratio,mode='home',t=0,dist=0,lane=0,x=0,rows=[],timer,count,pay,loaded,stun,combo,notice=0,quiet=false,ac
 function tone(f,d=.12){try{const Audio=window.AudioContext||window.webkitAudioContext;if(quiet||!Audio)return;if(!ac)ac=new Audio();ac.resume().catch(()=>{});let a=ac.createOscillator(),v=ac.createGain();a.type='triangle';a.frequency.value=f;a.connect(v);v.connect(ac.destination);v.gain.value=.14;v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);a.start();a.stop(ac.currentTime+d)}catch{}}
 function siren(){tone(780,.14);setTimeout(()=>tone(540,.18),140);setTimeout(()=>tone(780,.14),320)}
+const bgmTracks=['bgm/bgm1.mp3','bgm/bgm2.mp3','bgm/bgm3.mp3']
+const bgm=new Audio();bgm.loop=true;bgm.volume=.36;bgm.preload='auto'
+let lastBgm=-1
+function startBgm(){
+ let pool=bgmTracks.map((_,i)=>i).filter(i=>i!==lastBgm)
+ let idx=pool[Math.floor(Math.random()*pool.length)]
+ lastBgm=idx
+ try{bgm.pause();bgm.src=bgmTracks[idx];bgm.currentTime=0;if(!quiet)bgm.play().catch(()=>{})}catch{}
+}
+function pauseBgm(){try{bgm.pause()}catch{}}
+function resumeBgm(){try{if(!quiet&&bgm.src)bgm.play().catch(()=>{})}catch{}}
+function stopBgm(){try{bgm.pause();bgm.currentTime=0}catch{}}
 function box(x,y,w,h,color,r=0,b=0){c.beginPath();c.roundRect(x,y,w,h,r);paint(color,b)}
 function paint(color,b){c.fillStyle=color;c.fill();if(b){c.strokeStyle=ink;c.lineWidth=b;c.stroke()}}
 function oval(x,y,w,h,color,b=0){c.beginPath();c.ellipse(x,y,w,h,0,0,7);paint(color,b)}
@@ -1392,7 +1404,7 @@ $('skyInfo').textContent=['☀ 맑음','☔ 비 +1,000원','❄ 눈 +2,000원'][
 $('progress').max=next?next.cost:Math.max(1,data.bestDay,100000);$('progress').value=Math.max(0,next?data.cash+pay:pay)
 }
 function show(m){
-mode=m;$('world').hidden=m==='home'&&!tour;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('boardBtn').hidden=m!='home';$('dialog').hidden=['home','run'].includes(m);$('toast').textContent='';refresh()}
+mode=m;if(m==='pause')pauseBgm();else if(m!=='run')stopBgm();$('world').hidden=m==='home'&&!tour;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('boardBtn').hidden=m!='home';$('dialog').hidden=['home','run'].includes(m);$('toast').textContent='';refresh()}
 function modal(title,body,buttons){
 let el=$('card');el.innerHTML='<h2>'+title+'</h2>'+body
 for(let [title,fn,off,style] of buttons){let bt=document.createElement('button');bt.innerHTML=title;bt.onclick=fn;bt.disabled=!!off;bt.className=style||'';el.append(bt)}
@@ -1586,7 +1598,7 @@ dangerBonus=0;policeFines=0
 // Police dog patrol is pure luck per round: ~68% none, ~28% once, ~4% twice.
 let roll=Math.random()
 copPlan=roll<.68?[]:roll<.96?[6+Math.random()*17]:[6+Math.random()*7,17+Math.random()*7]
-runLevel=selected;intro=runLevel>=3?1.2:0;weather=rain=snow=tips=fares=chain=0;firstSky=Math.random()<.5?1:2;weatherTimes=[3.5+Math.random()*2,10.5+Math.random()*2,15.5+Math.random()*2,23.5+Math.random()*2.5];timer=roundTime;rows=[];count=pay=x=lane=dist=stun=combo=hits=notice=0;loaded=false;settled=false;rush=false;spawn(Math.max(20,contact+cruise()*1.25),0);show('run');rider();tone(550)
+runLevel=selected;intro=runLevel>=3?1.2:0;weather=rain=snow=tips=fares=chain=0;firstSky=Math.random()<.5?1:2;weatherTimes=[3.5+Math.random()*2,10.5+Math.random()*2,15.5+Math.random()*2,23.5+Math.random()*2.5];timer=roundTime;rows=[];count=pay=x=lane=dist=stun=combo=hits=notice=0;loaded=false;settled=false;rush=false;spawn(Math.max(20,contact+cruise()*1.25),0);show('run');startBgm();rider();tone(550)
 if(trial)toast('PCX 시승 · '+(wearHelmet?'하이바 착용':'하이바 미착용 +500원/건'))}
 function spawn(z,l=Math.floor(Math.random()*3)-1){
 let other=[-1,0,1].filter(v=>v!=l);if(Math.random()<.5)other.reverse();
@@ -1764,8 +1776,8 @@ evs.forEach((ev,i)=>$('drive').addEventListener(ev,[steer,drag,release,release][
 $('pause').onclick=()=>{
  finger=null;show('pause')
  let rule=motorbike(runLevel)?'포트홀 충격 시 내구도 −20%<br>0%가 되면 '+(trial?'시승 종료':'폐차 후 아래 등급으로 교체'):'도보·자전거는 포트홀에서 잠시 감속'
- modal('잠깐 정차 중','<div class="rules">'+roundTime+'초 동안 빠르게 가속해요<br>탭·드래그로 이동 · 점프 버튼 또는 스페이스바<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>라바콘은 옆으로 피하세요<br>픽업 후 충돌 시 음식값 24,000원 변상<br>하이바 미착용 시 건당 +500원 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원</div>',[['계속 달리기',()=>show('run'),false,'big'],['그만두고 정산',()=>finish(true)]])}
-$('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'×':'♪';tone(650)}
+ modal('잠깐 정차 중','<div class="rules">'+roundTime+'초 동안 빠르게 가속해요<br>탭·드래그로 이동 · 점프 버튼 또는 스페이스바<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>라바콘은 옆으로 피하세요<br>픽업 후 충돌 시 음식값 24,000원 변상<br>하이바 미착용 시 건당 +500원 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원</div>',[['계속 달리기',()=>{show('run');resumeBgm()},false,'big'],['그만두고 정산',()=>finish(true)]])}
+$('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'×':'♪';if(quiet)pauseBgm();else if(mode==='run')resumeBgm();tone(650)}
 onkeydown=e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.repeat)return;if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key=='Escape'&&mode=='run')$('pause').click()}
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='run')$('pause').click()}
 let last=performance.now()
