@@ -107,6 +107,10 @@ button,.pill,article{border:3px solid #211c2c;box-shadow:0 4px #211c2c,inset 0 -
 #danger.now{background:#ab2939;color:#fff;border-color:#fff1bb}
 #danger.cop{background:#1b3878;color:#e7f4ff;border-color:#74c0ff}
 #danger.cat{background:#34262f;color:#ffe6dd;border-color:#ff5442}
+#copFlash{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0;background:radial-gradient(ellipse at center,rgba(255,20,48,.1) 36%,rgba(255,18,45,.64) 100%);box-shadow:inset 0 0 58px 18px rgba(255,24,52,.8)}
+#copFlash.on{animation:copStrobe .34s ease-in-out infinite}
+#copFlash.bust{animation:copStrobe .2s ease-in-out infinite;background:radial-gradient(ellipse at center,rgba(255,20,48,.24) 30%,rgba(255,15,40,.82) 100%)}
+@keyframes copStrobe{0%,100%{opacity:1}50%{opacity:.08}}
 #helmetBtn{position:absolute;left:3%;top:38%;font-size:min(2.9vw,1.46vh);padding:6px 8px;border:2px solid #37263e;background:#fff6c7;color:#241d3d}
 #helmetBtn[aria-pressed=false]{background:#ffe2d9;border-color:#b73336;color:#911f2b}
 .helmet-opts{display:grid;gap:8px;margin:10px 0 4px;text-align:left}
@@ -297,7 +301,7 @@ button,#rank,article,.summary{border-radius:18px}
   </g>
 </svg>
 </h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="helmetBtn" aria-pressed="true">🪖 하이바 ON</button><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>바둑이</button></div><div id="hint">30초 동안 최대한 많이 배달해 봐!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
-<section id="drive" hidden><canvas width="240" height="240" id="course"></canvas><div id="raceHud"></div><div id="task"></div><div id="daily"><span id="income"></span><div id="skyInfo"></div><progress id="progress" value="0" max="50000"></progress></div><div id="danger" hidden></div><footer><button id="left">◀</button><button id="jump" aria-label="점프">↑ 점프</button><button id="right">▶</button></footer></section>
+<section id="drive" hidden><div id="copFlash"></div><canvas width="240" height="240" id="course"></canvas><div id="raceHud"></div><div id="task"></div><div id="daily"><span id="income"></span><div id="skyInfo"></div><progress id="progress" value="0" max="50000"></progress></div><div id="danger" hidden></div><footer><button id="left">◀</button><button id="jump" aria-label="점프">↑ 점프</button><button id="right">▶</button></footer></section>
 <div id="toast"></div><section id="dialog" hidden><article id="card"></article></section>
 </main>
 <script>
@@ -350,7 +354,7 @@ function healthCaption(i){
  let hp=health(i)
  return '<div class="hp'+(hp<=damage?' low':'')+'">내구도 '+hp+'%<span><em style="width:'+hp+'%"></em></span></div>'
 }
-let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[],wearHelmet=data.helmet,dangerBonus=0,policeFines=0,copPlan=[],catThefts=0,catPlan=[],cat=null
+let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[],wearHelmet=data.helmet,dangerBonus=0,policeFines=0,copPlan=[],copBurst=0,catThefts=0,catPlan=[],cat=null
 const loss=24000,fine=20000,riskBonus=500,catLoss=20000
 let showBike=false,intro=0
 const puppies=['바둑이','시바견','블랙탄','실버푸들']
@@ -531,6 +535,8 @@ function jumpUI(){
   let msg=wearHelmet?'👮 전방 경찰견 단속 · 하이바 안전':'🚨 전방 경찰견 단속! (하이바 미착용)'
   if(warn.textContent!==msg)warn.textContent=msg
  }
+ let fl=$('copFlash'),flCls=copBurst>0?'bust':cop?'on':''
+ if(fl.className!==flCls)fl.className=flCls
 }
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
 // The broken asphalt and road paint are shared by the 3D decal and the lightweight renderer.
@@ -1495,7 +1501,7 @@ $('skyInfo').textContent=['☀ 맑음','☔ 비 +1,000원','❄ 눈 +2,000원'][
 $('progress').max=next?next.cost:Math.max(1,data.bestDay,100000);$('progress').value=Math.max(0,next?data.cash+pay:pay)
 }
 function show(m){
-mode=m;if(m==='pause')pauseBgm();else if(m!=='run')stopBgm();$('world').hidden=m==='home'&&!tour;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('boardBtn').hidden=m!='home';$('dialog').hidden=['home','run'].includes(m);$('toast').textContent='';refresh()}
+mode=m;if(m==='pause')pauseBgm();else if(m!=='run'){stopBgm();if($('copFlash'))$('copFlash').className=''}$('world').hidden=m==='home'&&!tour;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('boardBtn').hidden=m!='home';$('dialog').hidden=['home','run'].includes(m);$('toast').textContent='';refresh()}
 function modal(title,body,buttons){
 let el=$('card');el.innerHTML='<h2>'+title+'</h2>'+body
 for(let [title,fn,off,style] of buttons){let bt=document.createElement('button');bt.innerHTML=title;bt.onclick=fn;bt.disabled=!!off;bt.className=style||'';el.append(bt)}
@@ -1685,7 +1691,7 @@ wearHelmet=!!useHelmet
 if(!trial&&!owns(selected)){selected=bestRide()}
 sideSpeed=follow=drift=zoom=velocity=steering=travel=0;rank=4;finger=null;foes=[3.5,8,13]
 jumping=bump=pitsHit=pitsCleared=0;wrecks=[];passedPit=null;passedCop=null;startingRide=selected;trialHealth=100;nextPit=2
-dangerBonus=0;policeFines=0;catThefts=0;cat=null
+dangerBonus=0;policeFines=0;copBurst=0;catThefts=0;cat=null
 // Police dog patrol is pure luck per round: ~68% none, ~28% once, ~4% twice.
 let roll=Math.random()
 copPlan=roll<.68?[]:roll<.96?[6+Math.random()*17]:[6+Math.random()*7,17+Math.random()*7]
@@ -1708,13 +1714,13 @@ function cruise(){
 function nextGate(){
  let elapsed=roundTime-timer,p=clamp(elapsed/roundTime,0,1),speed=cruise()
  let gap=Math.max(Math.min(17.2,12.2+runLevel*.72),speed*(1.02-.3*p))
- if(copPlan.length&&elapsed>=copPlan[0]&&timer>2.2){
+ if(copPlan.length&&elapsed>=copPlan[0]&&timer>2.4){
   copPlan.shift()
-  let ahead=speed*1.45
+  let ahead=speed*1.75
   rows=rows.filter(r=>r.type!=='coin')
   rows.push({z:contact+ahead,l:0,type:'cop'})
   gap=Math.max(gap,ahead+speed*.92)
-  tone(520,.08)
+  tone(820,.09);setTimeout(()=>tone(620,.11),100)
  }else if(elapsed>=nextPit&&timer>1.5){
   let ahead=speed*(1.22-.25*p)
   let l=clamp(Math.round(x),-1,1)
@@ -1785,7 +1791,7 @@ weather=skyAt(roundTime-timer)
 if((notice-=dt)<0)$('toast').textContent='';
 if(timer<=10&&!rush){rush=true;toast('피크타임! 속도가 훨씬 빨라져요');tone(900)}
 let jumpBefore=jumping
-jumping=Math.max(0,jumping-dt);bump=Math.max(0,bump-dt)
+jumping=Math.max(0,jumping-dt);bump=Math.max(0,bump-dt);copBurst=Math.max(0,copBurst-dt)
 zoom+=((1-timer/roundTime)-zoom)*(1-Math.exp(-dt*6))
 if(finger&&finger.hold&&timer<finger.since-.18)lane=clamp(lane+finger.dir*dt*3.1,-1.42,1.42)
 let delta=x-lane, spring=19, v=sideSpeed+spring*delta, fade=Math.exp(-spring*dt)
@@ -1852,7 +1858,7 @@ let before=r.z-contact;r.z-=d;if(!r.done&&r.z<=contact){r.done=true;
 if(r.type==='cop'){
  passedCop=r
  if(!wearHelmet){
-  policeFines++;pay-=fine;bump=.45;combo=0;siren()
+  policeFines++;pay-=fine;bump=.45;copBurst=.9;combo=0;siren()
   toast('🚨 경찰견 단속 적발!\n하이바 미착용 범칙금 −20,000원',true)
  }else{
   tone(880,.1);toast('👮 경찰견 단속 통과!\n하이바 착용 · 안전운행!')
