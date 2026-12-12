@@ -74,11 +74,26 @@ h1 span{color:#ffaf32}#career{top:34%}#career small{color:#30233a}#rank{top:26%;
 #world{image-rendering:auto}#daily{top:16%;width:76%}#task{top:10%}#toast{top:26%}
 #drive footer{bottom:max(4%,env(safe-area-inset-bottom))}#drive footer button{height:clamp(48px,8vh,75px)}
 #drive{touch-action:none}#career small{font-size:min(3.6vw,1.55vh)}
+main{background:linear-gradient(165deg,#b9e6ff 2%,#fff2e0 51%,#ffe1c1 75%,#ffc995)}
+#home:before{content:"";position:absolute;top:62.5%;left:29%;width:42%;height:4%;background:radial-gradient(ellipse,#68382f50,transparent 70%);z-index:-1}
+#world{z-index:0}#front{z-index:1}#home,#drive,#toast{z-index:2}
+#dogs{position:absolute;top:66.5%;width:94%;display:flex;justify-content:space-evenly;gap:1.5%;height:12.5%}
+#dogs button{position:relative;padding:2px 0 5px;width:23%;background:#fff9ed;border:2px solid #fff;box-shadow:0 3px #b4755840;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:min(3.2vw,1.65vh)}
+#dogs canvas{position:static;width:min(95%,8vh);height:auto;aspect-ratio:1;image-rendering:auto;min-height:0;object-fit:contain}
+#dogs button[aria-pressed=true]{background:#fff5c3;border:3px solid #ff7838;box-shadow:0 3px #cc5424;transform:translateY(-3px)}
+#dogs button[aria-pressed=true]:after{content:'✓';position:absolute;right:-4px;top:-6px;border-radius:50%;color:white;background:#f56931;padding:2px 5px}
+button,#rank,article,.summary{border-radius:18px}
+h1{top:10%;font-size:min(15vw,8.6vh);transform:rotate(-4deg);letter-spacing:-.09em}
+#rank{top:22%;box-shadow:0 3px #402137}#career{top:29%}#career strong{font-size:min(5vw,2.6vh)}#career p{font-size:min(3.6vw,1.85vh);margin:2px}
+#career small{display:none}
+#hint{bottom:16%;background:none;text-shadow:none;color:#693b39;padding:0;font-size:min(3.5vw,1.75vh)}
+#demo{top:39%;right:3%;font-size:min(3vw,1.55vh);padding:7px 9px;border:2px solid #37263e;background:#fff}
+#start,#shop{border-radius:22px}#daily{width:85%}
 </style>
 <main id="game"><div id="boot-note">게임을 준비하고 있어요<br>이 안내가 계속 보이면 파일 미리보기에서 실행이 제한된 상태일 수 있어요<br>브라우저에서 게임 페이지를 열어 주세요</div>
 <canvas id="sky"></canvas><canvas id="world"></canvas><canvas id="front"></canvas>
 <header><div class="pill"><i>₩</i><b id="money"></b></div><div class="pill" id="clock" hidden></div><button id="sound" aria-label="소리">♪</button><button id="pause" hidden>Ⅱ</button></header>
-<section id="home"><h1><span>딸배</span>키우기</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="demo">PCX 무료 시승</button><div id="hint">45초 동안 최대한 많이 배달해 봐!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
+<section id="home"><h1><span>딸배</span>키우기</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="demo">PCX 무료 시승</button><div id="dogs" aria-label="강아지 선택"><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>바둑이</button><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button></div><div id="hint">45초 동안 최대한 많이 배달해 봐!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
 <section id="drive" hidden><div id="raceHud"></div><div id="task"></div><div id="daily"><span id="income"></span><div id="skyInfo"></div><progress id="progress" value="0" max="50000"></progress></div><footer><button id="left">◀</button><button id="boost">⚡ 0%</button><button id="right">▶</button></footer></section>
 <div id="toast"></div><section id="dialog" hidden><article id="card"></article></section>
 </main>
@@ -104,6 +119,12 @@ const levels=[
 data.level=Math.min(levels.length-1,Math.floor(data.level));
 let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[]
 const loss=24000
+const puppies=['바둑이','시바견','블랙탄','실버푸들']
+if(!Number.isInteger(data.dog)||!puppies[data.dog])data.dog=0
+function chooseDog(i){
+data.dog=i;save()
+for(let j=0;j<4;j++)$('dog'+j).setAttribute('aria-pressed',String(j===i))
+}
 let selected=data.level,runLevel=0,hits=0,settled=false,rush=false;
 const won=n=>n.toLocaleString('ko-KR')+'원';
 const man=n=>(n/10000)+'만 원';
@@ -267,7 +288,39 @@ if(i%80===0)for(let j=0;j<16;j++)obj(cube,j%2?white:dark,j*.68-5.12,.05,.68,.045
 for(let {shape,mat,arr} of batch.values()){let mesh=new T.InstancedMesh(shape,mat,arr.length);arr.forEach((matrix,i)=>mesh.setMatrixAt(i,matrix));world.add(mesh)}
 const shadow=new T.MeshBasicMaterial({color:0x201632,transparent:true,opacity:.34,depthWrite:false})
 function shade(g,w,l){let sh=new T.Mesh(ball,shadow);sh.position.y=.07;sh.scale.set(w,.04,l);g.add(sh)}
-function pilot(l,col){
+const fur=['#d6813f','#f2a340','#292737','#a6a7b1'],milk=['#fff6e9','#fff0cf','#cf7136','#c9c9d0'],collars=['#ea485b','#009b99','#ff762e','#926add']
+const smooth=new T.SphereGeometry(.5,36,26)
+function dogHead(kind){
+let head=group(),coat=fur[kind],patch=milk[kind],flop=kind===0||kind===3,puff=kind===3,tan=kind===2
+function oval(col,x,y,z,w,h,l,rz=0){return put(head,smooth,col,x,y,z,w,h,l,rz)}
+oval(coat,0,.05,0,tan?1.78:2,1.76,1.72)
+oval(coat,0,-.22,-.01,tan?1.83:2.1,1.29,1.71)
+if(kind===0)oval(patch,0,.21,-.734,.37,1.25,.32)
+if(!tan&&!puff)oval(patch,0,-.46,-.325,1.86,.87,1.22)
+if(puff)for(let i=0;i<9;i++)oval(coat,.68*Math.sin(i*.7),.62*Math.cos(i*.7)+.12,-.07,.75,.73,1.41)
+let ears=[]
+for(let side of [-1,1]){
+let ear=group();head.add(ear);ear.position.set(side*(flop?.8:.57),flop?.62:.48,0);ears.push(ear)
+if(flop){
+ear.rotation.z=side*(puff?.19:.62)
+put(ear,smooth,puff?'#828391':'#c56a30',0,puff?-.66:-.47,-.09,puff?.83:.68,puff?1.36:1.06,.93)
+if(puff)for(let j=0;j<5;j++)put(ear,smooth,'#9495a2',Math.cos(j*1.25)*.2,-.79+.26*Math.sin(j*1.25),-.23,.57,.67,.77)
+}else{
+ear.rotation.z=-side*.18
+let eg=new T.LatheGeometry([[0,0],[.33,.01],[.32,.21],[.22,.52],[.11,tan?.91:.76],[.05,tan?1:.82],[0,tan?1.02:.84]].map(a=>new T.Vector2(...a)),24)
+put(ear,eg,coat,0,0,0,1,1,1)
+put(ear,eg,tan?'#cc6e36':'#ffcc9e',0,.1,-.105,.68,.76,.84)
+}
+if(tan||kind===1)oval(patch,side*.31,.29,-.826,.23,.124,.092,-side*.35)
+oval('#221c24',side*.418,.02,-.804,.18,.212,.155)
+oval('#fffaf7',side*.418-.022,.06,-.876,.041,.043,.024)
+if(!tan)oval(patch,side*.123,-.285,-.901,.43,.357,.29)
+}
+if(tan)oval(patch,0,-.319,-.76,1.02,.77,.56)
+oval(tan?'#1b1821':'#422d2a',0,-.156,-1.035,tan?.443:.325,tan?.275:.206,.19)
+oval('#816560',-.045,-.11,-1.119,.104,.032,.024)
+head.userData.ears=ears;return head}
+function pilot(l,col,kind){
 let g=group(),body=group(),feet=[],wheels=[];world.add(g);g.add(body);shade(g,1.9,2.6)
 let add=(...args)=>put(body,...args),bike=l>=3,walk=l===0
 if(!walk){
@@ -286,22 +339,48 @@ if(l>=8)add(cube,yellow,0,1.19,1.32,1.15,.08,.14)
 }
 for(let side of [-1,1]){
 let leg=group();body.add(leg);leg.position.set(side*(walk?.25:.49),1.23,0);feet.push(leg)
-put(leg,tube,'#244873',0,-.48,0,.31,walk?1:.76,.31);put(leg,ball,white,0,walk?-1:-.85,-.09,.44,.33,.65)
-add(ball,col,side*.54,1.58,-.27,.39,.51,.92)
-add(ball,dark,side*.58,1.53,-.63,.29,.33,.33)}
-add(ball,col,0,1.64,0,1.07,1.22,.93)
-add(ball,'#f48630',0,2.6,-.12,1.55,1.35,1.42)
-add(ball,col,0,2.82,-.13,1.67,1.21,1.58)
-add(tube,dark,0,2.65,-.13,1.66,.23,1.55)
-add(ball,white,0,3.07,-.13,.24,.74,1.37)
-for(let side of [-1,1]){add(cone,'#f58428',side*.54,3.33,-.05,.49,.63,.51,-side*.25);add(ball,white,side*.78,2.69,-.08,.18,.29,.28)}
-add(cube,dark,0,1.76,.68,1.31,1.09,.85);add(cube,l>=6?col:yellow,0,1.75,.71,1.26,1,.85)
+put(leg,tube,fur[kind],0,-.48,0,.31,walk?1:.76,.31);put(leg,ball,milk[kind],0,walk?-1:-.85,-.09,.44,.33,.65)
+add(ball,fur[kind],side*.54,1.58,-.27,.39,.51,.92)
+add(ball,milk[kind],side*.58,1.53,-.63,.29,.33,.33)}
+add(ball,fur[kind],0,1.56,0,1.18,1.48,1.08);add(ball,milk[kind],0,1.51,-.34,.83,1.04,.54)
+let head=dogHead(kind);body.add(head);head.position.set(0,2.91,-.1)
+add(tube,collars[kind],0,2.06,-.08,1.09,.26,1)
+add(ball,yellow,0,2,-.59,.19,.21,.1)
+add(cube,dark,0,1.76,.68,1.31,1.09,.85);add(cube,collars[kind],0,1.75,.71,1.26,1,.85)
 add(cube,dark,0,2.08,.73,1.34,.09,.88);add(cube,white,0,1.75,1.15,.59,.38,.03);add(cube,red,0,1.77,1.18,.29,.1,.03)
-return {g,body,feet,wheels,l}}
-let player,others=[pilot(3,red),pilot(5,blue),pilot(7,green)]
+return {g,body,feet,wheels,l,kind,head}}
+let player,others=[],lastKind=-1
+let studio=new T.Scene(),portrait=new T.OrthographicCamera(-2,2,2,-2,.1,40)
+studio.add(new T.HemisphereLight(0xfff9ef,0xf7e9f8,1.65))
+let light=new T.DirectionalLight(0xffedd4,2.05);light.position.set(4,7,-5);studio.add(light)
+let edge=new T.DirectionalLight(0xe6edff,1.8);edge.position.set(-4,4,4);studio.add(edge)
+let samples=fur.map((_,i)=>{let h=dogHead(i);studio.add(h);h.visible=false;return h})
+let done=false,model=null
+function present(){
+let aspect=W/H
+function focus(size,y,z){portrait.left=-size*aspect;portrait.right=size*aspect;portrait.top=size;portrait.bottom=-size;portrait.position.set(0,y,z);portrait.lookAt(0,y,0);portrait.updateProjectionMatrix()}
+if(!done){
+focus(1.54/Math.min(1,aspect),.15,-8)
+for(let i=0;i<4;i++){
+let h=samples[i];h.visible=true;gl.render(studio,portrait)
+let el=$('dogPic'+i),ctx=el.getContext('2d'),w=gl.domElement.width,H=gl.domElement.height,n=Math.min(w,H)
+ctx.drawImage(gl.domElement,(w-n)/2,(H-n)/2,n,n,0,0,160,160);h.visible=false
+}
+done=true}
+if(!model||model.kind!==data.dog||model.l!==selected){
+if(model)studio.remove(model.g)
+model=pilot(selected,levels[selected].color,data.dog);studio.add(model.g)}
+focus(6.9,2.05,-9)
+model.g.rotation.y=-.36+.24*Math.sin(t*.92)
+model.head.rotation.y=.13*Math.sin(t*1.35)
+model.head.rotation.z=.05*Math.sin(t*2)
+model.head.position.y=2.91+.035*Math.sin(t*3.2)
+model.g.position.y=.04*Math.sin(t*2.1)
+gl.render(studio,portrait)
+}
 function pose(p,d,u,bend){
 let f=frame(d);p.g.position.copy(f.at(u));p.g.rotation.y=f.yaw;p.body.rotation.z=-bend*.24;p.body.rotation.y=-bend*.13
-p.feet.forEach((leg,i)=>leg.rotation.x=p.l<3?Math.sin(d*2+i*Math.PI)*.64:-.27)
+p.head.rotation.y=-bend*.39+.12*Math.sin(t*2);p.head.rotation.z=-bend*.11;p.head.userData.ears.forEach(e=>e.rotation.x=-.1+.12*Math.sin(t*10));p.feet.forEach((leg,i)=>leg.rotation.x=p.l<3?Math.sin(d*2+i*Math.PI)*.64:-.27)
 p.wheels.forEach(w=>w.rotation.x=-d/.47)
 p.body.position.y=p.l===0?.085*Math.abs(Math.sin(d*2)):.013*Math.sin(d*2)}
 let targets={}
@@ -314,7 +393,9 @@ if(key!=='coin')put(g,ring,key==='pick'?yellow:green,0,.08,0,3,3,.55,0,1.57)
 }}
 targets.extra=targets.cone.clone();world.add(targets.extra)
 return function(){
-if(!player||player.l!==runLevel){if(player)world.remove(player.g);player=pilot(runLevel,levels[runLevel].color)}
+if(mode==='home'){present();return}
+if(lastKind!==data.dog){for(let p of others)world.remove(p.g);others=[3,5,7].map((l,i)=>pilot(l,[red,blue,green][i],(data.dog+i+1)%4));lastKind=data.dog}
+if(!player||player.l!==runLevel||player.kind!==data.dog){if(player)world.remove(player.g);player=pilot(runLevel,levels[runLevel].color,data.dog)}
 let d=travel+4,f=frame(d),bend=clamp((lane-x)*.94+steering*.35,-1,1)
 pose(player,d,x*3.15,bend)
 others.forEach((p,i)=>{let gap=foes[i]-travel;p.g.visible=gap>-1&&gap<92;if(p.g.visible)pose(p,d+gap,[-4.52,4.52,-4.45][i]+.23*Math.sin(foes[i]*.19),0)})
@@ -322,8 +403,8 @@ Object.values(targets).forEach(g=>g.visible=false)
 for(let row of rows){if(row.done)continue;let key=row.type==='goal'?(loaded?'drop':'pick'):row.type;if(key==='cone'&&targets.cone.visible)key='extra'
 let g=targets[key],fr=frame(d+(row.z-5.43)*1.55);g.visible=true;g.position.copy(fr.at(row.l*3.15));g.rotation.y=fr.yaw}
 let ratio=W/H,camD=Math.max(6.5,4.75/ratio),back=frame(d-camD)
-camera.position.copy(back.at(x*1.7,camD*.5+1.1))
-let look=frame(d+6);camera.lookAt(look.at(x*1.2,1.2))
+camera.position.copy(f.at(x*2.2,camD*.52+1.15)).addScaledVector(f.v,-camD)
+let look=frame(d+6);camera.lookAt(f.at(x*1.5,1.02).addScaledVector(f.v,6))
 camera.aspect=ratio;camera.fov=boost>0?67:61;camera.updateProjectionMatrix()
 road.roughness=weather===1?.15:.6;world.fog.color.set(weather?'#b1c8db':'#ffe2c9')
 gl.render(world,camera)
@@ -364,7 +445,7 @@ let f=$('front').getContext('2d');f.clearRect(0,0,W,H);f.imageSmoothingEnabled=f
 let u=Math.min(W*.64/52,H*.29/50);f.drawImage(art.bike,Math.round(W/2-26*u),Math.round(H*.775-50*u+Math.sin(t*10)*u*.22),52*u,50*u)
 }
 function draw(){
-if(mode==='home'){lobby();return}
+if(mode==='home'){if(tour){$('world').hidden=false;for(let k of ['sky','front'])$(k).getContext('2d').clearRect(0,0,W,H);tour()}else lobby();return}
 if(tour&&['run','pause','end'].includes(mode)){
 c=$('sky').getContext('2d');c.clearRect(0,0,W,H)
 let sky=c.createLinearGradient(0,0,0,H*.65);sky.addColorStop(0,weather?'#7993b1':'#5cbaff');sky.addColorStop(.7,weather?'#c5d4ea':'#ffefdb');sky.addColorStop(1,'#ffd4b8');c.fillStyle=sky;c.fillRect(0,0,W,H)
@@ -410,24 +491,24 @@ else{c.fillStyle='#ffffffe0';c.fillRect(xx,y,4*f,4*f)}
 }
 function refresh(){
 let running=mode==='run'||mode==='pause',lv=levels[selected],next=levels[data.level+1]
-$('money').textContent=Math.max(0,data.cash+(running?pay:0)).toLocaleString('ko-KR')
+$('money').textContent=Math.max(0,data.cash+(running&&!trial?pay:0)).toLocaleString('ko-KR')
 if(!running){
 $('rank').textContent='Lv.'+(selected+1)+' '+lv.name+' · 탈것 보기'
-$('career').innerHTML='<strong>'+(next?next.name+'까지 '+won(Math.max(0,next.cost-data.cash)):'최고 일급 '+won(data.bestDay))+'</strong><p>“'+lv.quote+'”</p><small>기본 '+won(lv.fee)+' / 건 · 누적 '+data.total+'건</small>'
+$('career').innerHTML='<strong>'+(next?data.cash>=next.cost?next.name+' 구매 가능':next.name+'까지 '+won(next.cost-data.cash):'최고 일급 '+won(data.bestDay))+'</strong><p>“'+lv.quote+'”</p><small>기본 '+won(lv.fee)+' / 건 · 누적 '+data.total+'건</small>'
 $('hint').textContent=next&&data.cash>=next.cost?'차고에서 '+next.name+' 구매 가능!':'45초 동안 벌어서 다음 탈것을 사자!'
 if(!next)$('hint').textContent='모든 탈것 수집 완료 · 최고 일급에 도전!'
 return}
 $('raceHud').innerHTML=(trial?'시승 · ':'')+rank+'위 / 4<br>'+Math.round(velocity*([.8,1.65,2.15,3.4,3.8,4,4.2,4.4,4.6,4.8][runLevel]))+' km/h'
 $('boost').textContent=boost>0?'⚡ 가속 중':charge===100?'⚡ 부스터':'⚡ '+charge+'%'
 $('boost').disabled=charge<100||boost>0
-$('task').textContent=(loaded?'🟢 배달':'🟡 픽업')+' · '+count+'건'+(rush?' · 피크타임':'')
+$('task').textContent=(loaded?'🟢 배달':'🟡 픽업')+' '+(['왼쪽','중앙','오른쪽'][(rows.find(r=>r.type==='goal')||{l:0}).l+1])+' · '+count+'건'+(rush?' · 피크타임':'')
 $('clock').textContent=Math.max(0,Math.ceil(timer))+'초'
 $('income').innerHTML='일급 <b>'+won(pay)+'</b> · '+(next?next.name+' '+man(next.cost):'최고 '+won(data.bestDay))
 $('skyInfo').textContent=['☀ 맑음 · 기본 '+won(lv.fee)+' / 건','☔ 비 · 기상할증 +1,000원 / 건','❄ 눈 · 기상할증 +2,000원 / 건'][weather]
 $('progress').max=next?next.cost:Math.max(1,data.bestDay,100000);$('progress').value=Math.max(0,next?data.cash+pay:pay)
 }
 function show(m){
-mode=m;$('world').hidden=m==='home';$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('dialog').hidden=['home','run'].includes(m);$('toast').textContent='';refresh()}
+mode=m;$('world').hidden=m==='home'&&!tour;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('dialog').hidden=['home','run'].includes(m);$('toast').textContent='';refresh()}
 function modal(title,body,buttons){
 let el=$('card');el.innerHTML='<h2>'+title+'</h2>'+body
 for(let [title,fn,off,style] of buttons){let bt=document.createElement('button');bt.innerHTML=title;bt.onclick=fn;bt.disabled=!!off;bt.className=style||'';el.append(bt)}
@@ -525,6 +606,8 @@ onkeydown=e=>{if(e.repeat)return;if(e.code==='Space'&&mode==='run'){e.preventDef
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='run')$('pause').click()}
 let last=performance.now()
 function loop(now){let dt=Math.min(.08,(now-last)/1000);last=now;t+=dt;if(mode=='run')step(dt);else if(mode=='home')dist+=dt*2;draw();requestAnimationFrame(loop)}
+for(let i=0;i<4;i++)$('dog'+i).onclick=()=>{chooseDog(i);tone(540+80*i)}
+chooseDog(data.dog)
 onresize=resize;if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);resize();home();$('boot-note').hidden=true;init();requestAnimationFrame(loop)
 </script></html>
 
