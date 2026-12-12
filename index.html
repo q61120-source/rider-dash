@@ -193,7 +193,7 @@ let f=$('front').getContext('2d');f.clearRect(0,0,W,H);f.imageSmoothingEnabled=f
 let u=Math.min(W*.64/52,H*.29/50);f.drawImage(art.bike,Math.round(W/2-26*u),Math.round(H*.775-50*u+Math.sin(t*10)*u*.22),52*u,50*u)
 }
 function draw(){
-if(mode==='home'){if(gl)gl.clear();lobby();return}
+if(mode==='home'){lobby();return}
 $('sky').getContext('2d').imageSmoothingEnabled=false;$('front').getContext('2d').imageSmoothingEnabled=false
 used=0;c=$('sky').getContext('2d');c.clearRect(0,0,W,H)
 box(W*.64,H*.2,W*.18,W*.18,'#fff2b1')
@@ -235,7 +235,7 @@ $('income').innerHTML='<b>'+won(pay)+'</b> / '+man(levels[runLevel].goal)+(rush?
 $('progress').max=levels[runLevel].goal;$('progress').value=pay;
 }}
 function show(m){
-mode=m;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('dialog').hidden=['home','run'].includes(m);$('toast').textContent='';refresh()}
+mode=m;$('world').hidden=m==='home';$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('dialog').hidden=['home','run'].includes(m);$('toast').textContent='';refresh()}
 function modal(title,body,buttons){
 let el=$('card');el.innerHTML='<h2>'+title+'</h2>'+body
 for(let [title,fn,off,style] of buttons){let bt=document.createElement('button');bt.innerHTML=title;bt.onclick=fn;bt.disabled=!!off;bt.className=style||'';el.append(bt)}
