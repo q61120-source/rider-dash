@@ -151,14 +151,16 @@ let showBike=false,intro=0
 const puppies=['바둑이','시바견','블랙탄','실버푸들']
 if(!Number.isInteger(data.dog)||!puppies[data.dog])data.dog=1
 function chooseDog(i,persist=true){
-data.dog=i;if(persist)save()
+data.dog=i;if(persist)try{localStorage.riderV2=JSON.stringify({...JSON.parse(localStorage.riderV2||'{}'),dog:i})}catch{}
 for(let j=0;j<4;j++)$('dog'+j).setAttribute('aria-pressed',String(j===i))
 }
 let viewAngle=0
 for(let i=0;i<3;i++)$('angle'+i).onclick=()=>{
 viewAngle=i
 for(let j=0;j<3;j++)$('angle'+j).setAttribute('aria-pressed',String(i===j))}
-const chosenByURL=['#walk','#cycle','#electric'].indexOf(window.location?.hash)
+const earlyRides=['#walk','#cycle','#electric']
+const chosenByURL=earlyRides.indexOf(window.location?.hash)
+window.onhashchange=()=>{let i=earlyRides.indexOf(window.location?.hash);if(mode==='home'&&i>=0&&i<=data.level)equip(i)}
 let selected=chosenByURL>=0&&chosenByURL<=data.level?chosenByURL:data.level,runLevel=0,hits=0,settled=false,rush=false;
 const won=n=>n.toLocaleString('ko-KR')+'원';
 const man=n=>(n/10000)+'만 원';
@@ -482,7 +484,8 @@ c.lerp(cream,Math.max(1-fade(y,cheek-.046,cheek+.046),stripe)*front)
 let eye=Math.exp(-130*((mx-.354)**2+(y+.077)**2))
 let ao=(1-.18*eye*front)*(1-.17*Math.max(0,-y)**3)
 if(riding)ao*=1-.37*fade(y,.29,.62)-.19*fade(mx,.73,1)
-p.set(x,y,signedPow(z,.84)-.122*nose*front)
+let chin=!riding&&!tan?.145*Math.exp(-5.8*x*x-11*(y+.49)**2):0
+p.set(x,y,signedPow(z,.84)-(.122*nose+chin)*front)
 return c.multiplyScalar(ao)},poodle)
 function dot(color,x,y,z,w,h,d,rz=0){return put(head,smooth,color,x,y,z,w,h,d,rz)}
 for(let side of [-1,1]){
@@ -503,10 +506,10 @@ let ex=side*(riding?.406:.354),ey=riding?-.126:-.044
 dot(gold&&riding?'#512d24':'#241c1b',ex,ey,-.889,.196,.226,.148)
 dot('#fff3dd',ex+.031,ey+.045,-.951,.025,.026,.012)
 }
-if(tan)dot(milk[kind],0,-.43,-.871,1.213,.653,.427)
+if(tan)dot(milk[kind],0,-.419,-.819,1.217,.639,.513)
 if(poodle||gold&&!riding){
-if(poodle||gold){dot('#ab3c39',0,-.485,-.943,.36,.19,.13);dot('#ff7580',0,-.548,-.986,.26,.31,.127)}
-for(let s of [-1,1])dot(milk[kind],s*.149,poodle&&riding?-.311:-.379,-.981,.445,.327,.231,s*.124)}
+dot('#ab3c39',0,-.489,-.945,.32,.188,.208);dot('#ff7580',0,-.568,-.961,.256,.318,.204)
+for(let s of [-1,1])dot(milk[kind],s*.134,poodle&&riding?-.311:-.371,-.933,.477,.352,.352,s*.124)}
 if(riding&&!poodle){
 if(!cache.smile)cache.smile=new T.TubeGeometry(new T.CatmullRomCurve3([[-.162,-.331],[-.105,-.362],[0,-.308],[.105,-.362],[.162,-.331]].map(([x,y])=>new V(x,y,-1.065))),22,.021,8,false)
 put(head,cache.smile,'#40231d',0,0,0,1,1,1)}
@@ -633,15 +636,15 @@ let tyre=E?'#30283a':'#9d9fa1',steel=E?'#475067':'#c3c4c5',frame=E?'#09ceb4':'#b
 p.radius=r;head.scale.setScalar(.978);head.position.set(0,2.982,-.159)
 for(let s of [-1,1]){
 let wheel=group();wheel.position.set(0,r,s*1.217);wheels.push(wheel);body.add(wheel)
-let thickness=E?.132:.095
-put(wheel,hoop(r-thickness,thickness),tyre,0,0,0,1,1,1,0,0,Math.PI/2)
+let thickness=E?.132:.103
+put(wheel,hoop(r-thickness,thickness),tyre,0,0,0,1,1,E?1.51:1.49,0,0,Math.PI/2)
 put(wheel,hoop(r-thickness*1.9,E?.04:.033),rim,0,0,0,1,1,1,0,0,Math.PI/2)
 let n=3
 for(let j=0;j<n;j++)put(wheel,tube,steel,0,0,0,E?.067:.066,2*(r-2*thickness),E?.067:.066,0,Math.PI*j/n)
 put(wheel,tube,steel,0,0,0,E&&s>0?.417:.186,E?.368:.229,E&&s>0?.417:.186,Math.PI/2)
 if(E)put(wheel,tube,frame,0,0,0,.138,.381,.138,Math.PI/2)
 else put(wheel,tube,'#e8e4e1',0,0,0,.095,.266,.095,Math.PI/2)
-let guard=add(hoop(r+.047,.058,2.42),E?navy:'#f27862',0,r,s*1.217,1,1,E?3.22:2.92,0,.36-.29*s,Math.PI/2)
+let guard=add(hoop(r+.047,.058,2.42),E?navy:'#f27862',0,r,s*1.217,1,1,E?3.63:3.36,0,.36-.29*s,Math.PI/2)
 }
 let axle=[0,.693,-.034],seat=[0,1.398,.249],post=[0,1.423,-.858]
 bar(frame,.135,axle,seat);bar(frame,E?.229:.097,axle,post)
@@ -682,13 +685,13 @@ for(let s of [-1,1]){
 bar(steel,.089,[s*.142,r,-1.217],[s*.201,1.366,-.896])
 bar(steel,.083,[0,1.426,-.858],[s*.204,1.365,-.896])}
 }
-sculpt(body,'pedaller'+kind,0,1.923,.079,.692,.713,.665,v=>{
+sculpt(body,'pedaller'+kind,0,1.882,.079,.736,.798,.694,v=>{
 v.z-=.24*v.y
 return new T.Color(fur[kind]).lerp(new T.Color(milk[kind]),kind===2?0:T.MathUtils.smoothstep(-v.z,.46,.79))},kind===3)
 for(let s of [-1,1]){
 add(tube,leather,.768*s,2.033,-.733,.158,.344,.158,Math.PI/2)
 for(let x of [.612,.936])add(tube,steel,s*x,2.033,-.733,.209,.046,.209,Math.PI/2)
-add(smooth,fur[kind],s*.562,1.946,-.356,.431,.432,.915,0,.128,-s*.1)
+add(smooth,fur[kind],s*.562,1.94,-.341,.471,.446,1.016,0,.128,-s*.1)
 add(smooth,milk[kind],s*.688,2.131,-.731,.374,.333,.356)
 let thigh=add(smooth,fur[kind],0,0,0,.522,.67,.563)
 let calf=add(smooth,fur[kind],0,0,0,.376,.423,.411)
@@ -701,17 +704,17 @@ return p}
 function pedalCycle(p,a){
 for(let {s,thigh,calf,paw,crank,pedal} of p.feet){
 let t=a+(s<0?Math.PI:0)
-let joint=new V(s*.557,.693+.227*Math.cos(t),-.078-.226*Math.sin(t))
-let hip=new V(s*.489,1.641,.132)
+let joint=new V(s*.594,.665+.189*Math.cos(t),-.081-.226*Math.sin(t))
+let hip=new V(s*.48,1.618,.107)
 let ankle=joint.clone().add(new V(0,.205,.036))
 let knee=hip.clone().lerp(ankle,.51)
-knee.z-=Math.sqrt(Math.max(.018,.337-hip.distanceToSquared(ankle)*.25))
+knee.z-=Math.sqrt(Math.max(.018,.302-hip.distanceToSquared(ankle)*.25))
 segment(thigh,hip,knee);thigh.scale.y+=.282
 segment(calf,knee,ankle);calf.scale.y+=.192
 paw.position.copy(ankle);paw.position.z-=.084;paw.rotation.x=1.036+.235*Math.cos(t)
 pedal.position.copy(joint)
 segment(crank,new V(s*.153,.693,-.034),new V(s*.407,joint.y,joint.z))}
-p.head.position.y=2.982+.028*Math.cos(a*2)
+p.head.position.y=2.949+.023*Math.cos(a*2)
 p.tail.rotation.z=.28*Math.sin(a)}
 function pilot(l,col,kind,preview=false){
 if(l===0)return preview?atRest(kind):courier(kind)
@@ -790,9 +793,9 @@ let preview=showBike?4:selected;if(!model||model.kind!==data.dog||model.l!==prev
 if(model)studio.remove(model.g)
 model=pilot(preview,levels[preview].color,data.dog,true);studio.add(model.g)}
 let walk=preview===0,cycle=preview===1||preview===2
-let size=walk?6.65:8.12
+let size=walk?6.81:8.12
 focus(Math.max(size,2.04/aspect),size*.218,-9)
-model.g.rotation.y=viewAngle*Math.PI/2
+model.g.rotation.y=-viewAngle*Math.PI/2
 model.head.rotation.y=.024*Math.sin(t*1.92)
 model.head.rotation.z=.019*Math.sin(t*2)
 if(cycle){
@@ -1118,7 +1121,7 @@ document.onvisibilitychange=()=>{if(document.hidden&&mode=='run')$('pause').clic
 let last=performance.now()
 function loop(now){let dt=Math.min(.08,(now-last)/1000);last=now;t+=dt;if(mode=='run'){if(intro>0)intro=Math.max(0,intro-dt);else step(dt)}else if(mode=='home')dist+=dt*2;draw();requestAnimationFrame(loop)}
 for(let i=0;i<4;i++)$('dog'+i).onclick=()=>{chooseDog(i);tone(540+80*i)}
-chooseDog(data.dog)
+chooseDog(data.dog,false)
 onresize=resize;if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);resize();home();$('boot-note').hidden=true;init();requestAnimationFrame(loop)
 </script></html>
 
