@@ -322,15 +322,15 @@ data.board=data.board.filter(r=>r&&typeof r.name==='string'&&Number.isFinite(r.p
 }))
 const levels=[
 ['도보',0,8,3000,'네 발로 첫 배달 출발!'],
-['자전거',20000,9.4,3300,'좀 낡았어도 잘 굴러가요!'],
-['전기자전거',50000,10.6,3600,'오르막도 출근길도 가뿐하게'],
-['시티 100',90000,11.7,4000,'드디어 시동 걸었다!'],
-['PCX',150000,12.8,4500,'이제 제법 기사님 같다'],
-['NMAX 155',220000,13.6,4900,'피크타임은 내 시간'],
-['포르자 350',300000,14.4,5400,'옆 동네 콜까지 접수'],
-['XMAX 300',400000,15.2,5900,'단골집이 한 블록 가득'],
-['TMAX 560',550000,16,6500,'전주 골목은 눈 감고도 그려'],
-['골드윙',750000,17,7200,'배달 한 건도 퍼스트 클래스']
+['자전거',150000,9.4,3300,'좀 낡았어도 잘 굴러가요!'],
+['전기자전거',900000,10.6,3600,'오르막도 출근길도 가뿐하게'],
+['시티 100',1800000,11.7,4000,'드디어 시동 걸었다!'],
+['PCX',4500000,12.8,4500,'이제 제법 기사님 같다'],
+['NMAX 155',5200000,13.6,4900,'피크타임은 내 시간'],
+['포르자 350',7500000,14.4,5400,'옆 동네 콜까지 접수'],
+['XMAX 300',8200000,15.2,5900,'단골집이 한 블록 가득'],
+['TMAX 560',16000000,16,6500,'전주 골목은 눈 감고도 그려'],
+['골드윙',40000000,17,7200,'배달 한 건도 퍼스트 클래스']
 ].map(([name,cost,speed,fee,quote],i)=>({name,cost,speed,fee,quote,color:['#e85136','#e95242','#25bcaa','#ba3934','#f9f4df','#457adc','#687086','#25c7b8','#ae77e4','#ffbb35'][i]}))
 data.level=Math.min(levels.length-1,Math.floor(data.level));
 // The unlocked tier survives a wreck. Only the motorbike that hit zero leaves the garage.
@@ -367,7 +367,7 @@ const chosenByURL=earlyRides.indexOf(window.location?.hash)
 window.onhashchange=()=>{let i=earlyRides.indexOf(window.location?.hash);if(mode==='home'&&i>=0&&i<=data.level)equip(i)}
 let selected=owns(chosenByURL)?chosenByURL:bestRide(),runLevel=0,hits=0,settled=false,rush=false;
 const won=n=>n.toLocaleString('ko-KR')+'원';
-const man=n=>(n/10000)+'만 원';
+const man=n=>(n/10000).toLocaleString('ko-KR')+'만 원';
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))
 function sortBoard(){data.board.sort((a,b)=>(b.pay-a.pay)||(b.count-a.count)||(b.id-a.id));if(data.board.length>50)data.board.length=50}
 function save(){try{localStorage.riderV2=JSON.stringify(data)}catch{}}
@@ -1564,7 +1564,7 @@ modal('내 차고',body,[...actions,['보유 탈것 · 전체 목록',ladder],['
 function gear(){
 show('gear')
 let opts=[['motor','기동력','이동 속도 +8%'],['box','보온 가방','건당 수입 +800원'],['shield','보호 장비','충돌 지연 0.2초 감소']].map(([k,n,d])=>{
-let l=data[k],cost=(l+1)*5000
+let l=data[k],cost=[50000,120000,250000,500000][l]||0
 return [n+' Lv.'+l+'　'+(l==4?'MAX':won(cost))+'<small>'+d+'</small>',()=>{if(data.cash<cost||l>=4)return;data.cash-=cost;data[k]++;tone(990);save();rider();gear()},l>=4||data.cash<cost]})
 modal('장비 강화','보유 '+won(data.cash)+'<small>모든 탈것에 적용돼요</small>',[...opts,['차고로',shop,false,'big']])}
 function ladder(){
