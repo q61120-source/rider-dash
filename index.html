@@ -20,8 +20,8 @@ footer{bottom:max(4%,env(safe-area-inset-bottom))}
 i{display:inline-grid;place-items:center;background:#ffd239;border:2px solid #352135;color:#a85310;width:24px;height:24px;border-radius:50%;font:bold 14px Arial}
 #sound,#pause{padding:7px;width:46px;font-size:19px}
 #sound{margin-left:auto}
-#home h1{position:absolute;top:14.8%;left:50%;transform:translate(-50%,-48%);width:min(104%,42vh,42dvh);margin:0;filter:drop-shadow(0 4px 3px #5172a622);pointer-events:none}
-#home h1 img{width:100%;height:auto;display:block;clip-path:polygon(9.85% 35.27%,10.22% 32.36%,11.13% 29.82%,12.41% 28.36%,16.24% 26.18%,18.61% 26.18%,20.62% 25.09%,22.45% 24.73%,23.18% 22.18%,24.64% 20.00%,25.73% 19.27%,27.37% 19.27%,29.01% 20.00%,30.66% 22.91%,31.93% 27.64%,33.39% 28.00%,34.85% 30.55%,35.40% 33.82%,37.23% 33.45%,38.14% 34.18%,39.42% 32.73%,41.24% 32.36%,42.70% 31.64%,44.71% 32.36%,46.17% 30.91%,47.99% 30.55%,54.20% 32.00%,55.66% 29.82%,57.30% 29.09%,59.67% 29.45%,61.86% 25.82%,62.96% 24.73%,66.06% 24.00%,67.34% 22.18%,68.80% 22.55%,70.44% 25.82%,72.08% 27.27%,73.72% 33.82%,76.46% 33.45%,81.93% 34.91%,83.58% 32.73%,85.40% 31.64%,87.04% 32.00%,88.69% 33.82%,89.96% 36.73%,90.69% 40.36%,90.51% 44.36%,87.41% 66.91%,86.50% 70.55%,85.04% 73.09%,81.93% 73.45%,79.93% 72.00%,77.92% 68.00%,76.09% 68.00%,74.09% 66.18%,73.18% 64.00%,71.72% 65.09%,70.62% 70.18%,69.34% 73.09%,67.88% 74.18%,65.33% 74.18%,63.14% 72.36%,61.31% 65.82%,60.22% 65.09%,59.49% 68.00%,57.66% 70.55%,54.74% 70.91%,52.92% 69.09%,51.82% 67.27%,49.09% 67.64%,47.81% 66.18%,46.53% 70.18%,44.89% 71.27%,42.88% 71.27%,41.79% 70.55%,39.42% 70.91%,37.96% 70.18%,36.13% 67.64%,32.12% 68.00%,31.02% 72.36%,29.20% 74.18%,21.90% 76.73%,19.71% 76.36%,18.25% 74.55%,16.79% 70.91%,15.33% 57.09%,14.96% 53.45%,12.96% 52.73%,11.68% 50.55%,10.95% 43.27%,10.04% 39.64%)}
+#home h1{position:absolute;top:14.95%;left:50%;transform:translate(-50%,-50%);width:min(94%,calc(38.5 * var(--ch,1vh)));margin:0;pointer-events:none}
+#home h1 svg{width:100%;height:auto;display:block}
 
 #rank,#task{position:absolute;top:29%;background:#241e40;border-radius:50px;padding:7px 18px;font-size:min(calc(var(--cw,1vw) * 4),calc(var(--ch,1vh) * 2.2))}
 #task{top:12%;color:#fff7bf}
@@ -138,7 +138,7 @@ button,#rank,article,.summary{border-radius:18px}
  header .pill{padding:4px 8px}
  header i{width:20px;height:20px;font-size:12px}
  #sound,#pause{width:38px;height:35px;font-size:16px;padding:3px 0}
- #home h1{top:15.15%;width:min(101%,38vh)}
+ #home h1{top:15.15%;width:min(94%,calc(35 * var(--ch,1vh)))}
  #rank{padding:5px 12px}
  #drive #raceHud{padding:5px 7px}
  #drive #task{padding:4px 8px;top:15.75%}
@@ -152,13 +152,114 @@ button,#rank,article,.summary{border-radius:18px}
  #drive #task{top:16.3%}
  #drive #danger{padding:2px 5px}
  #drive #raceHud{padding:3px 6px}
- #home h1{width:36dvh}
+ #home h1{width:calc(33 * var(--ch,1vh))}
 }
 </style>
 <main id="game"><div id="boot-note">게임을 준비하고 있어요<br>이 안내가 계속 보이면 파일 미리보기에서 실행이 제한된 상태일 수 있어요<br>브라우저에서 게임 페이지를 열어 주세요</div>
 <canvas id="sky"></canvas><canvas id="world"></canvas><canvas id="front"></canvas>
 <header><div class="pill"><i>₩</i><b id="money"></b></div><div class="pill" id="clock" hidden></div><button id="sound" aria-label="소리">♪</button><button id="pause" hidden>Ⅱ</button></header>
-<section id="home"><h1><img alt="딸배키우기" width="548" height="275" src="data:image/webp;base64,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"></h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>바둑이</button></div><div id="hint">45초 동안 최대한 많이 배달해 봐!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
+<section id="home"><h1>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 245" width="620" height="245" role="img" aria-label="딸배키우기">
+  <defs>
+    <filter id="sticker-shadow" x="-10%" y="-30%" width="120%" height="185%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#2A5B9A" flood-opacity="0.22" />
+    </filter>
+    <filter id="letter-depth" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="2" flood-color="#1E3A5F" flood-opacity="0.22" />
+    </filter>
+
+    <linearGradient id="g-ttal" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="170">
+      <stop offset="0%" stop-color="#FFA347" />
+      <stop offset="55%" stop-color="#FF7F24" />
+      <stop offset="100%" stop-color="#EA620C" />
+    </linearGradient>
+    <linearGradient id="g-bae" gradientUnits="userSpaceOnUse" x1="0" y1="88" x2="0" y2="152">
+      <stop offset="0%" stop-color="#FFD46B" />
+      <stop offset="55%" stop-color="#FFB736" />
+      <stop offset="100%" stop-color="#F29518" />
+    </linearGradient>
+    <linearGradient id="g-ki" gradientUnits="userSpaceOnUse" x1="0" y1="84" x2="0" y2="154">
+      <stop offset="0%" stop-color="#69ACFF" />
+      <stop offset="55%" stop-color="#448BFF" />
+      <stop offset="100%" stop-color="#296BE0" />
+    </linearGradient>
+    <linearGradient id="g-u" gradientUnits="userSpaceOnUse" x1="0" y1="72" x2="0" y2="165">
+      <stop offset="0%" stop-color="#8CE85B" />
+      <stop offset="55%" stop-color="#62CC3B" />
+      <stop offset="100%" stop-color="#45AD24" />
+    </linearGradient>
+    <linearGradient id="g-gi" gradientUnits="userSpaceOnUse" x1="0" y1="84" x2="0" y2="154">
+      <stop offset="0%" stop-color="#7AE3EB" />
+      <stop offset="55%" stop-color="#4CC8D4" />
+      <stop offset="100%" stop-color="#2FAAB8" />
+    </linearGradient>
+    <linearGradient id="g-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5CD642" />
+      <stop offset="100%" stop-color="#2F9E24" />
+    </linearGradient>
+
+    <g id="glyph-ttal" transform="rotate(-7 130 120)" fill="none">
+      <path d="M 106 72 H 82 V 107 H 106" />
+      <path d="M 142 72 H 120 V 107 H 142" />
+      <path d="M 160 64 V 113 M 160 88 H 176" />
+      <path d="M 94 126 H 152 V 147 H 94 V 168 H 154" />
+    </g>
+    <g id="glyph-bae" transform="rotate(-2 230 122)" fill="none">
+      <path d="M 192 100 V 147 H 226 V 100 M 192 124 H 226" />
+      <path d="M 248 91 V 149 M 268 91 V 149 M 248 121 H 268" />
+    </g>
+    <g id="glyph-ki" transform="rotate(4 322 120)" fill="none">
+      <path d="M 294 94 H 330 Q 332 124 319 147 M 294 118 H 326" />
+      <path d="M 350 86 V 151" />
+    </g>
+    <g id="glyph-u" transform="rotate(-2 416 116)" fill="none">
+      <ellipse cx="416" cy="94" rx="22" ry="20" />
+      <path d="M 382 138 H 450 M 416 138 V 163" />
+    </g>
+    <g id="glyph-gi" transform="rotate(7 506 120)" fill="none">
+      <path d="M 476 96 H 512 Q 514 124 502 147" />
+      <path d="M 534 86 V 151" />
+    </g>
+    <g id="all-glyphs">
+      <use href="#glyph-ttal" />
+      <use href="#glyph-bae" />
+      <use href="#glyph-ki" />
+      <use href="#glyph-u" />
+      <use href="#glyph-gi" />
+    </g>
+    <g id="sprout" transform="translate(425, 58) rotate(12)">
+      <path d="M -2 6 C -6 -8 8 -18 22 -12 C 24 0 10 10 -2 6 Z" />
+      <path d="M -2 6 C -14 2 -18 -8 -10 -14 C -2 -12 0 -2 -2 6 Z" />
+    </g>
+  </defs>
+
+  <g filter="url(#sticker-shadow)">
+    <g transform="translate(0, 10)" stroke="#5393DF" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" fill="#5393DF">
+      <use href="#all-glyphs" />
+      <use href="#sprout" stroke-width="26" />
+    </g>
+    <g stroke="#6EB3FA" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" fill="#6EB3FA">
+      <use href="#all-glyphs" />
+      <use href="#sprout" stroke-width="26" />
+    </g>
+    <g stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF">
+      <use href="#all-glyphs" />
+      <use href="#sprout" stroke-width="14" />
+    </g>
+    <g filter="url(#letter-depth)" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#glyph-ttal" stroke="url(#g-ttal)" stroke-width="16" />
+      <use href="#glyph-bae" stroke="url(#g-bae)" stroke-width="16" />
+      <use href="#glyph-ki" stroke="url(#g-ki)" stroke-width="18" />
+      <use href="#glyph-u" stroke="url(#g-u)" stroke-width="20" />
+      <use href="#glyph-gi" stroke="url(#g-gi)" stroke-width="18" />
+    </g>
+    <g transform="translate(425, 58) rotate(12)">
+      <path d="M -2 6 C -6 -8 8 -18 22 -12 C 24 0 10 10 -2 6 Z" fill="url(#g-leaf)" />
+      <path d="M -2 6 C -14 2 -18 -8 -10 -14 C -2 -12 0 -2 -2 6 Z" fill="#6EE34C" />
+    </g>
+  </g>
+</svg>
+</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>바둑이</button></div><div id="hint">45초 동안 최대한 많이 배달해 봐!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
 <section id="drive" hidden><canvas width="240" height="240" id="course"></canvas><div id="raceHud"></div><div id="task"></div><div id="daily"><span id="income"></span><div id="skyInfo"></div><progress id="progress" value="0" max="50000"></progress></div><div id="danger" hidden></div><footer><button id="left">◀</button><button id="jump" aria-label="점프">↑ 점프</button><button id="right">▶</button></footer></section>
 <div id="toast"></div><section id="dialog" hidden><article id="card"></article></section>
 </main>
