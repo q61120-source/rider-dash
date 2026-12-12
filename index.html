@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>딸배키우기</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin media="print" onload="this.media='all'">
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#18172f;color:white;font:900 16px "Malgun Gothic",sans-serif;overflow:hidden}
+body{margin:0;background:#18172f;color:white;font:900 16px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden}
 main{margin:auto;height:100vh;height:100dvh;width:min(100%,76vh);width:min(100%,76dvh);position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(#70cdff,#ffe4ab 32%,#595475 32%);container-type:size}
 canvas,section{position:absolute;inset:0;width:100%;height:100%}
 canvas{pointer-events:none}
@@ -18,8 +20,9 @@ footer{bottom:max(4%,env(safe-area-inset-bottom))}
 i{display:inline-grid;place-items:center;background:#ffd239;border:2px solid #352135;color:#a85310;width:24px;height:24px;border-radius:50%;font:bold 14px Arial}
 #sound,#pause{padding:7px;width:46px;font-size:19px}
 #sound{margin-left:auto}
-h1{margin:0;position:absolute;top:13%;font-size:min(calc(var(--cw,1vw) * 15.9),calc(var(--ch,1vh) * 10.4));letter-spacing:-.105em;transform:rotate(-5deg) skew(-7deg);-webkit-text-stroke:.14em #211936;paint-order:stroke fill;text-shadow:0 .09em #211936,0 .145em #211936;font-weight:1000;white-space:nowrap}
-h1 span{color:#ffda35}
+#home h1{position:absolute;top:14.8%;left:50%;transform:translate(-50%,-48%);width:min(104%,42vh,42dvh);margin:0;filter:drop-shadow(0 4px 3px #5172a622);pointer-events:none}
+#home h1 img{width:100%;height:auto;display:block;clip-path:polygon(9.85% 35.27%,10.22% 32.36%,11.13% 29.82%,12.41% 28.36%,16.24% 26.18%,18.61% 26.18%,20.62% 25.09%,22.45% 24.73%,23.18% 22.18%,24.64% 20.00%,25.73% 19.27%,27.37% 19.27%,29.01% 20.00%,30.66% 22.91%,31.93% 27.64%,33.39% 28.00%,34.85% 30.55%,35.40% 33.82%,37.23% 33.45%,38.14% 34.18%,39.42% 32.73%,41.24% 32.36%,42.70% 31.64%,44.71% 32.36%,46.17% 30.91%,47.99% 30.55%,54.20% 32.00%,55.66% 29.82%,57.30% 29.09%,59.67% 29.45%,61.86% 25.82%,62.96% 24.73%,66.06% 24.00%,67.34% 22.18%,68.80% 22.55%,70.44% 25.82%,72.08% 27.27%,73.72% 33.82%,76.46% 33.45%,81.93% 34.91%,83.58% 32.73%,85.40% 31.64%,87.04% 32.00%,88.69% 33.82%,89.96% 36.73%,90.69% 40.36%,90.51% 44.36%,87.41% 66.91%,86.50% 70.55%,85.04% 73.09%,81.93% 73.45%,79.93% 72.00%,77.92% 68.00%,76.09% 68.00%,74.09% 66.18%,73.18% 64.00%,71.72% 65.09%,70.62% 70.18%,69.34% 73.09%,67.88% 74.18%,65.33% 74.18%,63.14% 72.36%,61.31% 65.82%,60.22% 65.09%,59.49% 68.00%,57.66% 70.55%,54.74% 70.91%,52.92% 69.09%,51.82% 67.27%,49.09% 67.64%,47.81% 66.18%,46.53% 70.18%,44.89% 71.27%,42.88% 71.27%,41.79% 70.55%,39.42% 70.91%,37.96% 70.18%,36.13% 67.64%,32.12% 68.00%,31.02% 72.36%,29.20% 74.18%,21.90% 76.73%,19.71% 76.36%,18.25% 74.55%,16.79% 70.91%,15.33% 57.09%,14.96% 53.45%,12.96% 52.73%,11.68% 50.55%,10.95% 43.27%,10.04% 39.64%)}
+
 #rank,#task{position:absolute;top:29%;background:#241e40;border-radius:50px;padding:7px 18px;font-size:min(calc(var(--cw,1vw) * 4),calc(var(--ch,1vh) * 2.2))}
 #task{top:12%;color:#fff7bf}
 .big{background:#ffda36;flex:1;font-size:min(calc(var(--cw,1vw) * 6),calc(var(--ch,1vh) * 3.6));letter-spacing:-1px;padding:calc(var(--ch,1vh) * 1.8) 0;box-shadow:inset 0 -5px #ffae24,0 5px #211936}
@@ -53,8 +56,8 @@ article{max-height:92%;overflow-y:auto;touch-action:pan-y}article *{touch-action
 canvas{image-rendering:pixelated}main{background:linear-gradient(#9bcfea,#ffe7c0 49%,#f6b588 65%,#53536d 65%)}
 button,.pill,#rank,#task,#daily,article,.summary,.badge,i{border-radius:0}
 button,.pill,article{border:3px solid #211c2c;box-shadow:0 4px #211c2c,inset 0 -4px #e2c8a0}
-h1{transform:none;letter-spacing:-.075em;color:#fff6d8;top:12%;text-shadow:0 .08em #b44932,0 .15em #221d2b}
-h1 span{color:#ffaf32}#career{top:34%}#career small{color:#30233a}#rank{top:26%;box-shadow:0 3px #211c2c}#hint{background:#252137;padding:6px 12px;color:#fff1c2;font-size:min(3.8vw,2vh)}
+
+#career{top:34%}#career small{color:#30233a}#rank{top:26%;box-shadow:0 3px #211c2c}#hint{background:#252137;padding:6px 12px;color:#fff1c2;font-size:min(3.8vw,2vh)}
 #start,.big{background:#ffb83e;box-shadow:inset 0 -5px #df7131,0 4px #211c2c}#drive footer button{background:#fff4d4}#task{top:11%}
 #skyInfo{font-size:clamp(12px,1.75vh,17px);margin-top:4px;color:#bde9ff}
 #toast{top:30%;font-size:min(5vw,2.5vh);white-space:pre-line;line-height:1.35}
@@ -68,8 +71,18 @@ h1 span{color:#ffaf32}#career{top:34%}#career small{color:#30233a}#rank{top:26%;
 #card .big{font-size:min(5vw,2.7vh)}.road{background:#e7d9b9;height:9px;margin:8px auto;max-width:90%}.road div{background:#19ad92;height:100%}
 #demo{position:absolute;right:4%;top:47%;background:#fff2bc;font-size:min(3.5vw,1.7vh);padding:8px 10px;transform:rotate(4deg)}
 #raceHud{position:absolute;bottom:16%;left:4%;font-size:clamp(13px,2vh,18px);color:white;background:#231b38dc;padding:7px 12px;border-radius:12px;line-height:1.4}
-#drive #boost{font-size:min(4vw,2vh);color:#32203d;background:#ffcd35;width:36%;padding:12px 2px}
-#drive #boost:disabled{background:#fff4cfcc}
+#drive #jump{width:36%;padding:0;color:#2f1e39;background:linear-gradient(#ffda58,#ffb445);font-size:min(5.2vw,2.5vh);font-weight:900;box-shadow:inset 0 -5px 0 #ed8735,0 3px 0 #2f183b}
+#drive #jump[data-state=wait]{background:#fff3d7e8;color:#8e6b59;box-shadow:inset 0 -4px 0 #e6cfb5,0 3px #2f183b;font-size:min(4.3vw,2.1vh)}
+#drive #jump[data-state=now]{background:#68ffcc;box-shadow:inset 0 -5px 0 #35ccac,0 3px #2f183b,0 0 0 4px #fffcda}
+#drive #jump:active{transform:translateY(2px)}
+#danger{position:absolute;bottom:13.5%;padding:6px 11px;background:#361c38f5;border:2px solid #ffb035;color:#fff5bc;font-size:min(3.5vw,1.8vh);border-radius:14px;white-space:nowrap;pointer-events:none}
+#danger.now{background:#ab2939;color:#fff;border-color:#fff1bb}
+#raceHud .hp{font-size:min(3.05vw,1.55vh);padding-top:4px;margin-top:4px;border-top:1px solid #dfd2d4}
+.hp span{display:block;height:6px;border-radius:6px;background:#e0d5ce;margin:4px 0 1px;overflow:hidden}
+.hp em{display:block;height:100%;border-radius:inherit;background:#04b394}
+.hp.low em{background:#e73d43}
+.low{color:#bf2539}
+#card .rules{line-height:1.6;font-size:min(3.95vw,2.1vh);padding-bottom:6px}
 #drive footer button,header button,.pill,#daily,#task{border-radius:16px}
 #world{image-rendering:auto}#daily{top:16%;width:76%}#task{top:10%}#toast{top:26%}
 #drive footer{bottom:max(4%,env(safe-area-inset-bottom))}#drive footer button{height:clamp(48px,8vh,75px)}
@@ -83,7 +96,7 @@ main{background:linear-gradient(165deg,#b9e6ff 2%,#fff2e0 51%,#ffe1c1 75%,#ffc99
 #dogs button[aria-pressed=true]{background:#fff5c3;border:3px solid #ff7838;box-shadow:0 3px #cc5424;transform:translateY(-3px)}
 #dogs button[aria-pressed=true]:after{content:'✓';position:absolute;right:-4px;top:-6px;border-radius:50%;color:white;background:#f56931;padding:2px 5px}
 button,#rank,article,.summary{border-radius:18px}
-h1{top:10%;font-size:min(15vw,8.6vh);transform:rotate(-4deg);letter-spacing:-.09em}
+
 #rank{top:22%;box-shadow:0 3px #402137}#career{top:29%}#career strong{font-size:min(5vw,2.6vh)}#career p{font-size:min(3.6vw,1.85vh);margin:2px}
 #career small{display:none}
 #hint{bottom:16%;background:none;text-shadow:none;color:#693b39;padding:0;font-size:min(3.5vw,1.75vh)}
@@ -104,7 +117,7 @@ h1{top:10%;font-size:min(15vw,8.6vh);transform:rotate(-4deg);letter-spacing:-.09
 #toast:not(:empty){top:22%;font-size:min(4.3vw,2.24vh);border-radius:18px}
 #drive.launch+#toast:not(:empty){top:12%}
 #drive footer button{height:min(7.4vh,17vw);border-radius:20px;background:#fffcf3e8;box-shadow:0 3px 0 #2f183b}
-#drive #boost:not(:disabled){background:linear-gradient(120deg,#7dfffa,#39dcff)}
+
 #home:before{top:58.9%;height:3.8%;width:52%;left:24%}
 #angle{position:absolute;top:62.7%;height:4.35%;display:flex;border:1px solid #704e3629;background:#fff8ebcc;border-radius:999px;padding:2px;gap:1px;z-index:2}
 #angle button{background:transparent;color:#694434;min-width:13vw;min-width:min(13vw,6.4vh);height:100%;box-shadow:none;border:none;border-radius:999px;padding:0;font-size:min(3.45vw,1.7vh)}
@@ -121,8 +134,8 @@ h1{top:10%;font-size:min(15vw,8.6vh);transform:rotate(-4deg);letter-spacing:-.09
 <main id="game"><div id="boot-note">게임을 준비하고 있어요<br>이 안내가 계속 보이면 파일 미리보기에서 실행이 제한된 상태일 수 있어요<br>브라우저에서 게임 페이지를 열어 주세요</div>
 <canvas id="sky"></canvas><canvas id="world"></canvas><canvas id="front"></canvas>
 <header><div class="pill"><i>₩</i><b id="money"></b></div><div class="pill" id="clock" hidden></div><button id="sound" aria-label="소리">♪</button><button id="pause" hidden>Ⅱ</button></header>
-<section id="home"><h1><span>딸배</span>키우기</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>바둑이</button></div><div id="hint">45초 동안 최대한 많이 배달해 봐!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
-<section id="drive" hidden><canvas width="240" height="240" id="course"></canvas><div id="raceHud"></div><div id="task"></div><div id="daily"><span id="income"></span><div id="skyInfo"></div><progress id="progress" value="0" max="50000"></progress></div><footer><button id="left">◀</button><button id="boost">⚡ 0%</button><button id="right">▶</button></footer></section>
+<section id="home"><h1><img alt="딸배키우기" width="548" height="275" src="data:image/webp;base64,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"></h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>바둑이</button></div><div id="hint">45초 동안 최대한 많이 배달해 봐!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
+<section id="drive" hidden><canvas width="240" height="240" id="course"></canvas><div id="raceHud"></div><div id="task"></div><div id="daily"><span id="income"></span><div id="skyInfo"></div><progress id="progress" value="0" max="50000"></progress></div><div id="danger" hidden></div><footer><button id="left">◀</button><button id="jump" aria-label="점프">↑ 점프</button><button id="right">▶</button></footer></section>
 <div id="toast"></div><section id="dialog" hidden><article id="card"></article></section>
 </main>
 <script>
@@ -145,6 +158,22 @@ const levels=[
 ['골드윙',750000,17,7200,'배달 한 건도 퍼스트 클래스']
 ].map(([name,cost,speed,fee,quote],i)=>({name,cost,speed,fee,quote,color:['#e85136','#e95242','#25bcaa','#ba3934','#f9f4df','#457adc','#687086','#25c7b8','#ae77e4','#ffbb35'][i]}))
 data.level=Math.min(levels.length-1,Math.floor(data.level));
+// The unlocked tier survives a wreck. Only the motorbike that hit zero leaves the garage.
+const motorbike=i=>i>=3, damage=20
+data.durability=levels.map((_,i)=>{
+ if(i>data.level||!motorbike(i))return 0
+ const n=data.durability?.[i]
+ return Number.isInteger(n)&&n>=0&&n<=100?n:100
+})
+function owns(i){return Number.isInteger(i)&&i>=0&&i<=data.level&&(!motorbike(i)||data.durability[i]>0)}
+function bestRide(i=data.level){while(i>0&&!owns(i))i--;return i}
+function nextPurchase(){return owns(data.level)?data.level+1:data.level}
+function health(i){return trial?trialHealth:data.durability[i]}
+function healthCaption(i){
+ if(!motorbike(i))return ''
+ let hp=health(i)
+ return '<div class="hp'+(hp<=damage?' low':'')+'">내구도 '+hp+'%<span><em style="width:'+hp+'%"></em></span></div>'
+}
 let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[]
 const loss=24000
 let showBike=false,intro=0
@@ -161,7 +190,7 @@ for(let j=0;j<3;j++)$('angle'+j).setAttribute('aria-pressed',String(i===j))}
 const earlyRides=['#walk','#cycle','#electric']
 const chosenByURL=earlyRides.indexOf(window.location?.hash)
 window.onhashchange=()=>{let i=earlyRides.indexOf(window.location?.hash);if(mode==='home'&&i>=0&&i<=data.level)equip(i)}
-let selected=chosenByURL>=0&&chosenByURL<=data.level?chosenByURL:data.level,runLevel=0,hits=0,settled=false,rush=false;
+let selected=owns(chosenByURL)?chosenByURL:bestRide(),runLevel=0,hits=0,settled=false,rush=false;
 const won=n=>n.toLocaleString('ko-KR')+'원';
 const man=n=>(n/10000)+'만 원';
 function save(){try{localStorage.riderV2=JSON.stringify(data)}catch{}}
@@ -171,7 +200,7 @@ function box(x,y,w,h,color,r=0,b=0){c.beginPath();c.roundRect(x,y,w,h,r);paint(c
 function paint(color,b){c.fillStyle=color;c.fill();if(b){c.strokeStyle=ink;c.lineWidth=b;c.stroke()}}
 function oval(x,y,w,h,color,b=0){c.beginPath();c.ellipse(x,y,w,h,0,0,7);paint(color,b)}
 function poly(color,...p){c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();paint(color,0)}
-function label(s,x,y,n,color=ink){c.font='1000 '+n+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=color;c.fillText(s,x,y)}
+function label(s,x,y,n,color=ink){c.font='1000 '+n+'px "Pretendard Variable",Pretendard,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=color;c.fillText(s,x,y)}
 let art={}
 const pal={k:'#291d26',n:'#17263c',b:'#323b64',u:'#42618a',w:'#fff4d3',c:'#f6ce96',s:'#bc7354',o:'#f39a3e',a:'#ffbc57',r:'#b64d2a',d:'#77362c',t:'#157188',g:'#3ec7b5',y:'#ffda53',p:'#ef4841',v:'#a32e39',m:'#9ea5bd',h:'#575774',l:'#e4e6f1'}
 function pixel(key,w,h,fn){
@@ -249,7 +278,7 @@ rider()
 for(let i=0;i<5;i++)pixel('store'+i,48,92,(R,B,G,ctx)=>{
 let col=['p','t','o','b','g'][i];B(1,3,46,89,'c','b');B(0,2,48,5,col,'b');R(2,7,44,2,'s')
 for(let j=0;j<2;j++)for(let x=5;x<43;x+=14){let y=12+17*j;B(x,y,10,13,'u','b');R(x+1,y+1,8,3,'m');R(x+5,y,1,12,'b');R(x-1,y+12,12,2,'s')}
-B(0,46,48,15,col,'n');ctx.fillStyle=pal.w;ctx.font='bold 10px sans-serif';ctx.textAlign='center';ctx.fillText(['왕치킨','모이','김밥','세탁','마트'][i],24,57)
+B(0,46,48,15,col,'n');ctx.fillStyle=pal.w;ctx.font='bold 10px "Pretendard Variable",Pretendard,sans-serif';ctx.textAlign='center';ctx.fillText(['왕치킨','모이','김밥','세탁','마트'][i],24,57)
 B(2,62,44,29,'n');for(let x=4;x<43;x+=14){R(x,68,12,20,'u');R(x,68,12,6,'y');R(x+1,75,2,11,'m')}
 for(let x=0;x<48;x+=6){R(x,61,6,6,x%12?'w':col);R(x,67,6,2,x%12?'s':'d')}
 })
@@ -263,8 +292,60 @@ if(key=='pick'){B(7,4,6,7,'y');B(4,7,12,9,'w');R(8,10,4,3,'p')}else{B(5,9,10,7,'
 
 </script>
 <script>
-let sideSpeed=0,follow=0,drift=0,kick=0,turnAt=()=>0,zoom=0,tour,boost=0,charge=0,velocity=0,steering=0,rank=4,trial=false,oldRide=0,roadTime=0,travel=0,foes=[],finger=null
+let sideSpeed=0,follow=0,drift=0,turnAt=()=>0,zoom=0,tour,velocity=0,steering=0,rank=4,trial=false,oldRide=0,travel=0,foes=[],finger=null
+const contact=5.43,airTime=.84,recovery=.18
+let passedPit=null,jumping=0,bump=0,trialHealth=100,startingRide=0,wrecks=[],pitsHit=0,pitsCleared=0,nextPit=0
+function arc(){let u=clamp(1-(jumping-recovery)/airTime,0,1);return 4*u*(1-u)}
+function jump(){
+ if(mode!=='run'||intro>0||stun>0||jumping>0)return
+ jumping=airTime+recovery;tone(660,.095);jumpUI()
+}
+function jumpUI(){
+ let hole=rows.find(r=>r.type==='pit'&&!r.done),warn=$('danger'),button=$('jump')
+ let target=hole&&Math.abs(hole.l-x)<.55
+ let now=target&&!stun&&hole.z-contact<=Math.max(velocity,1)*.74
+ let busy=jumping>0||stun>0
+ let state=busy?'wait':now?'now':'ready'
+ if(button.jumpState!==state){button.setAttribute('data-state',state);button.jumpState=state}
+ let label=jumping>recovery?'점프 중':busy?'준비 중':now?'↑ 지금 점프!':'↑ 점프'
+ if(button.textContent!==label)button.textContent=label
+ warn.hidden=!hole
+ if(hole){
+  warn.className=now&&!busy?'now':''
+  let laneName=['왼쪽','중앙','오른쪽'][hole.l+1]
+  let msg='⚠ '+laneName+' 포트홀'+(now&&!busy?' · 점프!':'')
+  if(warn.textContent!==msg)warn.textContent=msg
+ }
+}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
+// The broken asphalt and road paint are shared by the 3D decal and the lightweight renderer.
+function potholeArt(g){
+ g.save();g.translate(128,128)
+ function rim(size,y,color){
+  g.beginPath()
+  for(let j=0;j<36;j++){
+   let a=j*Math.PI/18,r=size*(1+.057*Math.sin(j*9)+.038*Math.cos(5*a)+.044*Math.sin(3*a))
+   g.lineTo(Math.cos(a)*r,y+Math.sin(a)*r*.88)
+  }
+  g.closePath();g.fillStyle=color;g.fill()
+ }
+ rim(110,3,'#211630a6')
+ for(let j=0;j<9;j++){
+  g.rotate(2*Math.PI/9);g.beginPath();g.moveTo(68,0);g.lineTo(94,-11);g.lineTo(99,-4);g.lineTo(117+j%3*4,-12);g.lineTo(98,1);g.lineTo(93,-5);g.lineTo(82,6);g.fillStyle='#271f37';g.fill()
+ }
+ g.lineWidth=11
+ for(let j=0;j<20;j++){
+  let a=j*Math.PI/10;g.strokeStyle=j%2?'#ffab24':'#fff5c0'
+  g.beginPath();g.ellipse(0,0,108,99,0,a,a+.226);g.stroke()
+ }
+ rim(95,0,'#b6a4a1');rim(91,2,'#433949');rim(81,10,'#282133');rim(74,14,'#100e22')
+ for(let j=0;j<12;j++){
+  let a=j*.25+.18;g.fillStyle=j%2?'#65596a':'#897b7e';g.beginPath();g.ellipse(84*Math.cos(a),-69*Math.sin(a),6,3.3,-a,0,7);g.fill()
+ }
+ g.restore()
+}
+let pitArt=document.createElement('canvas');pitArt.width=pitArt.height=256
+potholeArt(pitArt.getContext('2d'));art.pit=pitArt
 function circuit(){
 const V=T.Vector3,group=()=>new T.Group(),world=new T.Scene(),camera=new T.PerspectiveCamera(61,1,.08,195)
 world.fog=new T.FogExp2(0xffe7cf,.0104)
@@ -335,7 +416,7 @@ for(let [key,color] of Object.entries({lemon:'#ffdd57',ice:'#95ffff',lamp:'#fffb
 let names=['고고치킨','CITY COFFEE','서울버거','PUP MART','멍멍반점','24 EXPRESS','카페 구름','RUSH PIZZA']
 let swatches=['#ef4154','#1b948d','#fc9833','#258ac9','#ac478b','#2852c7','#a65aca','#f24f37']
 function sign(k,label,bg,fg){
-graphic(k,512,112,(c,w,h)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle=fg;c.font='italic 1000 67px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(label,256,59,464);c.fillRect(0,1,w,4);c.fillRect(0,h-5,w,4)})}
+graphic(k,512,112,(c,w,h)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle=fg;c.font='italic 1000 67px "Pretendard Variable",Pretendard,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(label,256,59,464);c.fillRect(0,1,w,4);c.fillRect(0,h-5,w,4)})}
 names.forEach((n,i)=>sign('shop'+i,n,swatches[i],'#fffcdd'))
 for(let side of [-1,1])graphic('turn'+side,384,142,(c,w,h)=>{
 c.fillStyle='#292449';c.fillRect(0,0,w,h);c.strokeStyle='#fffbea';c.lineWidth=7;c.strokeRect(0,0,w,h)
@@ -594,7 +675,7 @@ for(let {rear,side,upper,lower,toe,pad} of p.feet){
 let t=(phase+(rear?.50:0)+(side>0?.168:0))%1
 let ground=.36,u=Math.max(0,(t-ground)/(1-ground)),lift=Math.sin(u*Math.PI)*pace
 let stride=(t<ground?2*t/ground-1:Math.cos(Math.PI*u))*pace
-let z=rear?.599:-.56,footY=.158+.398*lift
+let z=rear?.599:-.56,footY=.158+.398*lift+(p===player?.32*arc():0)
 let end=new V(0,footY,z+stride*.464)
 let hip=new V(0,rise+.015+(rear?.087:-.087)*reach*pace,z)
 let mid=hip.clone().lerp(end,.51)
@@ -811,7 +892,7 @@ function pose(p,d,u,bend){
 let f=frame(d);p.g.position.copy(f.at(u));p.g.rotation.y=f.yaw
 p.body.rotation.z=-bend*(p.l?.24:.08);p.body.rotation.y=-bend*.13
 p.head.rotation.y=-bend*.34+.074*Math.sin(t*2);p.head.rotation.z=-bend*.079
-if(!p.l){gait(p,d/6.56,stun&&p===player?0:1);return}
+if(!p.l){gait(p,d/6.56,p===player?(stun?0:1-.85*arc()):1);return}
 if(p.l<3){
 pedalCycle(p,d*(p.l===1?.595:.398))
 p.wheels.forEach(w=>w.rotation.x=-d/p.radius)
@@ -851,6 +932,20 @@ let beam=new T.Mesh(new T.CylinderGeometry(1.47,1.05,1.28,32,1,true),new T.MeshB
 put(g,cone,drop?'ice':'lemon',0,.932,0,.73,.65,.73,0,Math.PI)
 }}
 targets.extra=targets.cone.clone();world.add(targets.extra)
+// Keep the hole on the road plane, with a warning triangle readable around corners.
+let pit=targets.pit=group();world.add(pit)
+let asphaltHole=new T.Mesh(new T.PlaneGeometry(3.22,3.5),new T.MeshBasicMaterial({
+ map:canvasMap(256,256,potholeArt),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
+}))
+asphaltHole.rotation.x=-Math.PI/2;asphaltHole.position.y=.025;pit.add(asphaltHole)
+let hazardIcon=canvasMap(128,128,c=>{
+ c.lineJoin='round';c.lineCap='round';c.lineWidth=13;c.strokeStyle='#3a1932';c.fillStyle='#ffbd32'
+ c.beginPath();c.moveTo(64,12);c.lineTo(118,108);c.lineTo(10,108);c.closePath();c.stroke();c.fill()
+ c.strokeStyle='#fff8c7';c.lineWidth=4;c.stroke();c.strokeStyle='#391c30';c.lineWidth=13
+ c.beginPath();c.moveTo(64,48);c.lineTo(64,72);c.stroke();c.fillStyle='#391c30';c.beginPath();c.arc(64,91,7,0,7);c.fill()
+})
+let hazard=new T.Sprite(new T.SpriteMaterial({map:hazardIcon,transparent:true,depthWrite:false,fog:false}))
+hazard.scale.setScalar(1.25);pit.add(hazard)
 const minimap=$('course'),brush=minimap.getContext('2d')
 function drawMap(d){
 let c=brush;c.clearRect(0,0,240,240)
@@ -859,22 +954,32 @@ c.beginPath();route.forEach(({o},i)=>{if(i%3===0)c.lineTo(o.x,o.z)});c.closePath
 for(let [w,k] of [[23,'#201434bb'],[14,'#fff8eb']]){c.strokeStyle=k;c.lineWidth=w;c.stroke()}
 function marker(at,r,col){let o=frame(at).o;c.beginPath();c.arc(o.x,o.z,r,0,7);c.fillStyle=col;c.fill();c.strokeStyle='#37243d';c.lineWidth=3;c.stroke()}
 foes.forEach(a=>marker(a+4,7,'#00e4ff'));marker(d,12,'#ff3265');c.restore()}
-let streaks=[]
-for(let s of [-1,1]){
-let g=group();world.add(g)
-let flame=put(g,cone,'ice',0,.26,0,.24,2.18,.24,0,1.57)
-put(g,cone,'snow',0,.26,-.38,.27,1.48,.27,0,1.57)
-streaks.push(g)}
+
+
+
+
+
+
 return function(){
 if(mode==='home'){present();return}
 let lineup=data.dog*4+Math.min(3,runLevel);if(lastKind!==lineup){for(let p of others)world.remove(p.g);others=(runLevel<3?[runLevel,runLevel,runLevel]:[3,5,7]).map((l,i)=>pilot(l,[red,blue,green][i],(data.dog+i+1)%4));lastKind=lineup}
 if(!player||player.l!==runLevel||player.kind!==data.dog){if(player)world.remove(player.g);player=pilot(runLevel,levels[runLevel].color,data.dog)}
 let d=travel+4,f=frame(d),bend=clamp((lane-x)*.27+steering*.51,-1,1)
 pose(player,d,x*3.15,bend)
+// Keep the contact shadow on the pavement while the dog and vehicle rise together.
+let lift=arc(),impact=Math.sin(bump*43)*bump,phase=clamp(1-(jumping-recovery)/airTime,0,1)
+player.body.position.y=(runLevel>=3?.013*Math.sin(d*2):0)+lift*2.55+Math.abs(impact)*.36
+player.body.rotation.x=.19*Math.sin(phase*Math.PI*2)+impact*.29
+player.body.rotation.z+=impact*.14
 others.forEach((p,i)=>{let gap=foes[i]-travel;p.g.visible=intro<=.26&&gap>-1&&gap<92;p.g.scale.setScalar(p.l===0?.557:.49);if(p.g.visible){let drift=Math.sin(foes[i]*.05+i*2);pose(p,d+gap,[-3.8,3.8,-1.35][i]+drift*.71,drift*.29)}})
 Object.values(targets).forEach(g=>g.visible=false)
+if(passedPit){
+ let location=frame(d+(passedPit.z-contact)*1.83)
+ pit.visible=true;pit.position.copy(location.at(passedPit.l*3.15));pit.rotation.y=location.yaw;hazard.visible=false
+}
 for(let row of rows){if(row.done)continue;let key=row.type==='goal'?(loaded?'drop':'pick'):row.type;if(key==='cone'&&targets.cone.visible)key='extra'
-let g=targets[key],fr=frame(d+(row.z-5.43)*1.83);g.visible=true;g.position.copy(fr.at(row.l*3.15));g.rotation.y=fr.yaw+(key==='coin'?t*3:0);if(key==='pick'||key==='drop')g.children[1].position.y=2.08+.12*Math.sin(t*5)}
+let g=targets[key],fr=frame(d+(row.z-contact)*1.83);g.visible=true;g.position.copy(fr.at(row.l*3.15));g.rotation.y=fr.yaw+(key==='coin'?t*3:0);if(key==='pit'){hazard.position.y=1.48+.1*Math.sin(t*7);hazard.visible=row.z>contact+2.6}
+if(key==='pick'||key==='drop')g.children[1].position.y=2.08+.12*Math.sin(t*5)}
 let ratio=W/H,camD=Math.max(8.6,4.67/ratio),q=T.MathUtils.smoothstep(intro,.01,1.18)
 let turn=f.r.dot(frame(d+9).v)
 let cur=clamp(turn*2.7,-1,1)
@@ -895,8 +1000,8 @@ let theta=q*Math.PI,dist=camD*(1-q)+Math.max(8.72,3.97/ratio)*q
 camera.position.copy(f.at(5.23*Math.sin(theta),2.29*q+Hcam*(1-q))).addScaledVector(f.v,-dist*Math.cos(theta))
 camera.lookAt(f.at(0,1.21+.905*q).addScaledVector(f.v,6.82*(1-q)**4))}
 camera.rotateZ((cur*.048+bend*.035)*(1-q))
-camera.aspect=ratio;camera.fov=58+zoom*9-5*q;camera.updateProjectionMatrix()
-streaks.forEach((g,i)=>{g.visible=runLevel>0&&(boost>0||kick>0||drift>.12)&&!stun;g.position.copy(f.at(x*3.15+(i?1:-1)*.19)).addScaledVector(f.v,-1.66);g.rotation.y=f.yaw;g.scale.z=(boost||kick?1:drift*.5)+.12*Math.sin(t*64);g.position.addScaledVector(f.v,.95*(1-g.scale.z));g.children[0].material=drift>=1?mats.lemon:mats.ice})
+camera.aspect=ratio;camera.fov=58+zoom*6-5*q;camera.updateProjectionMatrix()
+
 drawMap(d);limitBuildings(d)
 world.fog.color.set(weather?'#adbedf':'#ffdbe0')
 road.uniforms.wet.value=weather===1?1:0
@@ -953,7 +1058,11 @@ c=$('sky').getContext('2d');c.clearRect(0,0,W,H)
 let sky=c.createLinearGradient(0,0,0,H*.34);sky.addColorStop(0,weather?'#7993b1':'#4994f8');sky.addColorStop(.7,weather?'#c5d4ea':'#bddfff');sky.addColorStop(1,'#ffcfc5');c.fillStyle=sky;c.fillRect(0,0,W,H)
 for(let i=0;i<7;i++){let u=((i*.31+t*.01)%1.4-.2)*W,v=(.095+i%3*.047)*H;oval(u,v,W*.14,14,'#ffffff99');oval(u+10,v-10,24,17,'#ffffff99')}
 tour();c=$('front').getContext('2d');c.clearRect(0,0,W,H)
-if(boost>0||kick>0){c.strokeStyle='#fff9aecc';c.lineWidth=3;for(let i=0;i<24;i++){let a=i*Math.PI/12,z=.39+(i*.217+t*2)% .34;c.beginPath();c.moveTo(W*(.5+Math.cos(a)*z),H*(.5+Math.sin(a)*z));c.lineTo(W*(.5+Math.cos(a)*(z+.14)),H*(.5+Math.sin(a)*(z+.14)));c.stroke()}}
+if(zoom>.68&&!stun){
+ c.strokeStyle='rgba(255,250,228,'+((zoom-.68)*.72)+')';c.lineWidth=1.5
+ for(let i=0;i<14;i++){
+ let a=i*Math.PI/7,z=.42+(i*.217+t*1.26)%.33;c.beginPath();c.moveTo(W*(.5+Math.cos(a)*z),H*(.5+Math.sin(a)*z));c.lineTo(W*(.5+Math.cos(a)*(z+.115)),H*(.5+Math.sin(a)*(z+.115)));c.stroke()
+ }}
 }else{
 $('sky').getContext('2d').imageSmoothingEnabled=false;$('front').getContext('2d').imageSmoothingEnabled=false
 used=0;c=$('sky').getContext('2d');c.clearRect(0,0,W,H)
@@ -975,13 +1084,14 @@ if(i%2==0)list.push(['tree',s*4.75,z-.45,1.8,3.5])
 }}
 if(mode=='home'){for(let j=0;j<4;j++)list.push(['coin',2.2,10+j*3,1.2,1.45]);list.push(['cone',-2.2,12,1.35,1.4])}
 else for(let r of rows)if(!r.done){
+if(r.type==='pit'){list.push(['pit',r.l*2.2,r.z,2.35,1.02]);continue}
 list.push([r.type=='goal'?(loaded?'drop':'pick'):r.type,r.l*2.2,r.z,1.85,r.type=='goal'?2.25:1.5,r.type=='cone'?0:.1+.09*Math.sin(t*5)])
 }
 list.sort((a,b)=>b[2]-a[2]);for(let row of list)object(...row)
 if(gl){for(let i=used;i<pool.length;i++)pool[i].visible=false;gl.render(scene,cam)}
 c=$('front').getContext('2d');c.clearRect(0,0,W,H)
 let home=mode=='home',w=home?Math.min(.56*W,.35*H):Math.min(.29*W,.18*H),h=w*1.25
-c.save();c.translate(W/2+x*W*.24,(home?.81:.793)*H-h*.5+Math.sin(t*10)*1.6);c.rotate(home?.045*Math.sin(t*2):(lane-x)*.18);if(stun>0)c.globalAlpha=.58+.3*Math.sin(t*35);c.drawImage(runLevel<3&&!stun&&Math.floor(dist*1.3)%2?art.stride:art.rear,-w/2,-h/2,w,h);c.restore()
+c.save();c.translate(W/2+x*W*.24,(home?.81:.793)*H-h*.5+Math.sin(t*10)*1.6-arc()*H*.135+Math.sin(bump*43)*bump*9);c.rotate(home?.045*Math.sin(t*2):(lane-x)*.18);if(stun>0)c.globalAlpha=.58+.3*Math.sin(t*35);c.drawImage(runLevel<3&&!stun&&Math.floor(dist*1.3)%2?art.stride:art.rear,-w/2,-h/2,w,h);c.restore()
 }
 if(weather&&mode==='run'){
 c.fillStyle=weather===1?'#142a583d':'#bbdfff28';c.fillRect(0,0,W,H)
@@ -992,17 +1102,17 @@ else{c.fillStyle='#ffffffe0';c.fillRect(xx,y,4*f,4*f)}
 }}
 }
 function refresh(){
-let running=mode==='run'||mode==='pause',lv=levels[selected],next=levels[data.level+1]
+let running=mode==='run'||mode==='pause',lv=levels[selected],next=levels[nextPurchase()]
 $('money').textContent=Math.max(0,data.cash+(running&&!trial?pay:0)).toLocaleString('ko-KR')
 if(!running){
-$('rank').textContent=showBike?'PCX · 무료 시승':'Lv.'+(selected+1)+' '+lv.name+' · 탈것 보기'
+$('rank').textContent=showBike?'PCX · 무료 시승':'Lv.'+(selected+1)+' '+lv.name+(motorbike(selected)?' · 내구도 '+health(selected)+'%':' · 탈것 보기')
 $('career').innerHTML='<strong>'+(next?data.cash>=next.cost?next.name+' 구매 가능':next.name+'까지 '+won(next.cost-data.cash):'최고 일급 '+won(data.bestDay))+'</strong><p>“'+lv.quote+'”</p><small>기본 '+won(lv.fee)+' / 건 · 누적 '+data.total+'건</small>'
 $('hint').textContent=next&&data.cash>=next.cost?'차고에서 '+next.name+' 구매 가능!':'배달 한 건에 '+won(lv.fee+data.box*800)+'부터 · 45초 도전!'
-if(!next)$('hint').textContent='모든 탈것 수집 완료 · 최고 일급에 도전!'
+if(!next&&levels.every((_,i)=>owns(i)))$('hint').textContent='모든 탈것 수집 완료 · 최고 일급에 도전!'
 return}
-$('raceHud').innerHTML='<b>'+rank+'</b> / 4'+(trial?' 시승':'')+'<br><strong>'+Math.round(velocity*([.8,1.65,2.15,3.4,3.8,4,4.2,4.4,4.6,4.8][runLevel]))+'</strong> km/h<small>Lv.'+(runLevel+1)+' '+levels[runLevel].name+'</small>'
-$('boost').textContent=boost>0?'⚡ 가속 중':kick>0?'⚡ 코너 가속':drift>=1?'✦ 충전 완료':charge===100?'⚡ 부스터':'⚡ '+charge+'%'
-$('boost').disabled=charge<100||boost>0
+$('raceHud').innerHTML='<b>'+rank+'</b> / 4'+(trial?' 시승':'')+'<br><strong>'+Math.round(velocity*([.8,1.65,2.15,3.4,3.8,4,4.2,4.4,4.6,4.8][runLevel]))+'</strong> km/h<small>Lv.'+(runLevel+1)+' '+levels[runLevel].name+'</small>'+(motorbike(runLevel)?healthCaption(runLevel):'')
+jumpUI()
+
 $('task').textContent=(loaded?'🟢 배달':'🟡 픽업')+' '+(['왼쪽','중앙','오른쪽'][(rows.find(r=>r.type==='goal')||{l:0}).l+1])+' · '+count+'건'+(rush?' · 피크타임':'')
 $('clock').textContent=Math.max(0,Math.ceil(timer))+'초'
 $('income').innerHTML='일급 <b>'+won(pay)+'</b>'
@@ -1015,18 +1125,34 @@ function modal(title,body,buttons){
 let el=$('card');el.innerHTML='<h2>'+title+'</h2>'+body
 for(let [title,fn,off,style] of buttons){let bt=document.createElement('button');bt.innerHTML=title;bt.onclick=fn;bt.disabled=!!off;bt.className=style||'';el.append(bt)}
 }
-function home(){if(showBike)previewRide(false);lane=x=0;stun=0;selected=Math.min(selected,data.level);show('home')}
-function equip(i){if(i<0||i>data.level)return;selected=i;rider();home()}
+function home(){if(showBike)previewRide(false);lane=x=0;stun=jumping=bump=0;if(!owns(selected))selected=bestRide();show('home')}
+function equip(i){if(!owns(i))return;selected=i;rider();home()}
+function purchase(i){
+ let lv=levels[i]
+ if(!lv||owns(i)||i>data.level+1||data.cash<lv.cost)return
+ let replace=i<=data.level
+ data.cash-=lv.cost;data.level=Math.max(data.level,i)
+ if(motorbike(i))data.durability[i]=100
+ save();equip(i);tone(1060);show('upgrade')
+ modal(replace?'재구매 완료':'레벨 업!','<span class="badge">Lv.'+(i+1)+' '+lv.name+'</span><p>'+lv.quote+'</p>'+(motorbike(i)?'<small>내구도 100% · 포트홀 5회 충격 시 폐차</small>':'')+'남은 돈 '+won(data.cash),[['배달 시작',start,false,'big'],['홈으로',home]])
+}
+function replaceRide(i){
+ let lv=levels[i]
+ if(i>data.level||owns(i))return
+ show('shop')
+ modal(lv.name+' 재구매','<div class="summary">내구도 100%<strong>'+won(lv.cost)+'</strong>보유 '+won(data.cash)+'</div>',[['새로 구매하기',()=>purchase(i),data.cash<lv.cost,'big'],['목록으로',ladder]])
+}
 function shop(){
 home();show('shop')
-let i=data.level+1,n=levels[i],lv=levels[selected]
-let body='<span class="badge">Lv.'+(selected+1)+' '+lv.name+'</span><br>보유 '+won(data.cash)
+let i=nextPurchase(),n=levels[i],lv=levels[selected]
+let body='<span class="badge">Lv.'+(selected+1)+' '+lv.name+'</span><br>보유 '+won(data.cash)+(motorbike(selected)?'<small>내구도 '+health(selected)+'% · 0%가 되면 폐차돼요</small>':'')
 let actions=[]
 if(n){
 let gap=Math.max(0,n.cost-data.cash)
-body+='<div class="summary">Lv.'+(i+1)+' · '+n.name+'<strong>'+won(n.cost)+'</strong><small>기본 '+won(n.fee)+' / 건 · 속도 +'+Math.round((n.speed/levels[i-1].speed-1)*100)+'%</small><div class="road"><div style="width:'+Math.min(100,100*data.cash/n.cost)+'%"></div></div>'+(gap?won(gap)+' 더 모으기':'구매 가능')+'</div>'
-actions.push([n.name+' 구매하기',()=>{if(data.cash<n.cost||data.level+1!==i)return;data.cash-=n.cost;data.level=i;save();equip(i);tone(1060);show('upgrade');modal('레벨 업!','<span class="badge">Lv.'+(i+1)+' '+n.name+'</span><p>'+n.quote+'</p>남은 돈 '+won(data.cash),[['배달 시작',start,false,'big'],['홈으로',home]])},gap>0,'big'])
-}else body+='<p>탈것 10종 수집 완료!</p>'
+body+='<div class="summary">Lv.'+(i+1)+' · '+n.name+(i<=data.level?' 재구매':'')+'<strong>'+won(n.cost)+'</strong><small>기본 '+won(n.fee)+' / 건 · 속도 +'+Math.round((n.speed/levels[i-1].speed-1)*100)+'%</small><div class="road"><div style="width:'+Math.min(100,100*data.cash/n.cost)+'%"></div></div>'+(gap?won(gap)+' 더 모으기':'구매 가능')+'</div>'
+actions.push([n.name+(i<=data.level?' 다시 구매하기':' 구매하기'),()=>purchase(i),gap>0,'big'])
+}else if(levels.every((_,id)=>owns(id)))body+='<p>탈것 10종 수집 완료!</p>'
+else body+='<p>탈것 목록에서 폐차된 오토바이를 다시 구매할 수 있어요.</p>'
 modal('내 차고',body,[...actions,['보유 탈것 · 전체 목록',ladder],['장비 강화',gear],['홈으로',home]])}
 function gear(){
 show('gear')
@@ -1035,37 +1161,86 @@ let l=data[k],cost=(l+1)*5000
 return [n+' Lv.'+l+'　'+(l==4?'MAX':won(cost))+'<small>'+d+'</small>',()=>{if(data.cash<cost||l>=4)return;data.cash-=cost;data[k]++;tone(990);save();rider();gear()},l>=4||data.cash<cost]})
 modal('장비 강화','보유 '+won(data.cash)+'<small>모든 탈것에 적용돼요</small>',[...opts,['차고로',shop,false,'big']])}
 function ladder(){
-if(showBike)previewRide(false);show('ladder');modal('탈것  '+(data.level+1)+' / '+levels.length,'<small>보유한 탈것을 누르면 바꿔 탈 수 있어요</small><div class="ladder" id="levels"></div>',[['차고로',shop,false,'big'],['홈으로',home]])
-levels.forEach((lv,i)=>{let bt=document.createElement('button');bt.disabled=i>data.level;bt.innerHTML='Lv.'+(i+1)+' '+lv.name+' · '+(i>data.level?man(lv.cost):i===selected?'선택 중':'보유')+'<small>건당 '+won(lv.fee)+' · '+lv.quote+'</small>';bt.onclick=()=>equip(i);$('levels').append(bt)})}
+if(showBike)previewRide(false);show('ladder');modal('탈것  '+levels.filter((_,i)=>owns(i)).length+' / '+levels.length,'<small>탈것을 눌러 바꿔 타거나 다시 구매하세요</small><div class="ladder" id="levels"></div>',[['차고로',shop,false,'big'],['홈으로',home]])
+levels.forEach((lv,i)=>{
+ let bt=document.createElement('button'),lost=i<=data.level&&!owns(i)
+ bt.disabled=i>data.level
+ let status=bt.disabled?man(lv.cost):lost?'폐차 · 재구매 '+man(lv.cost):i===selected?'선택 중':'보유'
+ bt.innerHTML='Lv.'+(i+1)+' '+lv.name+' · '+status+'<small>건당 '+won(lv.fee)+' · '+(motorbike(i)&&owns(i)?'내구도 '+health(i)+'%':lv.quote)+'</small>'
+ if(lost)bt.className='low'
+ bt.onclick=()=>lost?replaceRide(i):equip(i);$('levels').append(bt)
+})}
 function start(){
-if(showBike)previewRide(false);sideSpeed=follow=drift=kick=zoom=boost=charge=velocity=steering=travel=0;rank=4;finger=null;foes=[4,9,15];
-runLevel=selected;intro=runLevel>=3?1.9:0;weather=rain=snow=tips=fares=chain=0;firstSky=Math.random()<.5?1:2;weatherTimes=[5+Math.random()*3,16+Math.random()*3,23+Math.random()*3,36+Math.random()*4];timer=45;rows=[];count=pay=x=lane=dist=stun=combo=hits=notice=0;loaded=false;settled=false;rush=false;show('run');spawn(23,0);tone(550)}
+if(showBike)previewRide(false)
+if(!trial&&!owns(selected)){selected=bestRide();rider()}
+sideSpeed=follow=drift=zoom=velocity=steering=travel=0;rank=4;finger=null;foes=[4,9,15]
+jumping=bump=pitsHit=pitsCleared=0;wrecks=[];passedPit=null;startingRide=selected;trialHealth=100;nextPit=2.6
+runLevel=selected;intro=runLevel>=3?1.9:0;weather=rain=snow=tips=fares=chain=0;firstSky=Math.random()<.5?1:2;weatherTimes=[5+Math.random()*3,16+Math.random()*3,23+Math.random()*3,36+Math.random()*4];timer=45;rows=[];count=pay=x=lane=dist=stun=combo=hits=notice=0;loaded=false;settled=false;rush=false;spawn(Math.max(23,contact+cruise()*1.42),0);show('run');tone(550)}
 function spawn(z,l=Math.floor(Math.random()*3)-1){
 let other=[-1,0,1].filter(v=>v!=l);if(Math.random()<.5)other.reverse();
 rows.push({z,l,type:'goal'},{z,l:other[0],type:'cone'},{z:z+8,l:other[1],type:'coin'});
 if(Math.random()<Math.min(.72,.04+runLevel*.065+(rush?.12:0)))rows.push({z,l:other[1],type:'cone'});
+}
+// Each pothole gets its own stretch between delivery gates. Never stack it with a cone.
+function cruise(){
+ const progress=clamp(1-timer/45,0,1)
+ return levels[runLevel].speed*(1+.08*data.motor)*(1+.38*progress+.24*progress*progress)
+}
+function nextGate(){
+ let elapsed=45-timer,speed=cruise()
+ let gap=Math.max(Math.min(19.57,14.07+runLevel*.82),speed*(1.12-.31*elapsed/45))
+ if(elapsed>=nextPit&&timer>1.7){
+  let ahead=speed*(1.35-.32*elapsed/45)
+  let l=clamp(Math.round(x),-1,1)
+  rows=rows.filter(r=>r.type!=='coin')
+  rows.push({z:contact+ahead,l,type:'pit'})
+  gap=Math.max(gap,ahead+speed*.9)
+  nextPit=elapsed+6.55-2.7*elapsed/45+Math.random()*1.35
+  tone(360,.095)
+ }
+ spawn(contact+gap)
+}
+function rollOverPit(airLeft){
+ if(airLeft>recovery){
+  pitsCleared++;tone(990,.09);toast('점프 성공!');return
+ }
+ pitsHit++;bump=.42;tone(108,.21)
+ if(!motorbike(runLevel)){toast('포트홀! 잠깐 감속',true);return}
+ let hp=Math.max(0,health(runLevel)-damage)
+ if(trial)trialHealth=hp
+ else{data.durability[runLevel]=hp;save()}
+ if(hp){toast('포트홀! 내구도 −'+damage+'%'+(hp===damage?'\n한 번 더 부딪히면 폐차!':''),true);return}
+ let lost=levels[runLevel].name
+ wrecks.push(lost)
+ if(trial){finish(true);return}
+ selected=runLevel=bestRide(runLevel-1);rider()
+ toast(lost+' 폐차!\n'+levels[runLevel].name+'로 배달 계속',true)
 }
 function toast(s,bad=false){if(s.startsWith("코인")&&notice>0)return;if(!bad&&notice>0&&$('toast').className==='bad')return;$('toast').className=bad?'bad':'';$('toast').textContent=s;notice=bad?1.5:.86}
 function finish(abandoned=false){
 if(settled)return;settled=true
 let prize=abandoned?0:[0,5000,3000,1000,0][rank]
 pay+=prize
-if(trial){trial=false;selected=oldRide;rider();show('end');modal('PCX 시승 종료','최종 '+rank+'위 · 배달 '+count+'건<p>시승 수입 '+won(pay)+'</p><small>시승 기록은 보유금과 레벨에 반영되지 않아요</small>',[['정식 배달 시작',start,false,'big'],['홈으로',home]]);return}
-let next=levels[data.level+1],balance=data.cash+pay
+if(trial){trial=false;selected=oldRide;rider();show('end');modal(wrecks.length?'PCX 폐차 · 시승 종료':'PCX 시승 종료','최종 '+rank+'위 · 배달 '+count+'건<p>시승 수입 '+won(pay)+'</p><small>시승은 보유금과 내 오토바이 내구도에 영향을 주지 않아요</small>',[['정식 배달 시작',start,false,'big'],['홈으로',home]]);return}
+let next=levels[nextPurchase()],balance=data.cash+pay
 data.cash=Math.max(0,balance);data.total+=count;data.best=Math.max(data.best,count);data.bestDay=Math.max(data.bestDay,pay);data.days++
 save();show('end');tone(800,.35)
 let line=(key,n)=>'<div><span>'+key+'</span><b>'+won(n)+'</b></div>'
-let body='<span class="badge">'+data.days+'일차 · '+levels[runLevel].name+' · '+count+'건</span><div class="receipt">'+line('기본료 · 가방 보너스',fares)+line(rank+'위 · 레이스 보너스',prize)+line('연속 배달 · 코인',chain+tips)+line('비 할증 × '+rain,rain*1000)+line('눈 할증 × '+snow,snow*2000)+'<section style="position:static;display:block" class="debit">'+line('오배달 변상 × '+hits,-hits*loss)+'</section></div><div class="summary">오늘 순수입<strong>'+won(pay)+'</strong>보유 '+won(data.cash)+'</div>'
+let body='<span class="badge">'+data.days+'일차 · '+levels[startingRide].name+(wrecks.length?' → '+levels[runLevel].name:'')+' · '+count+'건</span><div class="receipt">'+line('기본료 · 가방 보너스',fares)+line(rank+'위 · 레이스 보너스',prize)+line('연속 배달 · 코인',chain+tips)+line('비 할증 × '+rain,rain*1000)+line('눈 할증 × '+snow,snow*2000)+'<section style="position:static;display:block" class="debit">'+line('오배달 변상 × '+hits,-hits*loss)+'</section></div><div class="summary">오늘 순수입<strong>'+won(pay)+'</strong>보유 '+won(data.cash)+'</div>'
+if(wrecks.length)body+='<small class="low">'+wrecks.join(', ')+' 폐차 · 차고에서 재구매 가능</small>'
+if(pitsHit||pitsCleared||motorbike(runLevel))body+='<small>포트홀 점프 '+pitsCleared+'회 · 충격 '+pitsHit+'회'+(motorbike(runLevel)?' · 내구도 '+health(runLevel)+'%':'')+'</small>'
 if(balance<0)body+='<small>잔액이 부족해 보유금까지만 차감했어요</small>'
-body+='<small>'+(next?(data.cash>=next.cost?next.name+' 구매 가능!':next.name+'까지 '+won(next.cost-data.cash)):'최고 일급 '+won(data.bestDay))+'</small>'
+body+='<small>'+(next?(data.cash>=next.cost?next.name+(nextPurchase()<=data.level?' 재구매 가능!':' 구매 가능!'):next.name+'까지 '+won(next.cost-data.cash)):'최고 일급 '+won(data.bestDay))+'</small>'
 modal(abandoned?'조기 퇴근':'오늘의 정산',body,[['차고로',shop,false,next&&data.cash>=next.cost?'big':''],['다시 배달하기',start,false,next&&data.cash>=next.cost?'':'big'],['홈으로',home]])}
 function skyAt(elapsed){let [a,b,c,d]=weatherTimes;return elapsed<a?0:elapsed<b?firstSky:elapsed<c?0:elapsed<d?3-firstSky:0}
 function step(dt){
 timer-=dt;if(timer<=0)return finish();
 weather=skyAt(45-timer)
 if((notice-=dt)<0)$('toast').textContent='';
-if(timer<=15&&!rush){rush=true;toast('피크타임! 콜이 몰려온다 🔥');tone(900)}
-boost=Math.max(0,boost-dt);kick=Math.max(0,kick-dt);zoom+=((boost>0?1:kick>0?.57:0)-zoom)*(1-Math.exp(-dt*6))
+if(timer<=15&&!rush){rush=true;toast('피크타임! 속도가 더 빨라져요');tone(900)}
+let jumpBefore=jumping
+jumping=Math.max(0,jumping-dt);bump=Math.max(0,bump-dt)
+zoom+=((1-timer/45)-zoom)*(1-Math.exp(-dt*6))
 if(finger&&finger.hold&&timer<finger.since-.21)lane=clamp(lane+finger.dir*dt*2.65,-1.42,1.42)
 let delta=x-lane, spring=16, v=sideSpeed+spring*delta, fade=Math.exp(-spring*dt)
 x=clamp(lane+(delta+v*dt)*fade,-1.42,1.42)
@@ -1074,49 +1249,72 @@ follow+=(x-follow)*(1-Math.exp(-dt*13))
 steering=sideSpeed*.31
 stun=Math.max(0,stun-dt)
 let corner=turnAt(travel+4),inside=Math.abs(corner)>.135&&x*Math.sign(corner)>.57&&Math.abs(x)<1.31
-if(stun){drift=kick=0}
-else if(runLevel>0&&inside&&!kick&&!boost)drift=Math.min(1,drift+dt*2.35)
-else{
-if(drift>=1&&!boost){kick=.84;tone(965,.11)}
-drift=0}
-let speed=(levels[runLevel].speed+(45-timer)*.035)*(1+.08*data.motor)*(rush?1.18:1);
-let bend=Math.sin(travel*.045)*.12
-velocity=stun?0:speed*(boost>0?1.42:kick>0?1.23:1)*(Math.abs(x)>1.31?.7:1)
+drift+=((!stun&&runLevel>0&&inside?1:0)-drift)*(1-Math.exp(-dt*6))
+let speed=cruise()
+velocity=stun?0:speed*(bump>0?.55:1)*(Math.abs(x)>1.31?.7:1)
+
+
+
+
+
+
+
 let d=dt*velocity;dist+=d;travel+=d*1.83
-foes=foes.map((v,i)=>v+dt*speed*1.83*(.89+i*.053+.045*Math.cos(t+i)))
+if(passedPit){passedPit.z-=d;if(passedPit.z<contact-4)passedPit=null}
+foes=foes.map((v,i)=>v+dt*speed*1.83*(.866+i*.053+.035*Math.cos(t+i)))
 rank=1+foes.filter(v=>v>travel).length
 for(let r of rows){
-r.z-=d;if(!r.done&&r.z<=5.43){r.done=true;
+let before=r.z-contact;r.z-=d;if(!r.done&&r.z<=contact){r.done=true;
+if(r.type==='pit'){
+ passedPit=r
+ if(Math.abs(r.l-x)<.55)rollOverPit(jumpBefore-dt*clamp(before/(d||1),0,1))
+ if(settled)return
+ continue
+}
 if(Math.abs(r.l-x)<(r.type==="cone"?.37:.52)){
-if(r.type=='cone'){kick=drift=0;stun=1.2-data.shield*.2;combo=0;if(!loaded){tone(175);toast("쿵! 빈 가방 · 변상 없음",true);continue}hits++;loaded=false;pay-=loss;tone(120,.3);toast('오배달!!\n음식값 변상 −24,000원',true)}
+if(r.type=='cone'){drift=jumping=0;stun=1.2-data.shield*.2;combo=0;if(!loaded){tone(175);toast("쿵! 빈 가방 · 변상 없음",true);continue}hits++;loaded=false;pay-=loss;tone(120,.3);toast('오배달!!\n음식값 변상 −24,000원',true)}
 else if(r.type=='coin'){pay+=300;tips+=300;tone(1050);toast('코인 +300원')}
 else if(!loaded){loaded=true;tone(740);toast('픽업 완료 · 기본 '+won(levels[runLevel].fee+data.box*800))}
-else{loaded=false;charge=Math.min(100,charge+50);count++;combo++;let base=levels[runLevel].fee+data.box*800,extra=Math.min(combo-1,5)*200,price=base+extra+weather*1000;fares+=base;chain+=extra;if(weather===1)rain++;if(weather===2)snow++;pay+=price;tone(1200);toast('배달 완료 +'+won(price)+(weather?'\n기상할증 '+won(weather*1000)+' 포함':''))}
+else{loaded=false;count++;combo++;let base=levels[runLevel].fee+data.box*800,extra=Math.min(combo-1,5)*200,price=base+extra+weather*1000;fares+=base;chain+=extra;if(weather===1)rain++;if(weather===2)snow++;pay+=price;tone(1200);toast('배달 완료 +'+won(price)+(weather?'\n기상할증 '+won(weather*1000)+' 포함':''))}
 }else if(r.type=='goal')combo=0;
 }}
-rows=rows.filter(r=>!r.done);if(!rows.some(r=>r.type=='goal'))spawn(Math.min(25,19.5+runLevel*.82));
+rows=rows.filter(r=>!r.done);if(!rows.some(r=>r.type=='goal'))nextGate();
 refresh();}
 function move(s){if(mode=='run')lane=clamp(Math.round(lane)+s,-1,1)}
-function accelerate(){if(mode==='run'&&charge>=100&&boost<=0){boost=2.4;charge=0;tone(1250);toast('⚡ 부스터!')}}
+
 function previewRide(value){showBike=value;refresh();$('demo').textContent=value?'무료 시승 ▶':'PCX 미리보기';$('backRide').hidden=!value;$('hint').textContent=value?'PCX 시승은 보유금에 영향을 주지 않아요':'강아지를 골라 배달을 시작하세요'}
 $('backRide').onclick=()=>previewRide(false)
 $('demo').onclick=()=>{if(!showBike){previewRide(true);return}previewRide(false);oldRide=selected;trial=true;selected=4;rider();start();toast('PCX 시승 · 수입 저장 안 됨')}
-$('boost').onclick=accelerate
+// Jump on press so a second thumb can steer independently. Click also supports assistive input.
+$('jump').onclick=e=>{if(!e||!e.detail||(!window.PointerEvent&&!('ontouchstart' in window)))jump()}
+function pointFor(e){
+ if(!e.touches)return e
+ return Array.from(e.touches).find(p=>p.identifier===finger?.id)
+}
 function steer(e){
-if(intro>0){intro=0;return}if(e.target===$('boost')||mode!=='run')return
-let p=e.touches?e.touches[0]:e,dir=p.clientX<$('game').getBoundingClientRect().left+W/2?-1:1
-finger={x:p.clientX,initial:x,since:timer,dir,hold:true};move(dir)
+if(mode!=='run')return
+if(intro>0){intro=0;return}
+if(e.target===$('jump')){jump();return}
+if(finger)return
+let p=e.changedTouches?e.changedTouches[0]:e,dir=p.clientX<$('game').getBoundingClientRect().left+W/2?-1:1
+finger={id:e.pointerId??p.identifier,x:p.clientX,initial:x,since:timer,dir,hold:true};move(dir)
 if(e.pointerId!==undefined&&$('drive').setPointerCapture)$('drive').setPointerCapture(e.pointerId)}
 function drag(e){
-if(!finger||mode!=='run')return
-let p=e.touches?e.touches[0]:e,delta=p.clientX-finger.x
+if(!finger||mode!=='run'||(e.pointerId!==undefined&&e.pointerId!==finger.id))return
+let p=pointFor(e);if(!p)return;let delta=p.clientX-finger.x
 if(Math.abs(delta)>7||!finger.hold){finger.hold=false;lane=clamp(finger.initial+delta/(W*.27),-1.42,1.42)}}
-function release(){finger=null;if(mode==='run')lane=clamp(Math.round(lane),-1,1)}
+function release(e){
+ if(!finger||e.pointerId!==undefined&&e.pointerId!==finger.id||e.touches&&pointFor(e))return
+ finger=null;if(mode==='run')lane=clamp(Math.round(lane),-1,1)
+}
 let evs=window.PointerEvent?['pointerdown','pointermove','pointerup','pointercancel']:['touchstart','touchmove','touchend','touchcancel']
 evs.forEach((ev,i)=>$('drive').addEventListener(ev,[steer,drag,release,release][i]))
-$('pause').onclick=()=>{show('pause');modal('잠깐 정차 중','비 +1,000원 · 눈 +2,000원 / 건<br>픽업 후 충돌 시 음식값 24,000원 변상<br>두 건 배달하면 부스터 충전<br>1위 완주 시 5,000원 추가<br>탭으로 이동 · 드래그로 조향<br>탈것으로 코너 안쪽을 타고 나오면 자동 가속',[['계속 달리기',()=>show('run'),false,'big'],['그만두고 정산',()=>finish(true)]])}
+$('pause').onclick=()=>{
+ finger=null;show('pause')
+ let rule=motorbike(runLevel)?'포트홀 충격 시 내구도 −20%<br>0%가 되면 '+(trial?'시승 종료':'폐차 후 아래 등급으로 교체'):'도보·자전거는 포트홀에서 잠시 감속'
+ modal('잠깐 정차 중','<div class="rules">45초 동안 점점 빨라져요<br>탭·드래그로 이동 · 점프 버튼 또는 스페이스바<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>라바콘은 옆으로 피하세요<br>픽업 후 충돌 시 음식값 24,000원 변상<br>비 +1,000원 · 눈 +2,000원 / 건<br>1위 완주 시 5,000원 추가</div>',[['계속 달리기',()=>show('run'),false,'big'],['그만두고 정산',()=>finish(true)]])}
 $('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'×':'♪';tone(650)}
-onkeydown=e=>{if(e.repeat)return;if(e.code==='Space'&&mode==='run'){e.preventDefault();accelerate()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key=='Escape'&&mode=='run')$('pause').click()}
+onkeydown=e=>{if(e.repeat)return;if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key=='Escape'&&mode=='run')$('pause').click()}
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='run')$('pause').click()}
 let last=performance.now()
 function loop(now){let dt=Math.min(.08,(now-last)/1000);last=now;t+=dt;if(mode=='run'){if(intro>0)intro=Math.max(0,intro-dt);else step(dt)}else if(mode=='home')dist+=dt*2;draw();requestAnimationFrame(loop)}
