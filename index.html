@@ -44,6 +44,10 @@ input{user-select:text;-webkit-user-select:text;touch-action:manipulation;font:i
 .board-empty{background:#f4e8ce;border-radius:14px;padding:18px 12px;margin:10px 0;color:#5a4966;line-height:1.5;font-size:min(3.6vw,1.85vh)}
 .name-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f4e8ce;border-radius:14px;padding:7px 11px;margin:0 0 8px;font-size:min(3.5vw,1.8vh)}
 #card .name-bar button{width:auto;margin:0;padding:5px 10px;font-size:min(3.2vw,1.65vh);border-radius:10px}
+.board-tabs{display:flex;gap:6px;margin:0 0 6px}
+#card .board-tabs button{flex:1;margin:0;padding:6px 8px;font-size:min(3.4vw,1.75vh);border-radius:12px;background:#f4e8ce;color:#5a4966;box-shadow:none;border:2px solid #d9c49e}
+#card .board-tabs button[aria-pressed=true]{background:#322844;color:#fff8dc;border-color:#211c2c}
+.board-source{font-size:min(3vw,1.5vh);color:#675772;font-weight:750;margin:2px 0 4px}
 #home h1{position:absolute;top:14.95%;left:50%;transform:translate(-50%,-50%);width:min(94%,calc(38.5 * var(--ch,1vh)));margin:0;pointer-events:none}
 #home h1 svg{width:100%;height:auto;display:block}
 
@@ -101,6 +105,14 @@ button,.pill,article{border:3px solid #211c2c;box-shadow:0 4px #211c2c,inset 0 -
 #drive #jump:active{transform:translateY(2px)}
 #danger{position:absolute;bottom:13.5%;padding:6px 11px;background:#361c38f5;border:2px solid #ffb035;color:#fff5bc;font-size:min(3.5vw,1.8vh);border-radius:14px;white-space:nowrap;pointer-events:none}
 #danger.now{background:#ab2939;color:#fff;border-color:#fff1bb}
+#danger.cop{background:#1b3878;color:#e7f4ff;border-color:#74c0ff}
+#helmetBtn{position:absolute;left:3%;top:38%;font-size:min(2.9vw,1.46vh);padding:6px 8px;border:2px solid #37263e;background:#fff6c7;color:#241d3d}
+#helmetBtn[aria-pressed=false]{background:#ffe2d9;border-color:#b73336;color:#911f2b}
+.helmet-opts{display:grid;gap:8px;margin:10px 0 4px;text-align:left}
+.helmet-opt{background:#f4e8ce;border:2px solid #e1cda7;border-radius:14px;padding:9px 11px;font-size:min(3.5vw,1.8vh);line-height:1.45}
+.helmet-opt strong{display:block;font-size:min(4vw,2vh);margin-bottom:2px}
+.helmet-opt.risk{background:#fff0ea;border-color:#f09c84}
+.helmet-opt.risk strong{color:#b73336}
 #raceHud .hp{font-size:min(3.05vw,1.55vh);padding-top:4px;margin-top:4px;border-top:1px solid #dfd2d4}
 .hp span{display:block;height:6px;border-radius:6px;background:#e0d5ce;margin:4px 0 1px;overflow:hidden}
 .hp em{display:block;height:100%;border-radius:inherit;background:#04b394}
@@ -283,17 +295,18 @@ button,#rank,article,.summary{border-radius:18px}
     </g>
   </g>
 </svg>
-</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>바둑이</button></div><div id="hint">30초 동안 최대한 많이 배달해 봐!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
+</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="helmetBtn" aria-pressed="true">🪖 하이바 ON</button><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>바둑이</button></div><div id="hint">30초 동안 최대한 많이 배달해 봐!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
 <section id="drive" hidden><canvas width="240" height="240" id="course"></canvas><div id="raceHud"></div><div id="task"></div><div id="daily"><span id="income"></span><div id="skyInfo"></div><progress id="progress" value="0" max="50000"></progress></div><div id="danger" hidden></div><footer><button id="left">◀</button><button id="jump" aria-label="점프">↑ 점프</button><button id="right">▶</button></footer></section>
 <div id="toast"></div><section id="dialog" hidden><article id="card"></article></section>
 </main>
 <script>
 if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){let q=Array.isArray(r)?r:[r,r,r,r];q=[0,1,2,3].map(i=>Math.max(0,Math.min(q[i]||0,w/2,h/2)));this.moveTo(x+q[0],y);this.lineTo(x+w-q[1],y);this.quadraticCurveTo(x+w,y,x+w,y+q[1]);this.lineTo(x+w,y+h-q[2]);this.quadraticCurveTo(x+w,y+h,x+w-q[2],y+h);this.lineTo(x+q[3],y+h);this.quadraticCurveTo(x,y+h,x,y+h-q[3]);this.lineTo(x,y+q[0]);this.quadraticCurveTo(x,y,x+q[0],y);this.closePath();return this}}
 const $=id=>document.getElementById(id),ink='#231d39',gold='#ffcf28',mint='#12e2c0',cream='#fff8e2'
-let data={cash:0,total:0,best:0,motor:0,box:0,shield:0,level:0,bestDay:0,days:0,name:'',board:[]}
+let data={cash:0,total:0,best:0,motor:0,box:0,shield:0,level:0,bestDay:0,days:0,name:'',board:[],helmet:true}
 try{Object.assign(data,JSON.parse(localStorage.riderV2))}catch{}
 for(let k of ['cash','total','best','motor','box','shield','level','bestDay','days'])if(!Number.isFinite(data[k])||data[k]<0)data[k]=0;
 for(let k of ['motor','box','shield'])data[k]=Math.min(4,Math.floor(data[k]));
+data.helmet=data.helmet!==false
 if(typeof data.name!=='string')data.name=''
 data.name=data.name.trim().slice(0,12)
 if(!Array.isArray(data.board))data.board=[]
@@ -304,7 +317,8 @@ data.board=data.board.filter(r=>r&&typeof r.name==='string'&&Number.isFinite(r.p
  count:Number.isFinite(r.count)?Math.max(0,Math.floor(r.count)):0,
  ride:typeof r.ride==='string'?r.ride:'',
  day:Number.isFinite(r.day)?Math.max(1,Math.floor(r.day)):1,
- date:typeof r.date==='string'?r.date:''
+ date:typeof r.date==='string'?r.date:'',
+ play_date:typeof r.play_date==='string'?r.play_date:''
 }))
 const levels=[
 ['도보',0,8,3000,'네 발로 첫 배달 출발!'],
@@ -335,8 +349,8 @@ function healthCaption(i){
  let hp=health(i)
  return '<div class="hp'+(hp<=damage?' low':'')+'">내구도 '+hp+'%<span><em style="width:'+hp+'%"></em></span></div>'
 }
-let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[]
-const loss=24000
+let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[],wearHelmet=data.helmet,dangerBonus=0,policeFines=0,copPlan=[]
+const loss=24000,fine=20000,riskBonus=500
 let showBike=false,intro=0
 const puppies=['바둑이','시바견','블랙탄','실버푸들']
 if(!Number.isInteger(data.dog)||!puppies[data.dog])data.dog=1
@@ -359,6 +373,7 @@ function sortBoard(){data.board.sort((a,b)=>(b.pay-a.pay)||(b.count-a.count)||(b
 function save(){try{localStorage.riderV2=JSON.stringify(data)}catch{}}
 let c,W,H,F,Y,scale,ratio,mode='home',t=0,dist=0,lane=0,x=0,rows=[],timer,count,pay,loaded,stun,combo,notice=0,quiet=false,ac
 function tone(f,d=.12){try{const Audio=window.AudioContext||window.webkitAudioContext;if(quiet||!Audio)return;if(!ac)ac=new Audio();ac.resume().catch(()=>{});let a=ac.createOscillator(),v=ac.createGain();a.type='triangle';a.frequency.value=f;a.connect(v);v.connect(ac.destination);v.gain.value=.14;v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);a.start();a.stop(ac.currentTime+d)}catch{}}
+function siren(){tone(780,.14);setTimeout(()=>tone(540,.18),140);setTimeout(()=>tone(780,.14),320)}
 function box(x,y,w,h,color,r=0,b=0){c.beginPath();c.roundRect(x,y,w,h,r);paint(color,b)}
 function paint(color,b){c.fillStyle=color;c.fill();if(b){c.strokeStyle=ink;c.lineWidth=b;c.stroke()}}
 function oval(x,y,w,h,color,b=0){c.beginPath();c.ellipse(x,y,w,h,0,0,7);paint(color,b)}
@@ -373,7 +388,7 @@ function B(x,y,w,h,col,b='k'){R(x,y,w,h,b);R(x+1,y+1,w-2,h-2,col)}
 function grid(x,y,lines){lines.forEach((row,j)=>[...row].forEach((v,i)=>{if(v!='.')R(x+i,y+j,1,1,v)}))}
 fn(R,B,grid,ctx);art[key]=a}
 function rider(){
-let L=selected,red=levels[L].color,bag=['#ffb338','#ff8052','#ff96ab','#70d8e4','#ffe557'][data.box]
+let L=selected,red=levels[L].color,bag=['#ffb338','#ff8052','#ff96ab','#70d8e4','#ffe557'][data.box],H=(mode==='run'||mode==='pause')?wearHelmet:data.helmet
 pixel('bike',52,50,(R,B,G,ctx)=>{
 R(4,48,45,1,'h');R(8,49,36,1,'h')
 for(let x of [11,41]){R(x-5,39,11,8,'n');R(x-4,38,9,10,'n');R(x-3,37,7,12,'n');B(x-3,40,7,7,'m','b');R(x-1,42,3,3,'n');R(x-2,41,3,1,'w')}
@@ -383,17 +398,17 @@ B(12,31,17,4,'b');R(14,32,12,1,'h')
 B(3,21,14,12,bag);B(2,20,16,4,bag);R(4,21,11,1,'w');R(5,24,1,8,'r');R(14,24,1,8,'r');G(8,25,['..ww.','.ww..','wwwww','..ww.','.ww..'])
 B(18,26,12,7,'t');B(26,30,6,9,'t');B(26,37,9,4,'w');R(27,39,7,1,'s')
 B(18,18,11,11,'w');R(19,24,2,4,'s');R(20,27,7,1,'c');B(24,21,7,5,'b');B(29,23,7,4,'o');B(33,24,5,4,'n');R(35,25,2,1,'u')
-G(1,8,['........nnnnnnnnnn','.....nnnbbbbbbbnnn','...nnbbbuuunnnn...','..nbbbnnnnn.......','.nbbnn............','nbnn..............','nn....nnnn........','...nnnbbbnnnn.....','.nnbbbnnnnnnnn....','nnnnnn............'])
+if(H)G(1,8,['........nnnnnnnnnn','.....nnnbbbbbbbnnn','...nnbbbuuunnnn...','..nbbbnnnnn.......','.nbbnn............','nbnn..............','nn....nnnn........','...nnnbbbnnnn.....','.nnbbbnnnnnnnn....','nnnnnn............'])
 G(14,1,[
 '..kkkk.....kkk....kkk..',
 '..kaookk..kaook.kkook..',
 '..korrrokkkoookkoaaok..',
 '..kordroooooooooorrrok.',
 '..kordroooooooooordrok.',
-'.knnnnnnnnnnnnnnnnnnnk.',
-'.knbbuuubbbbbbbbbbbbbk.',
-'.knbbbbbbbbbbbbbbbbbbk.',
-'.knnnnnnnnnnnnnnnnnnnk.',
+H?'.knnnnnnnnnnnnnnnnnnnk.':'.kroooooooooooooooorok.',
+H?'.knbbuuubbbbbbbbbbbbbk.':'.kroooooooooooooooorok.',
+H?'.knbbbbbbbbbbbbbbbbbbk.':'.kroooooooooooooooorok.',
+H?'.knnnnnnnnnnnnnnnnnnnk.':'.kroooooooooooooooorok.',
 '.kroooooooooooooooorok.',
 '.krooookkkkooooookkkok.',
 '.kroooookkkooooookkkok.',
@@ -433,8 +448,8 @@ for(let i of [0,1]){let e=step==i?0:3,x=i?19:10
 B(x,30,5,6-e,L?'t':'o');B(x-1,35-e,7,4,'w');B(i?25:4,18+(i==step?1:0),5,9,'o')}
 if(L){B(14,28,6,12,'b');R(16,31,1,7,'m');B(12,28,10,4,red);R(2,20,30,2,'n');if(L===2)R(15,29,4,2,'g')}
 }else if(L>=4){B(4,25,26,6,red);R(6,27,22,2,'p');if(L>=6)for(let xx of [1,26]){B(xx,26,7,9,red);R(xx+1,28,5,2,'w')}if(L>=8)R(9,30,16,1,'y')}
-G(6,0,['.kkkk...........kkkk.','.kaookk..kkk..kkooak.','.kroookkooookkooorrk.','.krooooooooooooooork.','krooooooooooooooooork','knnnnnnnnnnnnnnnnnnnk','knbbbbuubbbbbbbbbbbnk','knbbbbbbbbbbbbbbbbbnk','knnnnnnnnnnnnnnnnnnnk','krooooooooooooooooook','krooooooooooooooooook','.krooooooooooooooork.','..krrrooooooooorrrk..','...krrrcccccccrrrk...','....kkkkkkkkkkkkk....'])
-G(0,8,['....nnnnnn','..nnbbbnnn','.nbbnnn...','nbnn......','nn........'])
+G(6,0,['.kkkk...........kkkk.','.kaookk..kkk..kkooak.','.kroookkooookkooorrk.','.krooooooooooooooork.','krooooooooooooooooork',H?'knnnnnnnnnnnnnnnnnnnk':'krooooooooooooooooook',H?'knbbbbuubbbbbbbbbbbnk':'krooooooooooooooooook',H?'knbbbbbbbbbbbbbbbbbnk':'krooooooooooooooooook',H?'knnnnnnnnnnnnnnnnnnnk':'krooooooooooooooooook','krooooooooooooooooook','krooooooooooooooooook','.krooooooooooooooork.','..krrrooooooooorrrk..','...krrrcccccccrrrk...','....kkkkkkkkkkkkk....'])
+if(H)G(0,8,['....nnnnnn','..nnbbbnnn','.nbbnnn...','nbnn......','nn........'])
 B(8,14,18,15,bag);B(7,14,20,4,bag);R(9,15,15,1,'w');R(10,18,2,10,'d');R(22,18,2,10,'d');G(13,19,['...www.','..www..','.www...','wwwwwww','...www.','..www..','.ww....','.w.....'])
 })}
 rider()
@@ -452,19 +467,25 @@ if(key=='coin'){R(5,8,10,14,'d');R(3,10,14,10,'d');B(4,9,12,12,'y','r');R(6,10,8
 B(1,1,18,18,key=='pick'?'y':'g');R(6,18,8,2,'k');R(8,20,4,2,'k')
 if(key=='pick'){B(7,4,6,7,'y');B(4,7,12,9,'w');R(8,10,4,3,'p')}else{B(5,9,10,7,'w');for(let j=0;j<6;j++)R(9-j,4+j,2+2*j,1,'n');R(9,12,2,4,'b')}
 })
+pixel('cop',22,26,(R,B)=>{
+B(3,2,16,5,'#2e6be0','#1b46a8');R(9,3,4,3,'y');R(5,7,12,2,'#1b46a8')
+B(4,9,14,8,'#efa464','k');R(5,13,12,4,'w');R(7,11,2,2,'k');R(13,11,2,2,'k');R(7,10,2,1,'w');R(13,10,2,1,'w');R(10,13,2,1,'d')
+R(5,17,12,2,'#2a62cf');R(9,17,4,3,'y')
+B(5,19,12,7,'w','k');R(4,20,2,5,'#efa464');R(16,20,2,5,'#efa464')
+})
 
 </script>
 <script>
 let sideSpeed=0,follow=0,drift=0,turnAt=()=>0,zoom=0,tour,velocity=0,steering=0,rank=4,trial=false,oldRide=0,travel=0,foes=[],finger=null
 const contact=5.43,airTime=.84,recovery=.18,roundTime=30
-let passedPit=null,jumping=0,bump=0,trialHealth=100,startingRide=0,wrecks=[],pitsHit=0,pitsCleared=0,nextPit=0
+let passedPit=null,passedCop=null,jumping=0,bump=0,trialHealth=100,startingRide=0,wrecks=[],pitsHit=0,pitsCleared=0,nextPit=0
 function arc(){let u=clamp(1-(jumping-recovery)/airTime,0,1);return 4*u*(1-u)}
 function jump(){
  if(mode!=='run'||intro>0||stun>0||jumping>0)return
  jumping=airTime+recovery;tone(660,.095);jumpUI()
 }
 function jumpUI(){
- let hole=rows.find(r=>r.type==='pit'&&!r.done),warn=$('danger'),button=$('jump')
+ let hole=rows.find(r=>r.type==='pit'&&!r.done),cop=rows.find(r=>r.type==='cop'&&!r.done),warn=$('danger'),button=$('jump')
  let target=hole&&Math.abs(hole.l-x)<.55
  let now=target&&!stun&&hole.z-contact<=Math.max(velocity,1)*.74
  let busy=jumping>0||stun>0
@@ -472,11 +493,15 @@ function jumpUI(){
  if(button.jumpState!==state){button.setAttribute('data-state',state);button.jumpState=state}
  let label=jumping>recovery?'점프 중':busy?'준비 중':now?'↑ 지금 점프!':'↑ 점프'
  if(button.textContent!==label)button.textContent=label
- warn.hidden=!hole
- if(hole){
+ warn.hidden=!hole&&!cop
+ if(hole&&(!cop||hole.z<=cop.z)){
   warn.className=now&&!busy?'now':''
   let laneName=['왼쪽','중앙','오른쪽'][hole.l+1]
   let msg='⚠ '+laneName+' 포트홀'+(now&&!busy?' · 점프!':'')
+  if(warn.textContent!==msg)warn.textContent=msg
+ }else if(cop){
+  warn.className=wearHelmet?'cop':'now'
+  let msg=wearHelmet?'👮 전방 경찰견 단속 · 하이바 안전':'🚨 전방 경찰견 단속! (하이바 미착용)'
   if(warn.textContent!==msg)warn.textContent=msg
  }
 }
@@ -801,12 +826,13 @@ m.quaternion.setFromUnitVectors(upAxis,v.normalize());return m}
 const upAxis=new V(0,1,0)
 function strut(parent,col,d,a,b){
 return segment(put(parent,tube,col,0,0,0,d,1,d),new V(...a),new V(...b))}
-function basePilot(l,kind){
-let g=group(),body=group(),head=puppy(kind,false)
+function basePilot(l,kind,hasHelmet=false){
+let g=group(),body=group(),head=puppy(kind,hasHelmet)
+if(hasHelmet)helmet(head,kind)
 g.add(body);body.add(head);world.add(g);shade(g,1.95,l?3.6:2.96)
-return {g,body,head,kind,l,wheels:[],feet:[]}}
-function courier(kind){
-let p=basePilot(0,kind),{body,head,feet}=p,coat=fur[kind],sock=milk[kind]
+return {g,body,head,kind,l,hasHelmet,wheels:[],feet:[]}}
+function courier(kind,hasHelmet=false){
+let p=basePilot(0,kind,hasHelmet),{body,head,feet}=p,coat=fur[kind],sock=milk[kind]
 let chest=group();body.add(chest);p.chest=chest
 head.scale.setScalar(1.005);head.position.set(0,1.665,-.906)
 sculpt(chest,'runner'+kind,0,0,0,.69,.653,1.062,v=>{
@@ -849,8 +875,8 @@ toe.position.copy(end);toe.position.z-=.055
 toe.rotation.x=-lift*(rear?1.23:.72)
 pad.position.copy(toe.position).add(new V(0,-.135,.008).applyQuaternion(toe.quaternion));pad.rotation.x=toe.rotation.x}}
 
-function atRest(kind){
-let p=basePilot(0,kind),{body,head}=p
+function atRest(kind,hasHelmet=false){
+let p=basePilot(0,kind,hasHelmet),{body,head}=p
 head.position.set(0,2.225,-.08);head.scale.setScalar(1.135)
 let coat=fur[kind],cream=milk[kind]
 sculpt(body,'sitting'+kind,0,.927,0,.862,.88,.772,v=>{
@@ -873,8 +899,8 @@ return tail}
 function hoop(r,t,arc=Math.PI*2){
 let key='wheel'+[r,t,arc].join('/')
 return cache[key]||(cache[key]=new T.TorusGeometry(r,t,8,44,arc))}
-function bicycle(l,kind){
-let p=basePilot(l,kind),{body,head,wheels,feet}=p,E=l===2
+function bicycle(l,kind,hasHelmet=false){
+let p=basePilot(l,kind,hasHelmet),{body,head,wheels,feet}=p,E=l===2
 let add=(...a)=>put(body,...a),bar=(col,d,a,b)=>strut(body,col,d,a,b)
 let tyre=E?'#30283a':'#9d9fa1',steel=E?'#475067':'#c3c4c5',frame=E?'#09ceb4':'#b3b5b7',leather=E?navy:'#949394',rim=E?'#71fff1':'#d9d8d6',r=E?.632:.59
 p.radius=r;head.scale.setScalar(.978);head.position.set(0,2.982,-.159)
@@ -960,9 +986,9 @@ pedal.position.copy(joint)
 segment(crank,new V(s*.153,.693,-.034),new V(s*.407,joint.y,joint.z))}
 p.head.position.y=2.949+.023*Math.cos(a*2)
 p.tail.rotation.z=.28*Math.sin(a)}
-function pilot(l,col,kind,preview=false){
-if(l===0)return preview?atRest(kind):courier(kind)
-if(l<=2)return bicycle(l,kind)
+function pilot(l,col,kind,preview=false,hasHelmet=l>=3){
+if(l===0)return preview?atRest(kind,hasHelmet):courier(kind,hasHelmet)
+if(l<=2)return bicycle(l,kind,hasHelmet)
 col=l<=4?paints[kind]:col
 let g=group(),body=group(),feet=[],wheels=[];world.add(g);g.add(body);shade(g,1.9,2.6)
 let add=(...args)=>put(body,...args)
@@ -1007,14 +1033,14 @@ add(smooth,milk[kind],side*.52,2.024,-.813,.326,.258,.342)}
 sculpt(body,'body'+kind,0,1.56,0,.62,.74,.54,p=>{
 p.x*=1-.18*p.y
 return new T.Color(fur[kind]).lerp(new T.Color(milk[kind]),kind===2?0:T.MathUtils.smoothstep(-p.z,.46,.79)).multiplyScalar(1-.34*Math.max(0,p.y)**2)},kind===3)
-let head=puppy(kind,true);helmet(head,kind);body.add(head);head.position.set(0,2.887,-.1)
+let head=puppy(kind,hasHelmet);if(hasHelmet)helmet(head,kind);body.add(head);head.position.set(0,2.887,-.1)
 let pack=group();body.add(pack);pack.position.set(0,1.736,1.147);pack.scale.setScalar(.86)
 put(pack,rounded,collars[kind],0,0,0,1.25,1,.87)
 put(pack,rounded,'#573447',0,.282,0,1.29,.12,.904)
 put(pack,rounded,collars[kind],0,.394,0,1.32,.21,.93)
 for(let [x,y] of [[-.21,.086],[-.08,.156],[.08,.156],[.21,.086]])put(pack,ball,white,x,y,.45,.114,.145,.054)
 put(pack,ball,white,0,-.093,.452,.379,.254,.08)
-return {g,body,feet,wheels,l,kind,head}}
+return {g,body,feet,wheels,l,kind,hasHelmet,head}}
 let player,others=[],lastKind=-1
 let studio=new T.Scene(),portrait=new T.OrthographicCamera(-2,2,2,-2,.1,40)
 studio.add(new T.HemisphereLight(0xfff9f4,0xffe2de,1.73))
@@ -1033,9 +1059,9 @@ let el=$('dogPic'+i),ctx=el.getContext('2d'),w=gl.domElement.width,H=gl.domEleme
 ctx.drawImage(gl.domElement,(w-n)/2,(H-n)/2,n,n,0,0,160,160);h.visible=false
 }
 done=true}
-let preview=showBike?4:selected;if(!model||model.kind!==data.dog||model.l!==preview){
+let preview=showBike?4:selected;if(!model||model.kind!==data.dog||model.l!==preview||model.hasHelmet!==data.helmet){
 if(model)studio.remove(model.g)
-model=pilot(preview,levels[preview].color,data.dog,true);studio.add(model.g)}
+model=pilot(preview,levels[preview].color,data.dog,true,data.helmet);studio.add(model.g)}
 let walk=preview===0,cycle=preview===1||preview===2
 let size=walk?6.81:8.12
 focus(Math.max(size,2.04/aspect),size*.218,-9)
@@ -1109,6 +1135,81 @@ let hazardIcon=canvasMap(128,128,c=>{
 })
 let hazard=new T.Sprite(new T.SpriteMaterial({map:hazardIcon,transparent:true,depthWrite:false,fog:false}))
 hazard.scale.setScalar(1.25);pit.add(hazard)
+// Police dog checkpoint modeled after the chubby caramel-and-cream puppy in a blue peaked police cap.
+let cop=targets.cop=group();world.add(cop)
+let copDog=group();cop.add(copDog);copDog.position.set(4.5,0,0);copDog.rotation.y=Math.PI+.35;copDog.scale.setScalar(1.04)
+shade(copDog,2.15,2.2)
+sculpt(copDog,'copTorso',0,.88,.04,.88,.86,.8,v=>{
+ v.x*=1-.15*v.y
+ return new T.Color('#eba263').lerp(new T.Color('#fff4e6'),T.MathUtils.smoothstep(-v.z,-.05,.42)).multiplyScalar(1-.28*Math.max(0,v.y)**2)
+})
+for(let s of [-1,1]){
+ put(copDog,smooth,'#eba263',s*.67,.56,.14,.62,.88,.84,-s*.18)
+ put(copDog,smooth,'#fff4e6',s*.74,.19,.06,.38,.3,.48)
+ put(copDog,smooth,'#fff4e6',s*.36,.5,-.34,.48,.88,.52,-s*.04)
+ put(copDog,smooth,'#fff4e6',s*.36,.17,-.44,.47,.29,.46)
+}
+put(copDog,hoop(.68,.105),'#2860cc',0,1.48,-.02,1,1,1,0,Math.PI/2)
+function copShield(parent,x,y,z,w,h,l){
+ return sculpt(parent,'copShield',x,y,z,w,h,l,p=>{
+  p.x=signedPow(p.x,.62)*(1-.14*Math.max(0,-p.y));p.y=signedPow(p.y,.72);p.z=signedPow(p.z,.7)
+  return new T.Color('#f4bc5c').multiplyScalar(.88+.14*T.MathUtils.smoothstep(p.y,-.5,.7))
+ })
+}
+copShield(copDog,0,1.33,-.78,.21,.25,.1)
+let copHead=group();copHead.position.set(0,2.18,-.06);copHead.scale.setScalar(1.12);copDog.add(copHead)
+sculpt(copHead,'copFace',0,0,0,1.12,.9,.95,p=>{
+ let {x,y,z}=p,fade=T.MathUtils.smoothstep,front=fade(-z,-.05,.46)
+ x=signedPow(x,.88)*(1-.14*y);y=signedPow(y,.84)
+ let mx=Math.abs(x),cheek=-.05+.15*(1-Math.exp(-4.5*x*x))
+ let c=new T.Color('#eea464').lerp(new T.Color('#fff4e7'),(1-fade(y,cheek-.07,cheek+.07))*front)
+ c.lerp(new T.Color('#f7beb0'),.48*Math.exp(-18*(mx-.56)**2-22*(y+.18)**2)*front)
+ let muzzle=Math.exp(-14*x*x-16*(y+.25)**2)
+ p.set(x,y,signedPow(z,.86)-.12*muzzle*front)
+ return c.multiplyScalar(1-.15*Math.max(0,-y)**3)
+})
+for(let s of [-1,1]){
+ let e=sculpt(copHead,'copEar',s*.96,.18,-.02,.42,.48,.34,p=>{
+  p.x*=1-.22*p.y;p.z*=1-.15*p.y
+  return new T.Color('#eba061').multiplyScalar(.86+.18*T.MathUtils.smoothstep(p.y,-.6,.6))
+ })
+ e.rotation.z=s*.46
+ put(copHead,smooth,'#1c1515',s*.34,-.02,-.9,.175,.2,.13)
+ put(copHead,smooth,'#fff7ec',s*.31,.095,-.95,.24,.12,.11,-s*.36)
+}
+put(copHead,smooth,'#fff6ec',0,-.24,-.87,.56,.44,.44)
+put(copHead,smooth,'#3a2520',0,-.135,-1.08,.18,.115,.095)
+if(!cache.frown)cache.frown=new T.TubeGeometry(new T.CatmullRomCurve3([[-.1,-.285],[0,-.215],[.1,-.285]].map(([x,y])=>new V(x,y,-1.09))),16,.024,8,false)
+put(copHead,cache.frown,'#4a2d24',0,0,0,1,1,1)
+sculpt(copHead,'copCrown',0,.86,.03,1.34,.58,1.18,p=>{
+ let top=T.MathUtils.smoothstep(p.y,-.15,.55),flare=.78+.26*top
+ p.x*=flare;p.z*=flare;p.y+=.16*Math.exp(-2.8*p.x*p.x)*Math.max(0,p.y)
+ return new T.Color('#2d6be0').lerp(new T.Color('#4789fa'),.45*top).multiplyScalar(.82+.22*T.MathUtils.smoothstep(p.y,-.6,.8))
+})
+sculpt(copHead,'copVisor',0,.44,-.64,.82,.18,.62,p=>{
+ p.y-=.18*Math.max(0,-p.z);p.x*=1-.12*Math.max(0,-p.z)
+ return new T.Color('#2155c4').multiplyScalar(.84+.2*T.MathUtils.smoothstep(p.y,-.4,.6))
+})
+copShield(copHead,0,.92,-1.04,.24,.28,.12)
+let sirenStand=group();cop.add(sirenStand);sirenStand.position.set(-4.45,0,0)
+shade(sirenStand,1.5,1.5)
+put(sirenStand,rounded,'#1b2a52',0,.14,0,1.25,.28,1.25)
+put(sirenStand,tube,'#2c3c6b',0,1.2,0,.22,2.1,.22)
+put(sirenStand,rounded,'#182240',0,2.28,0,1.26,.24,.44)
+let redMat=new T.MeshBasicMaterial({color:0xff2d4e}),blueMat=new T.MeshBasicMaterial({color:0x2b82ff})
+let redLamp=new T.Mesh(tube,redMat);redLamp.position.set(-.34,2.52,0);redLamp.scale.set(.42,.38,.42);sirenStand.add(redLamp)
+let blueLamp=new T.Mesh(tube,blueMat);blueLamp.position.set(.34,2.52,0);blueLamp.scale.set(.42,.38,.42);sirenStand.add(blueLamp)
+let copStrip=new T.Mesh(new T.PlaneGeometry(10.6,.95),new T.MeshBasicMaterial({
+ map:canvasMap(256,32,(c,w,h)=>{for(let i=0;i<8;i++){c.fillStyle=i%2?'#2b82ff':'#ff2d4e';c.fillRect(i*32,0,32,h)}c.fillStyle='#ffffffcc';c.fillRect(0,0,w,4);c.fillRect(0,h-4,w,4)}),
+ transparent:true,opacity:.85,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
+}))
+copStrip.rotation.x=-Math.PI/2;copStrip.position.y=.03;cop.add(copStrip)
+let copBadgeIcon=canvasMap(256,128,c=>{
+ c.fillStyle='#182954';c.strokeStyle='#ffda36';c.lineWidth=10;c.beginPath();c.roundRect(12,14,232,100,26);c.fill();c.stroke()
+ c.font='1000 50px "Pretendard Variable",Pretendard,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff9dc';c.fillText('🚨 단속',128,66)
+})
+let copSign=new T.Sprite(new T.SpriteMaterial({map:copBadgeIcon,transparent:true,depthWrite:false,fog:false}))
+copSign.position.set(4.5,4.95,0);copSign.scale.set(2.9,1.45,1);cop.add(copSign)
 const minimap=$('course'),brush=minimap.getContext('2d')
 function drawMap(d){
 let c=brush;c.clearRect(0,0,240,240)
@@ -1126,7 +1227,7 @@ foes.forEach(a=>marker(a+4,7,'#00e4ff'));marker(d,12,'#ff3265');c.restore()}
 return function(){
 if(mode==='home'){present();return}
 let lineup=data.dog*4+Math.min(3,runLevel);if(lastKind!==lineup){for(let p of others)world.remove(p.g);others=(runLevel<3?[runLevel,runLevel,runLevel]:[3,5,7]).map((l,i)=>pilot(l,[red,blue,green][i],(data.dog+i+1)%4));lastKind=lineup}
-if(!player||player.l!==runLevel||player.kind!==data.dog){if(player)world.remove(player.g);player=pilot(runLevel,levels[runLevel].color,data.dog)}
+if(!player||player.l!==runLevel||player.kind!==data.dog||player.hasHelmet!==wearHelmet){if(player)world.remove(player.g);player=pilot(runLevel,levels[runLevel].color,data.dog,false,wearHelmet)}
 let d=travel+4,f=frame(d),bend=clamp((lane-x)*.27+steering*.51,-1,1)
 pose(player,d,x*3.15,bend)
 // Keep the contact shadow on the pavement while the dog and vehicle rise together.
@@ -1140,9 +1241,15 @@ if(passedPit){
  let location=frame(d+(passedPit.z-contact)*1.83)
  pit.visible=true;pit.position.copy(location.at(passedPit.l*3.15));pit.rotation.y=location.yaw;hazard.visible=false
 }
+if(passedCop){
+ let location=frame(d+(passedCop.z-contact)*1.83)
+ cop.visible=true;cop.position.copy(location.at(0));cop.rotation.y=location.yaw;copSign.visible=false
+}
 for(let row of rows){if(row.done)continue;let key=row.type==='goal'?(loaded?'drop':'pick'):row.type;if(key==='cone'&&targets.cone.visible)key='extra'
-let g=targets[key],fr=frame(d+(row.z-contact)*1.83);g.visible=true;g.position.copy(fr.at(row.l*3.15));g.rotation.y=fr.yaw+(key==='coin'?t*3:0);if(key==='pit'){hazard.position.y=1.48+.1*Math.sin(t*7);hazard.visible=row.z>contact+2.6}
+let g=targets[key],fr=frame(d+(row.z-contact)*1.83);g.visible=true;g.position.copy(fr.at(key==='cop'?0:row.l*3.15));g.rotation.y=fr.yaw+(key==='coin'?t*3:0);if(key==='pit'){hazard.position.y=1.48+.1*Math.sin(t*7);hazard.visible=row.z>contact+2.6}
+if(key==='cop'){copSign.visible=row.z>contact+2.2;copSign.position.y=4.95+.14*Math.sin(t*7)}
 if(key==='pick'||key==='drop')g.children[1].position.y=2.08+.12*Math.sin(t*5)}
+if(cop.visible){let blink=Math.floor(t*9)%2;redMat.color.setHex(blink?0xff2d4e:0x551020);blueMat.color.setHex(blink?0x112a66:0x36a2ff);copHead.rotation.z=.05*Math.sin(t*4)}
 let ratio=W/H,camD=Math.max(8.6,4.67/ratio),q=T.MathUtils.smoothstep(intro,.01,1.18)
 let turn=f.r.dot(frame(d+9).v)
 let cur=clamp(turn*2.7,-1,1)
@@ -1248,6 +1355,7 @@ if(i%2==0)list.push(['tree',s*4.75,z-.45,1.8,3.5])
 if(mode=='home'){for(let j=0;j<4;j++)list.push(['coin',2.2,10+j*3,1.2,1.45]);list.push(['cone',-2.2,12,1.35,1.4])}
 else for(let r of rows)if(!r.done){
 if(r.type==='pit'){list.push(['pit',r.l*2.2,r.z,2.35,1.02]);continue}
+if(r.type==='cop'){list.push(['cop',2.1,r.z,2.1,2.55]);continue}
 list.push([r.type=='goal'?(loaded?'drop':'pick'):r.type,r.l*2.2,r.z,1.85,r.type=='goal'?2.25:1.5,r.type=='cone'?0:.1+.09*Math.sin(t*5)])
 }
 list.sort((a,b)=>b[2]-a[2]);for(let row of list)object(...row)
@@ -1268,18 +1376,19 @@ function refresh(){
 let running=mode==='run'||mode==='pause',lv=levels[selected],next=levels[nextPurchase()]
 $('money').textContent=Math.max(0,data.cash+(running&&!trial?pay:0)).toLocaleString('ko-KR')
 if(!running){
+let hb=$('helmetBtn');hb.textContent=data.helmet?'🪖 하이바 ON':'💨 하이바 OFF';hb.setAttribute('aria-pressed',String(data.helmet))
 $('rank').textContent=showBike?'PCX · 무료 시승':'Lv.'+(selected+1)+' '+lv.name+(motorbike(selected)?' · 내구도 '+health(selected)+'%':' · 탈것 보기')
 $('career').innerHTML='<strong>'+(next?data.cash>=next.cost?next.name+' 구매 가능':next.name+'까지 '+won(next.cost-data.cash):'최고 일급 '+won(data.bestDay))+'</strong><p>“'+lv.quote+'”</p><small>기본 '+won(lv.fee)+' / 건 · 누적 '+data.total+'건</small>'
-$('hint').textContent=next&&data.cash>=next.cost?'차고에서 '+next.name+' 구매 가능!':'배달 한 건에 '+won(lv.fee+data.box*800)+'부터 · '+roundTime+'초 도전!'
+$('hint').textContent=next&&data.cash>=next.cost?'차고에서 '+next.name+' 구매 가능!':'배달 한 건에 '+won(lv.fee+data.box*800+(data.helmet?0:riskBonus))+'부터 · '+roundTime+'초 도전!'
 if(!next&&levels.every((_,i)=>owns(i)))$('hint').textContent='모든 탈것 수집 완료 · 최고 일급에 도전!'
 return}
-$('raceHud').innerHTML='<b>'+rank+'</b> / 4'+(trial?' 시승':'')+'<br><strong>'+Math.round(velocity*([.8,1.65,2.15,3.4,3.8,4,4.2,4.4,4.6,4.8][runLevel]))+'</strong> km/h<small>Lv.'+(runLevel+1)+' '+levels[runLevel].name+'</small>'+(motorbike(runLevel)?healthCaption(runLevel):'')
+$('raceHud').innerHTML='<b>'+rank+'</b> / 4'+(trial?' 시승':'')+'<br><strong>'+Math.round(velocity*([.8,1.65,2.15,3.4,3.8,4,4.2,4.4,4.6,4.8][runLevel]))+'</strong> km/h<small>Lv.'+(runLevel+1)+' '+levels[runLevel].name+' · '+(wearHelmet?'🪖':'💨+500')+'</small>'+(motorbike(runLevel)?healthCaption(runLevel):'')
 jumpUI()
 
 $('task').textContent=(loaded?'🟢 배달':'🟡 픽업')+' '+(['왼쪽','중앙','오른쪽'][(rows.find(r=>r.type==='goal')||{l:0}).l+1])+' · '+count+'건'+(rush?' · 피크타임':'')
 $('clock').textContent=Math.max(0,Math.ceil(timer))+'초'
 $('income').innerHTML='일급 <b>'+won(pay)+'</b>'
-$('skyInfo').textContent=['☀ 맑음','☔ 비 +1,000원','❄ 눈 +2,000원'][weather]+' · 건당 '+won(lv.fee+data.box*800+weather*1000)+'부터'
+$('skyInfo').textContent=['☀ 맑음','☔ 비 +1,000원','❄ 눈 +2,000원'][weather]+' · 건당 '+won(lv.fee+data.box*800+weather*1000+(wearHelmet?0:riskBonus))+'부터'
 $('progress').max=next?next.cost:Math.max(1,data.bestDay,100000);$('progress').value=Math.max(0,next?data.cash+pay:pay)
 }
 function show(m){
@@ -1302,40 +1411,114 @@ function askName(onDone,heading='라이더 이름 입력',cta='배달 시작 ▶
  input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submit()}}
  setTimeout(()=>input.focus(),20)
 }
-function leaderboard(entry=null,fromRun=false){
- if(showBike)previewRide(false)
+const SB_URL='https://gwguunzviqhkklnrsgfo.supabase.co/rest/v1/leaderboard'
+const SB_KEY='sb_publishable_qUhj5c25CSZkNHXkW7D1rw_cf3ONlgN'
+let boardScope='all',boardReqId=0
+function todayKST(){
+ try{
+  let p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date())
+  let m=Object.fromEntries(p.map(x=>[x.type,x.value]))
+  return m.year+'-'+m.month+'-'+m.day
+ }catch{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+}
+function shortDate(r){
+ if(r.play_date&&/^\d{4}-\d{2}-\d{2}$/.test(r.play_date)){let [,m,d]=r.play_date.split('-');return Number(m)+'/'+Number(d)}
+ return r.date||''
+}
+async function apiBoard(method='GET',payload=null,scope='all'){
+ const ctrl=new AbortController(),tId=setTimeout(()=>ctrl.abort(),6000)
+ const headers={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}
+ try{
+  const fetchTop=async sc=>{
+   let q='?select=id,name,pay,count,ride,day,play_date&order=pay.desc,count.desc,created_at.desc&limit=50'
+   if(sc==='today')q+='&play_date=eq.'+encodeURIComponent(todayKST())
+   const r=await fetch(SB_URL+q,{headers,signal:ctrl.signal})
+   if(!r.ok)return null
+   const rows=await r.json().catch(()=>null)
+   return Array.isArray(rows)?rows:null
+  }
+  if(method==='POST'&&payload){
+   const res=await fetch(SB_URL,{
+    method:'POST',
+    headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},
+    body:JSON.stringify({name:payload.name,pay:payload.pay,count:payload.count,ride:payload.ride,day:payload.day}),
+    signal:ctrl.signal
+   })
+   if(!res.ok)return null
+   const inserted=await res.json().catch(()=>null)
+   const entry=Array.isArray(inserted)?inserted[0]:inserted
+   const rows=await fetchTop(payload.scope||'all')
+   return rows?{ok:true,entry,rows}:null
+  }
+  const rows=await fetchTop(scope)
+  return rows?{ok:true,rows}:null
+ }catch{return null}finally{clearTimeout(tId)}
+}
+function localBoardRows(scope){
  sortBoard()
- show(fromRun?'end':'board')
- let body=''
- if(fromRun&&entry){
-  let rankIdx=data.board.findIndex(r=>r.id===entry.id)
-  let rankText=rankIdx>=0?(rankIdx===0?'🎉 1위 달성!':'이번 기록 '+(rankIdx+1)+'위'):'순위권 밖 (상위 50위)'
-  body+='<div class="board-banner"><strong>'+rankText+'</strong><small>'+esc(entry.name)+' · 일급 '+won(entry.pay)+(entry.count?' · '+entry.count+'건':'')+'</small></div>'
- }else{
-  body+='<div class="name-bar"><span>내 이름: <b>'+esc(data.name||'미등록')+'</b></span><button id="editNameBtn">'+(data.name?'변경':'입력')+'</button></div>'
+ if(scope!=='today')return data.board
+ let td=todayKST()
+ return data.board.filter(r=>r.play_date===td)
+}
+function leaderboard(entry=null,fromRun=false,remoteRows=null,source=null,scope=boardScope){
+ if(showBike)previewRide(false)
+ boardScope=scope==='today'?'today':'all'
+ let targetMode=fromRun?'end':'board'
+ show(targetMode)
+ let reqId=++boardReqId
+ const drawBoard=(list,src,loading=false)=>{
+  if(reqId!==boardReqId||mode!==targetMode)return
+  let body='<div class="board-tabs"><button id="tabAll" aria-pressed="'+(boardScope==='all')+'">전체 일급</button><button id="tabToday" aria-pressed="'+(boardScope==='today')+'">오늘 일급</button></div>'
+  if(fromRun&&entry){
+   let rankIdx=list.findIndex(r=>String(r.id)===String(entry.id))
+   let rankText=loading?'순위 계산 중...':rankIdx>=0?(rankIdx===0?'🎉 1위 달성!':'이번 기록 '+(rankIdx+1)+'위'):'순위권 밖 (상위 50위)'
+   body+='<div class="board-banner"><strong>'+rankText+'</strong><small>'+esc(entry.name)+' · 일급 '+won(entry.pay)+(entry.count?' · '+entry.count+'건':'')+'</small></div>'
+  }else{
+   body+='<div class="name-bar"><span>내 이름: <b>'+esc(data.name||'미등록')+'</b></span><button id="editNameBtn">'+(data.name?'변경':'입력')+'</button></div>'
+  }
+  let srcLabel=loading?'🔄 전체 유저 순위 불러오는 중...':src==='global'?'🌐 전체 유저 실시간 순위':'📱 오프라인 · 이 기기 기록'
+  body+='<div class="board-source">'+srcLabel+'</div>'
+  if(loading&&!list.length){
+   body+='<div class="board-empty">순위표를 불러오고 있어요...</div>'
+  }else if(!list.length){
+   body+='<div class="board-empty">'+(boardScope==='today'?'오늘 등록된 일급 기록이 아직 없어요.':'아직 등록된 일급 기록이 없어요.')+'<br>배달을 완료하면 일급 순위표에 올라가요!</div>'
+  }else{
+   body+='<div class="board" id="boardList">'+list.map((r,i)=>{
+    let isMe=entry&&String(r.id)===String(entry.id)
+    let medal=i<3?['🥇','🥈','🥉'][i]:String(i+1)
+    let meta=[r.ride,r.count+'건',r.day?r.day+'일차':'',shortDate(r)].filter(Boolean).join(' · ')
+    return '<div class="board-row'+(isMe?' me':'')+'"'+(isMe?' id="myRankRow"':'')+'><span class="board-rank">'+medal+'</span><div class="board-info"><div class="board-name"><span>'+esc(r.name)+'</span>'+(isMe?'<span class="board-tag">방금</span>':'')+'</div><div class="board-meta">'+esc(meta)+'</div></div><span class="board-pay'+(r.pay<0?' debit':'')+'">'+won(r.pay)+'</span></div>'
+   }).join('')+'</div>'
+  }
+  let buttons
+  if(fromRun){
+   let next=levels[nextPurchase()]
+   buttons=[['차고로',shop,false,next&&data.cash>=next.cost?'big':''],['다시 배달하기',start,false,next&&data.cash>=next.cost?'':'big'],['홈으로',home]]
+  }else{
+   buttons=[['홈으로',home,false,'big']]
+  }
+  modal('🏆 일급 순위표',body,buttons)
+  let editBtn=$('editNameBtn')
+  if(editBtn)editBtn.onclick=()=>askName(()=>leaderboard(null,false,null,null,boardScope),'라이더 이름 변경','저장하기',()=>leaderboard(null,false,null,null,boardScope))
+  let tabAll=$('tabAll'),tabToday=$('tabToday'),nextSrc=src==='local'?'local':null
+  if(tabAll)tabAll.onclick=()=>{if(boardScope!=='all')leaderboard(entry,fromRun,null,nextSrc,'all')}
+  if(tabToday)tabToday.onclick=()=>{if(boardScope!=='today')leaderboard(entry,fromRun,null,nextSrc,'today')}
+  let myRow=$('myRankRow')
+  if(myRow)myRow.scrollIntoView({block:'center',behavior:'instant'})
  }
- if(!data.board.length){
-  body+='<div class="board-empty">아직 등록된 일급 기록이 없어요.<br>배달을 완료하면 일급 순위표에 올라가요!</div>'
- }else{
-  body+='<div class="board" id="boardList">'+data.board.map((r,i)=>{
-   let isMe=entry&&r.id===entry.id
-   let medal=i<3?['🥇','🥈','🥉'][i]:String(i+1)
-   let meta=[r.ride,r.count+'건',r.day+'일차',r.date].filter(Boolean).join(' · ')
-   return '<div class="board-row'+(isMe?' me':'')+'"'+(isMe?' id="myRankRow"':'')+'><span class="board-rank">'+medal+'</span><div class="board-info"><div class="board-name"><span>'+esc(r.name)+'</span>'+(isMe?'<span class="board-tag">방금</span>':'')+'</div><div class="board-meta">'+esc(meta)+'</div></div><span class="board-pay'+(r.pay<0?' debit':'')+'">'+won(r.pay)+'</span></div>'
-  }).join('')+'</div>'
+ if(remoteRows){
+  drawBoard(remoteRows,source||'global',false)
+  return
  }
- let buttons
- if(fromRun){
-  let next=levels[nextPurchase()]
-  buttons=[['차고로',shop,false,next&&data.cash>=next.cost?'big':''],['다시 배달하기',start,false,next&&data.cash>=next.cost?'':'big'],['홈으로',home]]
- }else{
-  buttons=[['홈으로',home,false,'big']]
+ if(source==='local'){
+  drawBoard(localBoardRows(boardScope),'local',false)
+  return
  }
- modal('🏆 일급 순위표',body,buttons)
- let editBtn=$('editNameBtn')
- if(editBtn)editBtn.onclick=()=>askName(()=>leaderboard(null,false),'라이더 이름 변경','저장하기',()=>leaderboard(null,false))
- let myRow=$('myRankRow')
- if(myRow)myRow.scrollIntoView({block:'center',behavior:'instant'})
+ drawBoard(localBoardRows(boardScope),'loading',true)
+ apiBoard('GET',null,boardScope).then(res=>{
+  if(res&&Array.isArray(res.rows))drawBoard(res.rows,'global',false)
+  else drawBoard(localBoardRows(boardScope),'local',false)
+ })
 }
 function home(){if(showBike)previewRide(false);lane=x=0;stun=jumping=bump=0;if(!owns(selected))selected=bestRide();show('home')}
 function equip(i){if(!owns(i))return;selected=i;rider();home()}
@@ -1382,13 +1565,29 @@ levels.forEach((lv,i)=>{
  if(lost)bt.className='low'
  bt.onclick=()=>lost?replaceRide(i):equip(i);$('levels').append(bt)
 })}
+function askHelmet(){
+ show('helmet')
+ const cancel=()=>{if(trial){trial=false;selected=oldRide;rider()}home()}
+ const pick=use=>{data.helmet=use;save();tone(use?780:620,.1);launch(use)}
+ let body='<p>라운드 시작 전 하이바 착용 여부를 선택하세요</p><div class="helmet-opts"><div class="helmet-opt"><strong>🪖 하이바 착용 (안전)</strong>경찰견 단속에 걸려도 범칙금 없이 통과해요</div><div class="helmet-opt risk"><strong>💨 하이바 미착용 (위험수당 +500원/건)</strong>매 배달마다 +500원 추가!<br>대신 랜덤 경찰견 적발 시 범칙금 −20,000원</div></div>'
+ modal('하이바를 착용하시겠습니까?',body,[['🪖 하이바 착용하고 출발',()=>pick(true),false,data.helmet?'big':''],['💨 안 쓰고 출발 (건당 +500원)',()=>pick(false),false,data.helmet?'':'big'],['돌아가기',cancel]])
+}
 function start(){
 if(showBike)previewRide(false)
 if(!trial&&!data.name){askName(()=>start());return}
-if(!trial&&!owns(selected)){selected=bestRide();rider()}
+askHelmet()
+}
+function launch(useHelmet){
+wearHelmet=!!useHelmet
+if(!trial&&!owns(selected)){selected=bestRide()}
 sideSpeed=follow=drift=zoom=velocity=steering=travel=0;rank=4;finger=null;foes=[3.5,8,13]
-jumping=bump=pitsHit=pitsCleared=0;wrecks=[];passedPit=null;startingRide=selected;trialHealth=100;nextPit=2
-runLevel=selected;intro=runLevel>=3?1.2:0;weather=rain=snow=tips=fares=chain=0;firstSky=Math.random()<.5?1:2;weatherTimes=[3.5+Math.random()*2,10.5+Math.random()*2,15.5+Math.random()*2,23.5+Math.random()*2.5];timer=roundTime;rows=[];count=pay=x=lane=dist=stun=combo=hits=notice=0;loaded=false;settled=false;rush=false;spawn(Math.max(20,contact+cruise()*1.25),0);show('run');tone(550)}
+jumping=bump=pitsHit=pitsCleared=0;wrecks=[];passedPit=null;passedCop=null;startingRide=selected;trialHealth=100;nextPit=2
+dangerBonus=0;policeFines=0
+// Police dog patrol is pure luck per round: ~68% none, ~28% once, ~4% twice.
+let roll=Math.random()
+copPlan=roll<.68?[]:roll<.96?[6+Math.random()*17]:[6+Math.random()*7,17+Math.random()*7]
+runLevel=selected;intro=runLevel>=3?1.2:0;weather=rain=snow=tips=fares=chain=0;firstSky=Math.random()<.5?1:2;weatherTimes=[3.5+Math.random()*2,10.5+Math.random()*2,15.5+Math.random()*2,23.5+Math.random()*2.5];timer=roundTime;rows=[];count=pay=x=lane=dist=stun=combo=hits=notice=0;loaded=false;settled=false;rush=false;spawn(Math.max(20,contact+cruise()*1.25),0);show('run');rider();tone(550)
+if(trial)toast('PCX 시승 · '+(wearHelmet?'하이바 착용':'하이바 미착용 +500원/건'))}
 function spawn(z,l=Math.floor(Math.random()*3)-1){
 let other=[-1,0,1].filter(v=>v!=l);if(Math.random()<.5)other.reverse();
 let p=clamp(1-timer/roundTime,0,1)
@@ -1403,7 +1602,14 @@ function cruise(){
 function nextGate(){
  let elapsed=roundTime-timer,p=clamp(elapsed/roundTime,0,1),speed=cruise()
  let gap=Math.max(Math.min(17.2,12.2+runLevel*.72),speed*(1.02-.3*p))
- if(elapsed>=nextPit&&timer>1.5){
+ if(copPlan.length&&elapsed>=copPlan[0]&&timer>2.2){
+  copPlan.shift()
+  let ahead=speed*1.45
+  rows=rows.filter(r=>r.type!=='coin')
+  rows.push({z:contact+ahead,l:0,type:'cop'})
+  gap=Math.max(gap,ahead+speed*.92)
+  tone(520,.08)
+ }else if(elapsed>=nextPit&&timer>1.5){
   let ahead=speed*(1.22-.25*p)
   let l=clamp(Math.round(x),-1,1)
   rows=rows.filter(r=>r.type!=='coin')
@@ -1438,20 +1644,29 @@ pay+=prize
 if(trial){trial=false;selected=oldRide;rider();show('end');modal(wrecks.length?'PCX 폐차 · 시승 종료':'PCX 시승 종료','최종 '+rank+'위 · 배달 '+count+'건<p>시승 수입 '+won(pay)+'</p><small>시승은 보유금과 내 오토바이 내구도에 영향을 주지 않아요</small>',[['정식 배달 시작',start,false,'big'],['홈으로',home]]);return}
 let next=levels[nextPurchase()],balance=data.cash+pay
 data.cash=Math.max(0,balance);data.total+=count;data.best=Math.max(data.best,count);data.bestDay=Math.max(data.bestDay,pay);data.days++
-let now=new Date(),dateStr=(now.getMonth()+1)+'/'+now.getDate()
-let entry={id:Date.now()+Math.random(),name:data.name||'익명 기사',pay:Math.round(pay),count,ride:levels[startingRide].name,day:data.days,date:dateStr}
+let now=new Date(),dateStr=(now.getMonth()+1)+'/'+now.getDate(),playDate=todayKST()
+let entry={id:Date.now()+Math.random(),name:data.name||'익명 기사',pay:Math.round(pay),count,ride:levels[startingRide].name,day:data.days,date:dateStr,play_date:playDate}
 data.board.push(entry);sortBoard();save();show('end');tone(800,.35)
 let line=(key,n)=>'<div><span>'+key+'</span><b>'+won(n)+'</b></div>'
-let body='<span class="badge">'+data.days+'일차 · '+levels[startingRide].name+(wrecks.length?' → '+levels[runLevel].name:'')+' · '+count+'건</span><div class="receipt">'+line('기본료 · 가방 보너스',fares)+line(rank+'위 · 레이스 보너스',prize)+line('연속 배달 · 코인',chain+tips)+line('비 할증 × '+rain,rain*1000)+line('눈 할증 × '+snow,snow*2000)+'<section style="position:static;display:block" class="debit">'+line('오배달 변상 × '+hits,-hits*loss)+'</section></div><div class="summary">오늘 순수입<strong>'+won(pay)+'</strong>보유 '+won(data.cash)+'</div>'
+let body='<span class="badge">'+data.days+'일차 · '+levels[startingRide].name+(wrecks.length?' → '+levels[runLevel].name:'')+' · '+(wearHelmet?'🪖 하이바':'💨 노하이바')+' · '+count+'건</span><div class="receipt">'+line('기본료 · 가방 보너스',fares)+line(rank+'위 · 레이스 보너스',prize)+line('연속 배달 · 코인',chain+tips)+(!wearHelmet?line('위험수당 (미착용 × '+count+')',dangerBonus):'')+line('비 할증 × '+rain,rain*1000)+line('눈 할증 × '+snow,snow*2000)+'<section style="position:static;display:block" class="debit">'+line('오배달 변상 × '+hits,-hits*loss)+(!wearHelmet||policeFines?line('경찰견 범칙금 × '+policeFines,-policeFines*fine):'')+'</section></div><div class="summary">오늘 순수입<strong>'+won(pay)+'</strong>보유 '+won(data.cash)+'</div>'
 if(wrecks.length)body+='<small class="low">'+wrecks.join(', ')+' 폐차 · 차고에서 재구매 가능</small>'
 if(pitsHit||pitsCleared||motorbike(runLevel))body+='<small>포트홀 점프 '+pitsCleared+'회 · 충격 '+pitsHit+'회'+(motorbike(runLevel)?' · 내구도 '+health(runLevel)+'%':'')+'</small>'
 if(balance<0)body+='<small>잔액이 부족해 보유금까지만 차감했어요</small>'
 body+='<small>'+(next?(data.cash>=next.cost?next.name+(nextPurchase()<=data.level?' 재구매 가능!':' 구매 가능!'):next.name+'까지 '+won(next.cost-data.cash)):'최고 일급 '+won(data.bestDay))+'</small>'
 body+='<div class="name-inline"><label for="endName">순위표 이름</label><input id="endName" class="name-input" type="text" maxlength="12" placeholder="이름 입력" autocomplete="off"></div><div id="nameErr" class="name-err"></div>'
-const goBoard=()=>{
+let submitting=false
+const goBoard=async()=>{
+ if(submitting)return
  let input=$('endName'),err=$('nameErr'),val=input.value.trim().slice(0,12)
  if(!val){err.textContent='이름을 입력해 주세요!';input.focus();tone(220,.08);return}
- data.name=val;entry.name=val;sortBoard();save();tone(880,.12);leaderboard(entry,true)
+ submitting=true
+ data.name=val;entry.name=val;sortBoard();save()
+ let btn=$('card').querySelector('button.big')
+ if(btn){btn.disabled=true;btn.textContent='순위 등록 중...'}
+ tone(880,.12)
+ let res=await apiBoard('POST',{name:val,pay:entry.pay,count:entry.count,ride:entry.ride,day:entry.day,scope:'all'})
+ if(res&&Array.isArray(res.rows))leaderboard(res.entry||entry,true,res.rows,'global','all')
+ else leaderboard(entry,true,null,'local','all')
 }
 modal(abandoned?'조기 퇴근':'오늘의 정산',body,[['🏆 일급 순위표 보기 ▶',goBoard,false,'big']])
 let endInput=$('endName')
@@ -1486,10 +1701,21 @@ velocity=stun?0:speed*(bump>0?.55:1)*(Math.abs(x)>1.31?.7:1)
 
 let d=dt*velocity;dist+=d;travel+=d*1.83
 if(passedPit){passedPit.z-=d;if(passedPit.z<contact-4)passedPit=null}
+if(passedCop){passedCop.z-=d;if(passedCop.z<contact-5)passedCop=null}
 foes=foes.map((v,i)=>v+dt*speed*1.83*(.866+i*.053+.035*Math.cos(t+i)))
 rank=1+foes.filter(v=>v>travel).length
 for(let r of rows){
 let before=r.z-contact;r.z-=d;if(!r.done&&r.z<=contact){r.done=true;
+if(r.type==='cop'){
+ passedCop=r
+ if(!wearHelmet){
+  policeFines++;pay-=fine;bump=.45;combo=0;siren()
+  toast('🚨 경찰견 단속 적발!\n하이바 미착용 범칙금 −20,000원',true)
+ }else{
+  tone(880,.1);toast('👮 경찰견 단속 통과!\n하이바 착용 · 안전운행!')
+ }
+ continue
+}
 if(r.type==='pit'){
  passedPit=r
  if(Math.abs(r.l-x)<.55)rollOverPit(jumpBefore-dt*clamp(before/(d||1),0,1))
@@ -1499,17 +1725,18 @@ if(r.type==='pit'){
 if(Math.abs(r.l-x)<(r.type==="cone"?.37:.52)){
 if(r.type=='cone'){drift=jumping=0;stun=1.2-data.shield*.2;combo=0;if(!loaded){tone(175);toast("쿵! 빈 가방 · 변상 없음",true);continue}hits++;loaded=false;pay-=loss;tone(120,.3);toast('오배달!!\n음식값 변상 −24,000원',true)}
 else if(r.type=='coin'){pay+=300;tips+=300;tone(1050);toast('코인 +300원')}
-else if(!loaded){loaded=true;tone(740);toast('픽업 완료 · 기본 '+won(levels[runLevel].fee+data.box*800))}
-else{loaded=false;count++;combo++;let base=levels[runLevel].fee+data.box*800,extra=Math.min(combo-1,5)*200,price=base+extra+weather*1000;fares+=base;chain+=extra;if(weather===1)rain++;if(weather===2)snow++;pay+=price;tone(1200);toast('배달 완료 +'+won(price)+(weather?'\n기상할증 '+won(weather*1000)+' 포함':''))}
+else if(!loaded){loaded=true;tone(740);toast('픽업 완료 · 기본 '+won(levels[runLevel].fee+data.box*800+(wearHelmet?0:riskBonus)))}
+else{loaded=false;count++;combo++;let base=levels[runLevel].fee+data.box*800,extra=Math.min(combo-1,5)*200,risk=wearHelmet?0:riskBonus,price=base+extra+weather*1000+risk;fares+=base;chain+=extra;dangerBonus+=risk;if(weather===1)rain++;if(weather===2)snow++;pay+=price;tone(1200);let sub=[];if(weather)sub.push('기상할증 '+won(weather*1000));if(risk)sub.push('위험수당 '+won(risk));toast('배달 완료 +'+won(price)+(sub.length?'\n'+sub.join(' · ')+' 포함':''))}
 }else if(r.type=='goal')combo=0;
 }}
 rows=rows.filter(r=>!r.done);if(!rows.some(r=>r.type=='goal'))nextGate();
 refresh();}
 function move(s){if(mode=='run')lane=clamp(Math.round(lane)+s,-1,1)}
 
-function previewRide(value){showBike=value;refresh();$('demo').textContent=value?'무료 시승 ▶':'PCX 미리보기';$('backRide').hidden=!value;$('hint').textContent=value?'PCX 시승은 보유금에 영향을 주지 않아요':'강아지를 골라 배달을 시작하세요'}
+function previewRide(value){showBike=value;$('helmetBtn').style.top=value?'45.5%':'';refresh();$('demo').textContent=value?'무료 시승 ▶':'PCX 미리보기';$('backRide').hidden=!value;$('hint').textContent=value?'PCX 시승은 보유금에 영향을 주지 않아요':'강아지를 골라 배달을 시작하세요'}
 $('backRide').onclick=()=>previewRide(false)
-$('demo').onclick=()=>{if(!showBike){previewRide(true);return}previewRide(false);oldRide=selected;trial=true;selected=4;rider();start();toast('PCX 시승 · 수입 저장 안 됨')}
+$('helmetBtn').onclick=()=>{data.helmet=!data.helmet;save();rider();refresh();tone(data.helmet?780:520,.08)}
+$('demo').onclick=()=>{if(!showBike){previewRide(true);return}previewRide(false);oldRide=selected;trial=true;selected=4;rider();start()}
 // Jump on press so a second thumb can steer independently. Click also supports assistive input.
 $('jump').onclick=e=>{if(!e||!e.detail||(!window.PointerEvent&&!('ontouchstart' in window)))jump()}
 function pointFor(e){
@@ -1537,7 +1764,7 @@ evs.forEach((ev,i)=>$('drive').addEventListener(ev,[steer,drag,release,release][
 $('pause').onclick=()=>{
  finger=null;show('pause')
  let rule=motorbike(runLevel)?'포트홀 충격 시 내구도 −20%<br>0%가 되면 '+(trial?'시승 종료':'폐차 후 아래 등급으로 교체'):'도보·자전거는 포트홀에서 잠시 감속'
- modal('잠깐 정차 중','<div class="rules">'+roundTime+'초 동안 빠르게 가속해요<br>탭·드래그로 이동 · 점프 버튼 또는 스페이스바<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>라바콘은 옆으로 피하세요<br>픽업 후 충돌 시 음식값 24,000원 변상<br>비 +1,000원 · 눈 +2,000원 / 건<br>1위 완주 시 5,000원 추가</div>',[['계속 달리기',()=>show('run'),false,'big'],['그만두고 정산',()=>finish(true)]])}
+ modal('잠깐 정차 중','<div class="rules">'+roundTime+'초 동안 빠르게 가속해요<br>탭·드래그로 이동 · 점프 버튼 또는 스페이스바<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>라바콘은 옆으로 피하세요<br>픽업 후 충돌 시 음식값 24,000원 변상<br>하이바 미착용 시 건당 +500원 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원</div>',[['계속 달리기',()=>show('run'),false,'big'],['그만두고 정산',()=>finish(true)]])}
 $('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'×':'♪';tone(650)}
 onkeydown=e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.repeat)return;if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key=='Escape'&&mode=='run')$('pause').click()}
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='run')$('pause').click()}
