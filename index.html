@@ -283,7 +283,7 @@ button,#rank,article,.summary{border-radius:18px}
     </g>
   </g>
 </svg>
-</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>바둑이</button></div><div id="hint">45초 동안 최대한 많이 배달해 봐!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
+</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>바둑이</button></div><div id="hint">30초 동안 최대한 많이 배달해 봐!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
 <section id="drive" hidden><canvas width="240" height="240" id="course"></canvas><div id="raceHud"></div><div id="task"></div><div id="daily"><span id="income"></span><div id="skyInfo"></div><progress id="progress" value="0" max="50000"></progress></div><div id="danger" hidden></div><footer><button id="left">◀</button><button id="jump" aria-label="점프">↑ 점프</button><button id="right">▶</button></footer></section>
 <div id="toast"></div><section id="dialog" hidden><article id="card"></article></section>
 </main>
@@ -456,7 +456,7 @@ if(key=='pick'){B(7,4,6,7,'y');B(4,7,12,9,'w');R(8,10,4,3,'p')}else{B(5,9,10,7,'
 </script>
 <script>
 let sideSpeed=0,follow=0,drift=0,turnAt=()=>0,zoom=0,tour,velocity=0,steering=0,rank=4,trial=false,oldRide=0,travel=0,foes=[],finger=null
-const contact=5.43,airTime=.84,recovery=.18
+const contact=5.43,airTime=.84,recovery=.18,roundTime=30
 let passedPit=null,jumping=0,bump=0,trialHealth=100,startingRide=0,wrecks=[],pitsHit=0,pitsCleared=0,nextPit=0
 function arc(){let u=clamp(1-(jumping-recovery)/airTime,0,1);return 4*u*(1-u)}
 function jump(){
@@ -1270,7 +1270,7 @@ $('money').textContent=Math.max(0,data.cash+(running&&!trial?pay:0)).toLocaleStr
 if(!running){
 $('rank').textContent=showBike?'PCX · 무료 시승':'Lv.'+(selected+1)+' '+lv.name+(motorbike(selected)?' · 내구도 '+health(selected)+'%':' · 탈것 보기')
 $('career').innerHTML='<strong>'+(next?data.cash>=next.cost?next.name+' 구매 가능':next.name+'까지 '+won(next.cost-data.cash):'최고 일급 '+won(data.bestDay))+'</strong><p>“'+lv.quote+'”</p><small>기본 '+won(lv.fee)+' / 건 · 누적 '+data.total+'건</small>'
-$('hint').textContent=next&&data.cash>=next.cost?'차고에서 '+next.name+' 구매 가능!':'배달 한 건에 '+won(lv.fee+data.box*800)+'부터 · 45초 도전!'
+$('hint').textContent=next&&data.cash>=next.cost?'차고에서 '+next.name+' 구매 가능!':'배달 한 건에 '+won(lv.fee+data.box*800)+'부터 · '+roundTime+'초 도전!'
 if(!next&&levels.every((_,i)=>owns(i)))$('hint').textContent='모든 탈것 수집 완료 · 최고 일급에 도전!'
 return}
 $('raceHud').innerHTML='<b>'+rank+'</b> / 4'+(trial?' 시승':'')+'<br><strong>'+Math.round(velocity*([.8,1.65,2.15,3.4,3.8,4,4.2,4.4,4.6,4.8][runLevel]))+'</strong> km/h<small>Lv.'+(runLevel+1)+' '+levels[runLevel].name+'</small>'+(motorbike(runLevel)?healthCaption(runLevel):'')
@@ -1386,29 +1386,30 @@ function start(){
 if(showBike)previewRide(false)
 if(!trial&&!data.name){askName(()=>start());return}
 if(!trial&&!owns(selected)){selected=bestRide();rider()}
-sideSpeed=follow=drift=zoom=velocity=steering=travel=0;rank=4;finger=null;foes=[4,9,15]
-jumping=bump=pitsHit=pitsCleared=0;wrecks=[];passedPit=null;startingRide=selected;trialHealth=100;nextPit=2.6
-runLevel=selected;intro=runLevel>=3?1.9:0;weather=rain=snow=tips=fares=chain=0;firstSky=Math.random()<.5?1:2;weatherTimes=[5+Math.random()*3,16+Math.random()*3,23+Math.random()*3,36+Math.random()*4];timer=45;rows=[];count=pay=x=lane=dist=stun=combo=hits=notice=0;loaded=false;settled=false;rush=false;spawn(Math.max(23,contact+cruise()*1.42),0);show('run');tone(550)}
+sideSpeed=follow=drift=zoom=velocity=steering=travel=0;rank=4;finger=null;foes=[3.5,8,13]
+jumping=bump=pitsHit=pitsCleared=0;wrecks=[];passedPit=null;startingRide=selected;trialHealth=100;nextPit=2
+runLevel=selected;intro=runLevel>=3?1.2:0;weather=rain=snow=tips=fares=chain=0;firstSky=Math.random()<.5?1:2;weatherTimes=[3.5+Math.random()*2,10.5+Math.random()*2,15.5+Math.random()*2,23.5+Math.random()*2.5];timer=roundTime;rows=[];count=pay=x=lane=dist=stun=combo=hits=notice=0;loaded=false;settled=false;rush=false;spawn(Math.max(20,contact+cruise()*1.25),0);show('run');tone(550)}
 function spawn(z,l=Math.floor(Math.random()*3)-1){
 let other=[-1,0,1].filter(v=>v!=l);if(Math.random()<.5)other.reverse();
+let p=clamp(1-timer/roundTime,0,1)
 rows.push({z,l,type:'goal'},{z,l:other[0],type:'cone'},{z:z+8,l:other[1],type:'coin'});
-if(Math.random()<Math.min(.72,.04+runLevel*.065+(rush?.12:0)))rows.push({z,l:other[1],type:'cone'});
+if(Math.random()<Math.min(.82,.08+runLevel*.065+p*.36+(rush?.12:0)))rows.push({z,l:other[1],type:'cone'});
 }
 // Each pothole gets its own stretch between delivery gates. Never stack it with a cone.
 function cruise(){
- const progress=clamp(1-timer/45,0,1)
- return levels[runLevel].speed*(1+.08*data.motor)*(1+.38*progress+.24*progress*progress)
+ const progress=clamp(1-timer/roundTime,0,1)
+ return levels[runLevel].speed*(1+.08*data.motor)*(1.12+.72*progress+.46*progress*progress)
 }
 function nextGate(){
- let elapsed=45-timer,speed=cruise()
- let gap=Math.max(Math.min(19.57,14.07+runLevel*.82),speed*(1.12-.31*elapsed/45))
- if(elapsed>=nextPit&&timer>1.7){
-  let ahead=speed*(1.35-.32*elapsed/45)
+ let elapsed=roundTime-timer,p=clamp(elapsed/roundTime,0,1),speed=cruise()
+ let gap=Math.max(Math.min(17.2,12.2+runLevel*.72),speed*(1.02-.3*p))
+ if(elapsed>=nextPit&&timer>1.5){
+  let ahead=speed*(1.22-.25*p)
   let l=clamp(Math.round(x),-1,1)
   rows=rows.filter(r=>r.type!=='coin')
   rows.push({z:contact+ahead,l,type:'pit'})
-  gap=Math.max(gap,ahead+speed*.9)
-  nextPit=elapsed+6.55-2.7*elapsed/45+Math.random()*1.35
+  gap=Math.max(gap,ahead+speed*.88)
+  nextPit=elapsed+5-2.2*p+Math.random()*1
   tone(360,.095)
  }
  spawn(contact+gap)
@@ -1459,14 +1460,14 @@ endInput.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go
 function skyAt(elapsed){let [a,b,c,d]=weatherTimes;return elapsed<a?0:elapsed<b?firstSky:elapsed<c?0:elapsed<d?3-firstSky:0}
 function step(dt){
 timer-=dt;if(timer<=0)return finish();
-weather=skyAt(45-timer)
+weather=skyAt(roundTime-timer)
 if((notice-=dt)<0)$('toast').textContent='';
-if(timer<=15&&!rush){rush=true;toast('피크타임! 속도가 더 빨라져요');tone(900)}
+if(timer<=10&&!rush){rush=true;toast('피크타임! 속도가 훨씬 빨라져요');tone(900)}
 let jumpBefore=jumping
 jumping=Math.max(0,jumping-dt);bump=Math.max(0,bump-dt)
-zoom+=((1-timer/45)-zoom)*(1-Math.exp(-dt*6))
-if(finger&&finger.hold&&timer<finger.since-.21)lane=clamp(lane+finger.dir*dt*2.65,-1.42,1.42)
-let delta=x-lane, spring=16, v=sideSpeed+spring*delta, fade=Math.exp(-spring*dt)
+zoom+=((1-timer/roundTime)-zoom)*(1-Math.exp(-dt*6))
+if(finger&&finger.hold&&timer<finger.since-.18)lane=clamp(lane+finger.dir*dt*3.1,-1.42,1.42)
+let delta=x-lane, spring=19, v=sideSpeed+spring*delta, fade=Math.exp(-spring*dt)
 x=clamp(lane+(delta+v*dt)*fade,-1.42,1.42)
 sideSpeed=clamp((sideSpeed-v*spring*dt)*fade,-7,7)
 follow+=(x-follow)*(1-Math.exp(-dt*13))
@@ -1536,7 +1537,7 @@ evs.forEach((ev,i)=>$('drive').addEventListener(ev,[steer,drag,release,release][
 $('pause').onclick=()=>{
  finger=null;show('pause')
  let rule=motorbike(runLevel)?'포트홀 충격 시 내구도 −20%<br>0%가 되면 '+(trial?'시승 종료':'폐차 후 아래 등급으로 교체'):'도보·자전거는 포트홀에서 잠시 감속'
- modal('잠깐 정차 중','<div class="rules">45초 동안 점점 빨라져요<br>탭·드래그로 이동 · 점프 버튼 또는 스페이스바<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>라바콘은 옆으로 피하세요<br>픽업 후 충돌 시 음식값 24,000원 변상<br>비 +1,000원 · 눈 +2,000원 / 건<br>1위 완주 시 5,000원 추가</div>',[['계속 달리기',()=>show('run'),false,'big'],['그만두고 정산',()=>finish(true)]])}
+ modal('잠깐 정차 중','<div class="rules">'+roundTime+'초 동안 빠르게 가속해요<br>탭·드래그로 이동 · 점프 버튼 또는 스페이스바<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>라바콘은 옆으로 피하세요<br>픽업 후 충돌 시 음식값 24,000원 변상<br>비 +1,000원 · 눈 +2,000원 / 건<br>1위 완주 시 5,000원 추가</div>',[['계속 달리기',()=>show('run'),false,'big'],['그만두고 정산',()=>finish(true)]])}
 $('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'×':'♪';tone(650)}
 onkeydown=e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.repeat)return;if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key=='Escape'&&mode=='run')$('pause').click()}
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='run')$('pause').click()}
