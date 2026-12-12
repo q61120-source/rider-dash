@@ -509,21 +509,22 @@ function jump(){
 function jumpUI(){
  let hole=rows.find(r=>r.type==='pit'&&!r.done),cop=rows.find(r=>r.type==='cop'&&!r.done),chase=cat&&cat.state==='chase',warn=$('danger'),button=$('jump')
  let target=hole&&Math.abs(hole.l-x)<.55
- let now=target&&!stun&&hole.z-contact<=Math.max(velocity,1)*.74
+ let catLunge=chase&&cat.z>=-2.05&&Math.abs(cat.l-x)<.85
+ let now=(target&&!stun&&hole.z-contact<=Math.max(velocity,1)*.74)||(catLunge&&!stun)
  let busy=jumping>0||stun>0
  let state=busy?'wait':now?'now':'ready'
  if(button.jumpState!==state){button.setAttribute('data-state',state);button.jumpState=state}
  let label=jumping>recovery?'점프 중':busy?'준비 중':now?'↑ 지금 점프!':'↑ 점프'
  if(button.textContent!==label)button.textContent=label
  warn.hidden=!hole&&!cop&&!chase
- if(hole&&(!cop||hole.z<=cop.z)&&!(chase&&cat.z>-2.2&&!now)){
+ if(hole&&(!cop||hole.z<=cop.z)&&!(chase&&cat.z>=-2.1&&!target)){
   warn.className=now&&!busy?'now':''
   let laneName=['왼쪽','중앙','오른쪽'][hole.l+1]
   let msg='⚠ '+laneName+' 포트홀'+(now&&!busy?' · 점프!':'')
   if(warn.textContent!==msg)warn.textContent=msg
  }else if(chase){
-  warn.className=cat.z>-2.3?'now':'cat'
-  let msg=cat.z>-2.3?'🐱 도둑고양이 접근! 옆으로 피해!':'🐱 뒤에서 도둑고양이 추격 중!'
+  warn.className=cat.z>=-2.05?'now':'cat'
+  let msg=cat.z>=-2.05?'🐱 덮친다! 지금 점프 또는 급선회!':'🐱 도둑고양이 바짝 추격 중!'
   if(warn.textContent!==msg)warn.textContent=msg
  }else if(cop){
   warn.className=wearHelmet?'cop':'now'
@@ -1342,9 +1343,9 @@ if(thiefCat.visible){
  thiefCat.scale.setScalar(.62)
  let turnOut=cat.state==='chase'?0:(cat.dir>0?-1.35:1.35)
  thiefCat.rotation.y=cFr.yaw+turnOut+(cat.state==='chase'?(x-cat.l)*.22:0)
- let hop=Math.abs(Math.sin(t*15))
- catBody.position.y=hop*.45
- catBody.rotation.x=.15*Math.sin(t*15)
+ let hop=cat.lunged&&cat.state==='chase'?Math.sin(clamp((cat.z+1.65)/.73,0,1)*Math.PI)*1.55:Math.abs(Math.sin(t*17))*.48
+ catBody.position.y=hop
+ catBody.rotation.x=cat.lunged&&cat.state==='chase'?-.32:.16*Math.sin(t*17)
  catTail.rotation.z=.45*Math.sin(t*13)
  catScarfBack.rotation.x=.42+.28*Math.sin(t*17)
  catLoot.visible=cat.state==='flee'
@@ -1808,11 +1809,11 @@ let d=dt*velocity;dist+=d;travel+=d*1.83
 if(passedPit){passedPit.z-=d;if(passedPit.z<contact-4)passedPit=null}
 if(passedCop){passedCop.z-=d;if(passedCop.z<contact-5)passedCop=null}
 let elapsedNow=roundTime-timer
-if(!cat&&catPlan.length&&elapsedNow>=catPlan[0]&&loaded&&timer>2.5){
+if(!cat&&catPlan.length&&elapsedNow>=catPlan[0]&&loaded&&timer>2.2){
  catPlan.shift()
- cat={z:-4.6,l:clamp(x,-1,1),state:'chase',t:0,dir:Math.random()<.5?-1:1}
+ cat={z:-4.2,l:clamp(x,-1.2,1.2),state:'chase',lunged:false,t:0,dir:Math.random()<.5?-1:1}
  catAlert()
- toast('🐱 도둑고양이 추격 중!\n좌우로 피하거나 점프해서 따돌려!',true)
+ toast('🐱 도둑고양이 바짝 추격!\n덮칠 때 점프하거나 급선회!',true)
 }
 if(cat){
  cat.t+=dt
@@ -1820,22 +1821,27 @@ if(cat){
   if(!loaded){
    cat.state='miss';cat.dir=cat.l<0?-1:1
   }else{
-   if(cat.z<-1.95)cat.l+=clamp(x-cat.l,-1,1)*dt*1.45
-   cat.z+=dt*(stun?2.1:1.18)
-   if(cat.z>=-1.2){
-    if(Math.abs(cat.l-x)<.65&&jumping<=recovery&&loaded){
-     loaded=false;catThefts++;pay-=catLoss;combo=0;bump=.42;catSteal()
-     cat.state='flee';cat.dir=x>0?-1:1
-     toast('🐱 도둑고양이가 음식을 훔쳐갔어요!\n음식값 배상 −20,000원',true)
-    }else{
-     cat.state='miss';cat.dir=cat.l>=x?1:-1;tone(960,.1)
-     toast('🐱 도둑고양이 따돌림 성공!')
+   if(!cat.lunged){
+    cat.l+=clamp(x-cat.l,-1.4,1.4)*dt*4.5
+    cat.z+=dt*(stun?2.8:1.85)
+    if(cat.z>=-1.65){cat.lunged=true;cat.l=clamp(x,-1.25,1.25);tone(920,.07)}
+   }else{
+    cat.z+=dt*(stun?3.2:2.1)
+    if(cat.z>=-.92){
+     if(Math.abs(cat.l-x)<.78&&jumping<=recovery&&loaded){
+      loaded=false;catThefts++;pay-=catLoss;combo=0;bump=.45;catSteal()
+      cat.state='flee';cat.dir=x>0?-1:1
+      toast('🐱 도둑고양이가 음식을 훔쳐갔어요!\n음식값 배상 −20,000원',true)
+     }else{
+      cat.state='miss';cat.dir=cat.l>=x?1:-1;tone(960,.1)
+      toast('🐱 도둑고양이 따돌림 성공!')
+     }
     }
    }
   }
  }else{
-  cat.l+=cat.dir*dt*3.2
-  cat.z+=(cat.state==='flee'?-1.8:2.4)*dt
+  cat.l+=cat.dir*dt*3.4
+  cat.z+=(cat.state==='flee'?-1.8:2.6)*dt
   if(Math.abs(cat.l)>2.6||cat.z<-7||cat.z>6)cat=null
  }
 }
