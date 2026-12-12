@@ -95,7 +95,7 @@ h1{top:10%;font-size:min(15vw,8.6vh);transform:rotate(-4deg);letter-spacing:-.09
 <main id="game"><div id="boot-note">게임을 준비하고 있어요<br>이 안내가 계속 보이면 파일 미리보기에서 실행이 제한된 상태일 수 있어요<br>브라우저에서 게임 페이지를 열어 주세요</div>
 <canvas id="sky"></canvas><canvas id="world"></canvas><canvas id="front"></canvas>
 <header><div class="pill"><i>₩</i><b id="money"></b></div><div class="pill" id="clock" hidden></div><button id="sound" aria-label="소리">♪</button><button id="pause" hidden>Ⅱ</button></header>
-<section id="home"><h1><span>딸배</span>키우기</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button><div id="dogs" aria-label="강아지 선택"><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>바둑이</button><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button></div><div id="hint">45초 동안 최대한 많이 배달해 봐!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
+<section id="home"><h1><span>딸배</span>키우기</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button><div id="dogs" aria-label="강아지 선택"><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>크림이</button><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button></div><div id="hint">45초 동안 최대한 많이 배달해 봐!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
 <section id="drive" hidden><div id="raceHud"></div><div id="task"></div><div id="daily"><span id="income"></span><div id="skyInfo"></div><progress id="progress" value="0" max="50000"></progress></div><footer><button id="left">◀</button><button id="boost">⚡ 0%</button><button id="right">▶</button></footer></section>
 <div id="toast"></div><section id="dialog" hidden><article id="card"></article></section>
 </main>
@@ -122,7 +122,7 @@ data.level=Math.min(levels.length-1,Math.floor(data.level));
 let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[]
 const loss=24000
 let showBike=false
-const puppies=['바둑이','시바견','블랙탄','실버푸들']
+const puppies=['크림이','시바견','블랙탄','실버푸들']
 if(!Number.isInteger(data.dog)||!puppies[data.dog])data.dog=0
 function chooseDog(i){
 data.dog=i;save()
@@ -291,37 +291,64 @@ if(i%80===0)for(let j=0;j<16;j++)obj(cube,j%2?white:dark,j*.68-5.12,.05,.68,.045
 for(let {shape,mat,arr} of batch.values()){let mesh=new T.InstancedMesh(shape,mat,arr.length);arr.forEach((matrix,i)=>mesh.setMatrixAt(i,matrix));world.add(mesh)}
 const shadow=new T.MeshBasicMaterial({color:0x201632,transparent:true,opacity:.34,depthWrite:false})
 function shade(g,w,l){let sh=new T.Mesh(ball,shadow);sh.position.y=.07;sh.scale.set(w,.04,l);g.add(sh)}
-const fur=['#d6813f','#f2a340','#292737','#a6a7b1'],milk=['#fff6e9','#fff0cf','#cf7136','#c9c9d0'],collars=['#ea485b','#009b99','#ff762e','#926add']
+const fur=['#eac399','#fa9b25','#473838','#bcbcc4'],milk=['#ffecd5','#fff7ec','#f0a468','#d9d8de'],collars=['#ea485b','#009b99','#ff762e','#926add']
 const smooth=new T.SphereGeometry(.5,36,26)
+const velvet=new T.MeshStandardMaterial({vertexColors:true,roughness:.86}),cache={}
+function sculpt(parent,key,x,y,z,w,h,l,paint,curls=false){
+if(!cache[key]){
+let geo=new T.SphereGeometry(1,curls?112:64,curls?76:44),pos=geo.attributes.position,colors=[]
+for(let j=0;j<pos.count;j++){
+let p=new V().fromBufferAttribute(pos,j),color=paint(p)
+if(curls){
+let {x:a,y:b,z:c}=p
+let f=Math.sin(16*a+3*b)*Math.cos(17*b-3*c)*Math.cos(15*c-3*a)+.51*Math.sin(24*b+6*a)*Math.cos(22*a+9*c)*Math.sin(21*c+4*b)
+let k=1-Math.pow(Math.min(1,Math.max(0,-c)),8)*(key==='face3'?1:0)
+p.multiplyScalar(1+.046*f*k);color.multiplyScalar(1+.093*f*k)}
+pos.setXYZ(j,p.x,p.y,p.z);colors.push(color.r,color.g,color.b)}
+geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals()
+cache[key]=geo}
+let m=new T.Mesh(cache[key],velvet);parent.add(m);m.position.set(x,y,z);m.scale.set(w,h,l);return m}
 function dogHead(kind){
-let head=group(),coat=fur[kind],patch=milk[kind],flop=kind===0||kind===3,puff=kind===3,tan=kind===2
+let head=group(),coat=fur[kind],patch=milk[kind],puff=kind===3,tan=kind===2,creamDog=kind===0
 function oval(col,x,y,z,w,h,l,rz=0){return put(head,smooth,col,x,y,z,w,h,l,rz)}
-oval(coat,0,.05,0,tan?1.78:2,1.76,1.72)
-oval(coat,0,-.22,-.01,tan?1.83:2.1,1.29,1.71)
-if(kind===0)oval(patch,0,.21,-.734,.37,1.25,.32)
-if(!tan&&!puff)oval(patch,0,-.46,-.325,1.86,.87,1.22)
-if(puff)for(let i=0;i<9;i++)oval(coat,.68*Math.sin(i*.7),.62*Math.cos(i*.7)+.12,-.07,.75,.73,1.41)
-let ears=[]
+let ears=[],sx=tan?.98:puff?1.04:1.13
+sculpt(head,'face'+kind,0,0,0,sx,.934,.91,p=>{
+let {x,y,z}=p,a=Math.abs(x),front=Math.max(0,-z)
+p.x*=1-.15*y+.095*y*y
+p.y=y*(1.13-.13*y*y)
+let muzzle=Math.exp(-13*x*x-13*(y+.29)**2)*front
+p.z-=.19*muzzle
+let color=new T.Color(coat)
+if(!tan&&!puff){
+let edge=(creamDog?.11:-.34)+.22*Math.exp(-14*x*x)
+color.lerp(new T.Color(patch),T.MathUtils.smoothstep(edge-y,creamDog?-.42:-.066,creamDog?.35:.076)*T.MathUtils.smoothstep(front,.02,.62))}
+if(puff)color.lerp(new T.Color(patch),.95*muzzle)
+return color.multiplyScalar(1-.23*Math.max(0,-y)**3-.17*front*Math.exp(-100*((a-.32)**2+y*y)))},puff)
 for(let side of [-1,1]){
-let ear=group();head.add(ear);ear.position.set(side*(flop?.8:.57),flop?.62:.48,0);ears.push(ear)
-if(flop){
-ear.rotation.z=side*(puff?.19:.62)
-put(ear,smooth,puff?'#828391':'#c56a30',0,puff?-.66:-.47,-.09,puff?.83:.68,puff?1.36:1.06,.93)
-if(puff)for(let j=0;j<5;j++)put(ear,smooth,'#9495a2',Math.cos(j*1.25)*.2,-.79+.26*Math.sin(j*1.25),-.23,.57,.67,.77)
+let ear=group();head.add(ear);ears.push(ear)
+if(puff){
+ear.position.set(side*.81,.48,0);ear.rotation.z=side*.34
+sculpt(ear,'curlEar',0,-.61,-.025,.417,.672,.458,p=>{p.x*=1-.32*p.y;return new T.Color('#aaaab4').multiplyScalar(.94+.12*p.y)},true)
 }else{
-ear.rotation.z=-side*.18
-let eg=new T.LatheGeometry([[0,0],[.33,.01],[.32,.21],[.22,.52],[.11,tan?.91:.76],[.05,tan?1:.82],[0,tan?1.02:.84]].map(a=>new T.Vector2(...a)),24)
-put(ear,eg,coat,0,0,0,1,1,1)
-put(ear,eg,tan?'#cc6e36':'#ffcc9e',0,.1,-.105,.68,.76,.84)
+ear.position.set(side*.65,.48,.035);ear.rotation.z=-side*(tan?.34:.42)
+sculpt(ear,'ear'+kind,0,.233,0,.37,tan?.752:creamDog?.495:.554,.302,p=>{
+let a=Math.abs(p.x),y=p.y
+p.x*=1-.454*y;p.z*=1-.41*y
+let inside=T.MathUtils.smoothstep(-p.z,.55,.69)*T.MathUtils.smoothstep(y,-.52,-.33)
+p.z+=.17*inside
+return new T.Color(coat).lerp(new T.Color(tan?'#eaa16c':creamDog?'#ffddc5':'#ff7956'),inside).multiplyScalar(1-.16*inside*y)})
 }
-if(tan||kind===1)oval(patch,side*.31,.29,-.826,.23,.124,.092,-side*.35)
-oval('#221c24',side*.418,.02,-.804,.18,.212,.155)
-oval('#fffaf7',side*.418-.022,.06,-.876,.041,.043,.024)
-if(!tan)oval(patch,side*.123,-.285,-.901,.43,.357,.29)
+if(tan||kind===1)oval(patch,side*.316,.247,-.852,tan?.184:.217,tan?.098:.137,.089,side*(tan?.48:.12))
+oval('#261e1c',side*.365,-.044,-.875,.189,.222,.162)
+oval('#fff7ea',side*.365+.026,.001,-.945,.029,.03,.017)
 }
-if(tan)oval(patch,0,-.319,-.76,1.02,.77,.56)
-oval(tan?'#1b1821':'#422d2a',0,-.156,-1.035,tan?.443:.325,tan?.275:.206,.19)
-oval('#816560',-.045,-.11,-1.119,.104,.032,.024)
+if(tan)oval(patch,0,-.469,-.846,1.335,.683,.55)
+if(puff||creamDog){
+oval('#882a2b',0,-.537,-.945,.422,.215,.135)
+oval('#fa5964',0,-.661,-.978,.306,.393,.134)
+oval('#cf3946',0,-.591,-1.044,.031,.184,.013)
+for(let s of [-1,1])oval(patch,.151*s,-.406,-.988,.492,.352,.292,s*.15)}
+sculpt(head,'nose',0,-.316,-1.118,.17,.111,.104,p=>{p.x*=1+.21*p.y;return new T.Color('#302323')})
 head.userData.ears=ears;return head}
 const rounded=new T.BoxGeometry(1,1,1,8,8,8)
 let pos=rounded.attributes.position
@@ -381,15 +408,25 @@ if(l>=8)add(rounded,yellow,0,1.19,1.434,1.15,.08,.14)
 if(l===2)add(cube,green,0,.74,.41,.42,.56,.57)}
 }
 for(let side of [-1,1]){
-let leg=group();body.add(leg);leg.position.set(side*(walk?.25:.49),1.23,0);feet.push(leg)
-if(bike){put(leg,ball,fur[kind],0,-.14,-.19,.434,.69,.61);put(leg,ball,milk[kind],0,-.397,-.365,.387,.291,.492)}
-else{put(leg,tube,fur[kind],0,-.48,0,.31,walk?1:.76,.31);put(leg,ball,milk[kind],0,walk?-1:-.85,-.09,.44,.33,.65)}
-add(ball,fur[kind],side*.54,bike?1.76:1.58,bike?-.44:-.27,.41,.438,bike?1.05:.92)
-add(ball,milk[kind],side*.58,bike?1.82:1.53,bike?-.94:-.63,.37,.341,.388)}
-add(ball,fur[kind],0,1.56,0,1.18,1.48,1.08);add(ball,milk[kind],0,1.51,-.34,.83,1.04,.54)
-let head=dogHead(kind);if(bike)helmet(head,kind);body.add(head);head.position.set(0,2.91,-.1)
+let leg=group();body.add(leg);leg.position.set(side*(walk?.458:.49),walk?.78:1.23,0);feet.push(leg)
+if(bike){put(leg,smooth,fur[kind],0,-.14,-.19,.434,.69,.61);put(leg,smooth,milk[kind],0,-.397,-.365,.387,.291,.492)}
+else{
+put(leg,smooth,fur[kind],0,walk?-.22:-.45,-.09,walk?.563:.38,walk?.89:.98,.56)
+put(leg,smooth,milk[kind],0,walk?-.553:-.85,-.162,.454,.383,.63)}
+if(walk){
+add(smooth,fur[kind],side*.753,1.048,.022,.49,1.11,.739,-side*.19)
+add(smooth,milk[kind],side*.819,.574,-.022,.354,.329,.504)}
+else{
+add(smooth,fur[kind],side*.54,bike?1.76:1.58,bike?-.44:-.27,.41,.438,bike?1.05:.92)
+add(smooth,milk[kind],side*.58,bike?1.82:1.53,bike?-.94:-.63,.37,.341,.388)}}
+sculpt(body,'body'+kind,0,walk?1.15:1.56,0,walk?.898:.62,walk?1.01:.74,walk?.765:.54,p=>{
+p.x*=1-.18*p.y
+return new T.Color(fur[kind]).lerp(new T.Color(milk[kind]),kind===2?0:T.MathUtils.smoothstep(-p.z,.46,.79)).multiplyScalar(1-.34*Math.max(0,p.y)**2)},kind===3)
+let head=dogHead(kind);if(bike)helmet(head,kind);body.add(head);head.position.set(0,walk?2.71:2.91,-.1)
+if(walk)head.scale.setScalar(1.12)
+if(!walk){
 add(tube,collars[kind],0,2.06,-.08,1.09,.26,1)
-add(ball,yellow,0,2,-.59,.19,.21,.1)
+add(ball,yellow,0,2,-.59,.19,.21,.1)}
 let pack=group();body.add(pack);pack.position.set(0,bike?1.76:1.67,bike?1.06:.71);pack.scale.setScalar(bike?.86:1)
 put(pack,rounded,collars[kind],0,0,0,1.25,1,.87)
 put(pack,rounded,'#573447',0,.282,0,1.29,.12,.904)
@@ -399,16 +436,16 @@ put(pack,ball,white,0,-.093,.452,.379,.254,.08)
 return {g,body,feet,wheels,l,kind,head}}
 let player,others=[],lastKind=-1
 let studio=new T.Scene(),portrait=new T.OrthographicCamera(-2,2,2,-2,.1,40)
-studio.add(new T.HemisphereLight(0xfff9ef,0xf7e9f8,1.65))
-let light=new T.DirectionalLight(0xffedd4,2.05);light.position.set(4,7,-5);studio.add(light)
-let edge=new T.DirectionalLight(0xe6edff,1.8);edge.position.set(-4,4,4);studio.add(edge)
+studio.add(new T.HemisphereLight(0xfffaff,0xffe5dd,1.92))
+let light=new T.DirectionalLight(0xfff5eb,2.24);light.position.set(4,7,-5);studio.add(light)
+let edge=new T.DirectionalLight(0xe6edff,2.3);edge.position.set(-4,4,4);studio.add(edge)
 let samples=fur.map((_,i)=>{let h=dogHead(i);studio.add(h);h.visible=false;return h})
 let done=false,model=null
 function present(){
 let aspect=W/H
 function focus(size,y,z){portrait.left=-size*aspect;portrait.right=size*aspect;portrait.top=size;portrait.bottom=-size;portrait.position.set(0,y,z);portrait.lookAt(0,y,0);portrait.updateProjectionMatrix()}
 if(!done){
-focus(1.54/Math.min(1,aspect),.15,-8)
+focus(1.495/Math.min(1,aspect),.15,-8)
 for(let i=0;i<4;i++){
 let h=samples[i];h.visible=true;gl.render(studio,portrait)
 let el=$('dogPic'+i),ctx=el.getContext('2d'),w=gl.domElement.width,H=gl.domElement.height,n=Math.min(w,H)
@@ -419,10 +456,10 @@ let preview=showBike?4:selected;if(!model||model.kind!==data.dog||model.l!==prev
 if(model)studio.remove(model.g)
 model=pilot(preview,levels[preview].color,data.dog);studio.add(model.g)}
 focus(7.28,1.98,-9)
-model.g.rotation.y=(preview>=3?1.01:.22)+.26*Math.sin(t*.92)
+model.g.rotation.y=(preview>=3?1.01:.02)+.23*Math.sin(t*.92)
 model.head.rotation.y=(preview>=3?-.72:0)+.13*Math.sin(t*1.35)
 model.head.rotation.z=.05*Math.sin(t*2)
-model.head.position.y=2.91+.035*Math.sin(t*3.2)
+model.head.position.y=(preview===0?2.71:2.91)+.035*Math.sin(t*3.2)
 model.g.position.y=.04*Math.sin(t*2.1)
 gl.render(studio,portrait)
 }
@@ -543,7 +580,7 @@ $('money').textContent=Math.max(0,data.cash+(running&&!trial?pay:0)).toLocaleStr
 if(!running){
 $('rank').textContent='Lv.'+(selected+1)+' '+lv.name+' · 탈것 보기'
 $('career').innerHTML='<strong>'+(next?data.cash>=next.cost?next.name+' 구매 가능':next.name+'까지 '+won(next.cost-data.cash):'최고 일급 '+won(data.bestDay))+'</strong><p>“'+lv.quote+'”</p><small>기본 '+won(lv.fee)+' / 건 · 누적 '+data.total+'건</small>'
-$('hint').textContent=next&&data.cash>=next.cost?'차고에서 '+next.name+' 구매 가능!':'45초 동안 벌어서 다음 탈것을 사자!'
+$('hint').textContent=next&&data.cash>=next.cost?'차고에서 '+next.name+' 구매 가능!':'배달 한 건에 '+won(lv.fee+data.box*800)+'부터 · 45초 도전!'
 if(!next)$('hint').textContent='모든 탈것 수집 완료 · 최고 일급에 도전!'
 return}
 $('raceHud').innerHTML=(trial?'시승 · ':'')+rank+'위 / 4<br>'+Math.round(velocity*([.8,1.65,2.15,3.4,3.8,4,4.2,4.4,4.6,4.8][runLevel]))+' km/h'
@@ -552,7 +589,7 @@ $('boost').disabled=charge<100||boost>0
 $('task').textContent=(loaded?'🟢 배달':'🟡 픽업')+' '+(['왼쪽','중앙','오른쪽'][(rows.find(r=>r.type==='goal')||{l:0}).l+1])+' · '+count+'건'+(rush?' · 피크타임':'')
 $('clock').textContent=Math.max(0,Math.ceil(timer))+'초'
 $('income').innerHTML='일급 <b>'+won(pay)+'</b> · '+(next?next.name+' '+man(next.cost):'최고 '+won(data.bestDay))
-$('skyInfo').textContent=['☀ 맑음 · 기본 '+won(lv.fee)+' / 건','☔ 비 · 기상할증 +1,000원 / 건','❄ 눈 · 기상할증 +2,000원 / 건'][weather]
+$('skyInfo').textContent=['☀ 맑음','☔ 비 +1,000원','❄ 눈 +2,000원'][weather]+' · 건당 '+won(lv.fee+data.box*800+weather*1000)+'부터'
 $('progress').max=next?next.cost:Math.max(1,data.bestDay,100000);$('progress').value=Math.max(0,next?data.cash+pay:pay)
 }
 function show(m){
@@ -591,7 +628,7 @@ let other=[-1,0,1].filter(v=>v!=l);if(Math.random()<.5)other.reverse();
 rows.push({z,l,type:'goal'},{z,l:other[0],type:'cone'},{z:z+8,l:other[1],type:'coin'});
 if(Math.random()<Math.min(.72,.04+runLevel*.065+(rush?.12:0)))rows.push({z,l:other[1],type:'cone'});
 }
-function toast(s,bad=false){if(!bad&&notice>0&&$('toast').className==='bad')return;$('toast').className=bad?'bad':'';$('toast').textContent=s;notice=bad?1.5:.86}
+function toast(s,bad=false){if(s.startsWith("코인")&&notice>0)return;if(!bad&&notice>0&&$('toast').className==='bad')return;$('toast').className=bad?'bad':'';$('toast').textContent=s;notice=bad?1.5:.86}
 function finish(abandoned=false){
 if(settled)return;settled=true
 let prize=abandoned?0:[0,5000,3000,1000,0][rank]
@@ -624,13 +661,13 @@ rank=1+foes.filter(v=>v>travel).length
 for(let r of rows){
 r.z-=d;if(!r.done&&r.z<=5.43){r.done=true;
 if(Math.abs(r.l-x)<(r.type==="cone"?.37:.52)){
-if(r.type=='cone'){stun=1.2-data.shield*.2;combo=0;hits++;loaded=false;pay-=loss;tone(120,.3);toast('오배달!!\n음식값 변상 −24,000원',true)}
-else if(r.type=='coin'){pay+=300;tips+=300;tone(1050);toast('+300원')}
-else if(!loaded){loaded=true;tone(740);toast('픽업 완료!')}
-else{loaded=false;charge=Math.min(100,charge+50);count++;combo++;let base=levels[runLevel].fee+data.box*800,extra=Math.min(combo-1,5)*200,price=base+extra+weather*1000;fares+=base;chain+=extra;if(weather===1)rain++;if(weather===2)snow++;pay+=price;tone(1200);toast(combo+'콤보 +'+won(price)+(weather?'\n기상할증 '+won(weather*1000)+' 포함':''))}
+if(r.type=='cone'){stun=1.2-data.shield*.2;combo=0;if(!loaded){tone(175);toast("쿵! 빈 가방 · 변상 없음",true);continue}hits++;loaded=false;pay-=loss;tone(120,.3);toast('오배달!!\n음식값 변상 −24,000원',true)}
+else if(r.type=='coin'){pay+=300;tips+=300;tone(1050);toast('코인 +300원')}
+else if(!loaded){loaded=true;tone(740);toast('픽업 완료 · 기본 '+won(levels[runLevel].fee+data.box*800))}
+else{loaded=false;charge=Math.min(100,charge+50);count++;combo++;let base=levels[runLevel].fee+data.box*800,extra=Math.min(combo-1,5)*200,price=base+extra+weather*1000;fares+=base;chain+=extra;if(weather===1)rain++;if(weather===2)snow++;pay+=price;tone(1200);toast('배달 완료 +'+won(price)+(weather?'\n기상할증 '+won(weather*1000)+' 포함':''))}
 }else if(r.type=='goal')combo=0;
 }}
-rows=rows.filter(r=>!r.done);if(!rows.some(r=>r.type=='goal'))spawn(25);
+rows=rows.filter(r=>!r.done);if(!rows.some(r=>r.type=='goal'))spawn(Math.min(25,19.5+runLevel*.82));
 refresh();}
 function move(s){if(mode=='run')lane=clamp(Math.round(lane)+s,-1,1)}
 function accelerate(){if(mode==='run'&&charge>=100&&boost<=0){boost=2.4;charge=0;tone(1250);toast('⚡ 부스터!')}}
@@ -650,7 +687,7 @@ if(Math.abs(delta)>7||!finger.hold){finger.hold=false;lane=clamp(finger.initial+
 function release(){finger=null;if(mode==='run')lane=clamp(Math.round(lane),-1,1)}
 let evs=window.PointerEvent?['pointerdown','pointermove','pointerup','pointercancel']:['touchstart','touchmove','touchend','touchcancel']
 evs.forEach((ev,i)=>$('drive').addEventListener(ev,[steer,drag,release,release][i]))
-$('pause').onclick=()=>{show('pause');modal('잠깐 정차 중','비 +1,000원 · 눈 +2,000원 / 건<br>안전콘 충돌 시 음식값 24,000원 변상<br>두 건 배달하면 부스터 충전<br>1위 완주 시 5,000원 추가<br>탭으로 이동 · 드래그로 조향',[['계속 달리기',()=>show('run'),false,'big'],['그만두고 정산',()=>finish(true)]])}
+$('pause').onclick=()=>{show('pause');modal('잠깐 정차 중','비 +1,000원 · 눈 +2,000원 / 건<br>픽업 후 충돌 시 음식값 24,000원 변상<br>두 건 배달하면 부스터 충전<br>1위 완주 시 5,000원 추가<br>탭으로 이동 · 드래그로 조향',[['계속 달리기',()=>show('run'),false,'big'],['그만두고 정산',()=>finish(true)]])}
 $('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'×':'♪';tone(650)}
 onkeydown=e=>{if(e.repeat)return;if(e.code==='Space'&&mode==='run'){e.preventDefault();accelerate()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key=='Escape'&&mode=='run')$('pause').click()}
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='run')$('pause').click()}
