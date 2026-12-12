@@ -106,6 +106,7 @@ button,.pill,article{border:3px solid #211c2c;box-shadow:0 4px #211c2c,inset 0 -
 #danger{position:absolute;bottom:13.5%;padding:6px 11px;background:#361c38f5;border:2px solid #ffb035;color:#fff5bc;font-size:min(3.5vw,1.8vh);border-radius:14px;white-space:nowrap;pointer-events:none}
 #danger.now{background:#ab2939;color:#fff;border-color:#fff1bb}
 #danger.cop{background:#1b3878;color:#e7f4ff;border-color:#74c0ff}
+#danger.cat{background:#34262f;color:#ffe6dd;border-color:#ff5442}
 #helmetBtn{position:absolute;left:3%;top:38%;font-size:min(2.9vw,1.46vh);padding:6px 8px;border:2px solid #37263e;background:#fff6c7;color:#241d3d}
 #helmetBtn[aria-pressed=false]{background:#ffe2d9;border-color:#b73336;color:#911f2b}
 .helmet-opts{display:grid;gap:8px;margin:10px 0 4px;text-align:left}
@@ -349,8 +350,8 @@ function healthCaption(i){
  let hp=health(i)
  return '<div class="hp'+(hp<=damage?' low':'')+'">내구도 '+hp+'%<span><em style="width:'+hp+'%"></em></span></div>'
 }
-let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[],wearHelmet=data.helmet,dangerBonus=0,policeFines=0,copPlan=[]
-const loss=24000,fine=20000,riskBonus=500
+let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[],wearHelmet=data.helmet,dangerBonus=0,policeFines=0,copPlan=[],catThefts=0,catPlan=[],cat=null
+const loss=24000,fine=20000,riskBonus=500,catLoss=20000
 let showBike=false,intro=0
 const puppies=['바둑이','시바견','블랙탄','실버푸들']
 if(!Number.isInteger(data.dog)||!puppies[data.dog])data.dog=1
@@ -374,6 +375,8 @@ function save(){try{localStorage.riderV2=JSON.stringify(data)}catch{}}
 let c,W,H,F,Y,scale,ratio,mode='home',t=0,dist=0,lane=0,x=0,rows=[],timer,count,pay,loaded,stun,combo,notice=0,quiet=false,ac
 function tone(f,d=.12){try{const Audio=window.AudioContext||window.webkitAudioContext;if(quiet||!Audio)return;if(!ac)ac=new Audio();ac.resume().catch(()=>{});let a=ac.createOscillator(),v=ac.createGain();a.type='triangle';a.frequency.value=f;a.connect(v);v.connect(ac.destination);v.gain.value=.28;v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);a.start();a.stop(ac.currentTime+d)}catch{}}
 function siren(){tone(780,.14);setTimeout(()=>tone(540,.18),140);setTimeout(()=>tone(780,.14),320)}
+function catAlert(){tone(520,.08);setTimeout(()=>tone(740,.09),90);setTimeout(()=>tone(620,.12),190)}
+function catSteal(){tone(420,.1);setTimeout(()=>tone(310,.14),100);setTimeout(()=>tone(210,.22),210)}
 const bgmTracks=['bgm/bgm1.mp3','bgm/bgm2.mp3','bgm/bgm3.mp3','bgm/bgm4.mp3']
 const bgm=new Audio();bgm.loop=true;bgm.volume=.16;bgm.preload='auto'
 let lastBgm=-1
@@ -485,6 +488,13 @@ B(4,9,14,8,'#efa464','k');R(5,13,12,4,'w');R(7,11,2,2,'k');R(13,11,2,2,'k');R(7,
 R(5,17,12,2,'#2a62cf');R(9,17,4,3,'y')
 B(5,19,12,7,'w','k');R(4,20,2,5,'#efa464');R(16,20,2,5,'#efa464')
 })
+pixel('cat',22,24,(R,B)=>{
+R(5,2,3,4,'#605f6a');R(14,2,3,4,'#605f6a');R(6,3,1,2,'#e88a7a');R(15,3,1,2,'#e88a7a')
+B(4,5,14,9,'w','k');R(5,6,12,4,'#6e6d78');R(10,6,2,4,'w')
+R(6,9,10,3,'#362c2b');R(7,10,2,1,'#f4be82');R(13,10,2,1,'#f4be82');R(10,12,2,1,'#f29388')
+R(4,14,14,3,'#e63d2e');R(6,17,3,4,'#e63d2e')
+B(5,17,12,6,'w','k');R(17,18,3,3,'#605f6a')
+})
 
 </script>
 <script>
@@ -497,7 +507,7 @@ function jump(){
  jumping=airTime+recovery;tone(660,.095);jumpUI()
 }
 function jumpUI(){
- let hole=rows.find(r=>r.type==='pit'&&!r.done),cop=rows.find(r=>r.type==='cop'&&!r.done),warn=$('danger'),button=$('jump')
+ let hole=rows.find(r=>r.type==='pit'&&!r.done),cop=rows.find(r=>r.type==='cop'&&!r.done),chase=cat&&cat.state==='chase',warn=$('danger'),button=$('jump')
  let target=hole&&Math.abs(hole.l-x)<.55
  let now=target&&!stun&&hole.z-contact<=Math.max(velocity,1)*.74
  let busy=jumping>0||stun>0
@@ -505,11 +515,15 @@ function jumpUI(){
  if(button.jumpState!==state){button.setAttribute('data-state',state);button.jumpState=state}
  let label=jumping>recovery?'점프 중':busy?'준비 중':now?'↑ 지금 점프!':'↑ 점프'
  if(button.textContent!==label)button.textContent=label
- warn.hidden=!hole&&!cop
- if(hole&&(!cop||hole.z<=cop.z)){
+ warn.hidden=!hole&&!cop&&!chase
+ if(hole&&(!cop||hole.z<=cop.z)&&!(chase&&cat.z>-2.2&&!now)){
   warn.className=now&&!busy?'now':''
   let laneName=['왼쪽','중앙','오른쪽'][hole.l+1]
   let msg='⚠ '+laneName+' 포트홀'+(now&&!busy?' · 점프!':'')
+  if(warn.textContent!==msg)warn.textContent=msg
+ }else if(chase){
+  warn.className=cat.z>-2.3?'now':'cat'
+  let msg=cat.z>-2.3?'🐱 도둑고양이 접근! 옆으로 피해!':'🐱 뒤에서 도둑고양이 추격 중!'
   if(warn.textContent!==msg)warn.textContent=msg
  }else if(cop){
   warn.className=wearHelmet?'cop':'now'
@@ -1222,6 +1236,65 @@ let copBadgeIcon=canvasMap(256,128,c=>{
 })
 let copSign=new T.Sprite(new T.SpriteMaterial({map:copBadgeIcon,transparent:true,depthWrite:false,fog:false}))
 copSign.position.set(4.5,4.95,0);copSign.scale.set(2.9,1.45,1);cop.add(copSign)
+// Thief cat chasing from behind (grey-and-white chubby cat with bandit mask & red scarf).
+let thiefCat=group(),catBody=group();thiefCat.add(catBody);world.add(thiefCat);thiefCat.visible=false
+shade(thiefCat,2.2,2.2)
+sculpt(catBody,'catBody',0,.78,.02,.96,.76,.88,v=>{
+ v.x*=1-.14*v.y
+ return new T.Color('#fff6f0').multiplyScalar(1-.22*Math.max(0,v.y)**2)
+})
+for(let s of [-1,1]){
+ put(catBody,smooth,'#fff6f0',s*.44,.19,-.44,.44,.32,.48)
+ put(catBody,smooth,'#fff6f0',s*.56,.2,.38,.42,.32,.46)
+}
+let catTail=group();catBody.add(catTail);catTail.position.set(.56,.42,.66)
+sculpt(catTail,'catTail',.28,.16,.24,.34,.32,.56,p=>{
+ return new T.Color('#fff6f0').lerp(new T.Color('#5f5e68'),T.MathUtils.smoothstep(p.z,-.15,.35))
+})
+put(catBody,hoop(.84,.21),'#e63d2e',0,1.38,-.02,1.06,1.02,1.06,0,Math.PI/2)
+let catScarfFront=put(catBody,rounded,'#e63d2e',-.56,.92,-.76,.36,.74,.16,-.16)
+let catScarfBack=put(catBody,rounded,'#d93122',-.54,1.18,.78,.34,.72,.16,.18,.45)
+let catHead=group();catHead.position.set(0,2.08,-.04);catHead.scale.setScalar(1.08);catBody.add(catHead)
+sculpt(catHead,'catHead',0,0,0,1.22,.9,.96,p=>{
+ let {x,y,z}=p,fade=T.MathUtils.smoothstep,front=fade(-z,.02,.48)
+ x=signedPow(x,.86)*(1-.22*y);y=signedPow(y,.86)
+ let mx=Math.abs(x),hood=fade(y,-.24,-.06)
+ let blaze=1-fade(mx,.16+.16*Math.max(0,.35-y),.24+.18*Math.max(0,.35-y))
+ let c=new T.Color('#fff6f0').lerp(new T.Color('#6d6c76'),hood*(1-blaze*front))
+ c.lerp(new T.Color('#f4b5ad'),.45*Math.exp(-16*(mx-.56)**2-24*(y+.24)**2)*front)
+ p.set(x,y,signedPow(z,.86))
+ return c.multiplyScalar(1-.16*Math.max(0,-y)**3)
+})
+for(let s of [-1,1]){
+ let ear=sculpt(catHead,'catEar',s*.68,.76,-.02,.42,.54,.3,p=>{
+  let t=Math.max(0,p.y);p.x*=1-.66*t;p.z*=1-.42*t
+  let inside=T.MathUtils.smoothstep(-p.z,.48,.66)*T.MathUtils.smoothstep(p.y,-.5,.45)*(1-T.MathUtils.smoothstep(Math.abs(p.x),.28,.55))
+  return new T.Color('#5a5963').lerp(new T.Color('#e98879'),inside)
+ })
+ ear.rotation.z=-s*.26
+}
+sculpt(catHead,'catMask',0,-.04,-.86,.86,.34,.22,p=>{
+ p.y*=.78+.28*Math.exp(-5*(Math.abs(p.x)-.52)**2)
+ p.z-=.18*Math.cos(p.x*1.4)
+ return new T.Color('#362c2b')
+})
+for(let s of [-1,1]){
+ put(catHead,smooth,'#f4be82',s*.39,-.06,-.99,.32,.22,.11,-s*.24)
+ put(catHead,smooth,'#161111',s*.35,-.07,-1.04,.2,.19,.08)
+ put(catHead,smooth,'#fff6ec',s*.39,-.02,-1.08,.04,.04,.02)
+}
+put(catHead,smooth,'#f29388',0,-.22,-1.02,.15,.09,.08)
+if(!cache.catFrown)cache.catFrown=new T.TubeGeometry(new T.CatmullRomCurve3([[-.09,-.33],[0,-.28],[.09,-.33]].map(([x,y])=>new V(x,y,-1.02))),14,.019,8,false)
+put(catHead,cache.catFrown,'#c26a62',0,0,0,1,1,1)
+let catLoot=group();catBody.add(catLoot);catLoot.position.set(.82,1.15,-.55);catLoot.visible=false
+put(catLoot,rounded,'#ffb62b',0,0,0,.78,.72,.64)
+put(catLoot,rounded,'#fff5d6',0,.42,0,.52,.18,.18)
+let catSignIcon=canvasMap(256,112,c=>{
+ c.fillStyle='#35212a';c.strokeStyle='#ff5442';c.lineWidth=10;c.beginPath();c.roundRect(12,12,232,88,24);c.fill();c.stroke()
+ c.font='1000 42px "Pretendard Variable",Pretendard,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#ffe8de';c.fillText('🐱 도둑고양이',128,58)
+})
+let catSign=new T.Sprite(new T.SpriteMaterial({map:catSignIcon,transparent:true,depthWrite:false,fog:false}))
+catSign.position.set(0,3.65,0);catSign.scale.set(2.9,1.28,1);thiefCat.add(catSign)
 const minimap=$('course'),brush=minimap.getContext('2d')
 function drawMap(d){
 let c=brush;c.clearRect(0,0,240,240)
@@ -1262,6 +1335,22 @@ let g=targets[key],fr=frame(d+(row.z-contact)*1.83);g.visible=true;g.position.co
 if(key==='cop'){copSign.visible=row.z>contact+2.2;copSign.position.y=4.95+.14*Math.sin(t*7)}
 if(key==='pick'||key==='drop')g.children[1].position.y=2.08+.12*Math.sin(t*5)}
 if(cop.visible){let blink=Math.floor(t*9)%2;redMat.color.setHex(blink?0xff2d4e:0x551020);blueMat.color.setHex(blink?0x112a66:0x36a2ff);copHead.rotation.z=.05*Math.sin(t*4)}
+thiefCat.visible=!!cat&&intro<=.2
+if(thiefCat.visible){
+ let cFr=frame(d+cat.z*.95)
+ thiefCat.position.copy(cFr.at(cat.l*3.15))
+ thiefCat.scale.setScalar(.62)
+ let turnOut=cat.state==='chase'?0:(cat.dir>0?-1.35:1.35)
+ thiefCat.rotation.y=cFr.yaw+turnOut+(cat.state==='chase'?(x-cat.l)*.22:0)
+ let hop=Math.abs(Math.sin(t*15))
+ catBody.position.y=hop*.45
+ catBody.rotation.x=.15*Math.sin(t*15)
+ catTail.rotation.z=.45*Math.sin(t*13)
+ catScarfBack.rotation.x=.42+.28*Math.sin(t*17)
+ catLoot.visible=cat.state==='flee'
+ catSign.visible=cat.state==='chase'
+ catSign.position.y=3.55+.14*Math.sin(t*8)
+}
 let ratio=W/H,camD=Math.max(8.6,4.67/ratio),q=T.MathUtils.smoothstep(intro,.01,1.18)
 let turn=f.r.dot(frame(d+9).v)
 let cur=clamp(turn*2.7,-1,1)
@@ -1375,6 +1464,7 @@ if(gl){for(let i=used;i<pool.length;i++)pool[i].visible=false;gl.render(scene,ca
 c=$('front').getContext('2d');c.clearRect(0,0,W,H)
 let home=mode=='home',w=home?Math.min(.56*W,.35*H):Math.min(.29*W,.18*H),h=w*1.25
 c.save();c.translate(W/2+x*W*.24,(home?.81:.793)*H-h*.5+Math.sin(t*10)*1.6-arc()*H*.135+Math.sin(bump*43)*bump*9);c.rotate(home?.045*Math.sin(t*2):(lane-x)*.18);if(stun>0)c.globalAlpha=.58+.3*Math.sin(t*35);c.drawImage(runLevel<3&&!stun&&Math.floor(dist*1.3)%2?art.stride:art.rear,-w/2,-h/2,w,h);c.restore()
+if(!home&&cat&&art.cat){let k=clamp((cat.z+6)/5,0,1),cw=w*(.75+.45*k),ch=cw*1.08;c.drawImage(art.cat,W/2+cat.l*W*.24-cw/2,(.93-.1*k)*H-ch*.5-Math.abs(Math.sin(t*15))*12,cw,ch)}
 }
 if(weather&&mode==='run'){
 c.fillStyle=weather===1?'#142a583d':'#bbdfff28';c.fillRect(0,0,W,H)
@@ -1532,7 +1622,7 @@ function leaderboard(entry=null,fromRun=false,remoteRows=null,source=null,scope=
   else drawBoard(localBoardRows(boardScope),'local',false)
  })
 }
-function home(){if(showBike)previewRide(false);lane=x=0;stun=jumping=bump=0;if(!owns(selected))selected=bestRide();show('home')}
+function home(){if(showBike)previewRide(false);lane=x=0;stun=jumping=bump=0;cat=null;if(!owns(selected))selected=bestRide();show('home')}
 function equip(i){if(!owns(i))return;selected=i;rider();home()}
 function purchase(i){
  let lv=levels[i]
@@ -1594,10 +1684,13 @@ wearHelmet=!!useHelmet
 if(!trial&&!owns(selected)){selected=bestRide()}
 sideSpeed=follow=drift=zoom=velocity=steering=travel=0;rank=4;finger=null;foes=[3.5,8,13]
 jumping=bump=pitsHit=pitsCleared=0;wrecks=[];passedPit=null;passedCop=null;startingRide=selected;trialHealth=100;nextPit=2
-dangerBonus=0;policeFines=0
+dangerBonus=0;policeFines=0;catThefts=0;cat=null
 // Police dog patrol is pure luck per round: ~68% none, ~28% once, ~4% twice.
 let roll=Math.random()
 copPlan=roll<.68?[]:roll<.96?[6+Math.random()*17]:[6+Math.random()*7,17+Math.random()*7]
+// Thief cat chase is random per round: ~45% none, ~45% once, ~10% twice (triggers while carrying food).
+let catRoll=Math.random()
+catPlan=catRoll<.45?[]:catRoll<.9?[4+Math.random()*15]:[4+Math.random()*6,15+Math.random()*7]
 runLevel=selected;intro=runLevel>=3?1.2:0;weather=rain=snow=tips=fares=chain=0;firstSky=Math.random()<.5?1:2;weatherTimes=[3.5+Math.random()*2,10.5+Math.random()*2,15.5+Math.random()*2,23.5+Math.random()*2.5];timer=roundTime;rows=[];count=pay=x=lane=dist=stun=combo=hits=notice=0;loaded=false;settled=false;rush=false;spawn(Math.max(20,contact+cruise()*1.25),0);show('run');startBgm();rider();tone(550)
 if(trial)toast('PCX 시승 · '+(wearHelmet?'하이바 착용':'하이바 미착용 +500원/건'))}
 function spawn(z,l=Math.floor(Math.random()*3)-1){
@@ -1660,7 +1753,7 @@ let now=new Date(),dateStr=(now.getMonth()+1)+'/'+now.getDate(),playDate=todayKS
 let entry={id:Date.now()+Math.random(),name:data.name||'익명 기사',pay:Math.round(pay),count,ride:levels[startingRide].name,day:data.days,date:dateStr,play_date:playDate}
 data.board.push(entry);sortBoard();save();show('end');tone(800,.35)
 let line=(key,n)=>'<div><span>'+key+'</span><b>'+won(n)+'</b></div>'
-let body='<span class="badge">'+data.days+'일차 · '+levels[startingRide].name+(wrecks.length?' → '+levels[runLevel].name:'')+' · '+(wearHelmet?'🪖 하이바':'💨 노하이바')+' · '+count+'건</span><div class="receipt">'+line('기본료 · 가방 보너스',fares)+line(rank+'위 · 레이스 보너스',prize)+line('연속 배달 · 코인',chain+tips)+(!wearHelmet?line('위험수당 (미착용 × '+count+')',dangerBonus):'')+line('비 할증 × '+rain,rain*1000)+line('눈 할증 × '+snow,snow*2000)+'<section style="position:static;display:block" class="debit">'+line('오배달 변상 × '+hits,-hits*loss)+(!wearHelmet||policeFines?line('경찰견 범칙금 × '+policeFines,-policeFines*fine):'')+'</section></div><div class="summary">오늘 순수입<strong>'+won(pay)+'</strong>보유 '+won(data.cash)+'</div>'
+let body='<span class="badge">'+data.days+'일차 · '+levels[startingRide].name+(wrecks.length?' → '+levels[runLevel].name:'')+' · '+(wearHelmet?'🪖 하이바':'💨 노하이바')+' · '+count+'건</span><div class="receipt">'+line('기본료 · 가방 보너스',fares)+line(rank+'위 · 레이스 보너스',prize)+line('연속 배달 · 코인',chain+tips)+(!wearHelmet?line('위험수당 (미착용 × '+count+')',dangerBonus):'')+line('비 할증 × '+rain,rain*1000)+line('눈 할증 × '+snow,snow*2000)+'<section style="position:static;display:block" class="debit">'+line('오배달 변상 × '+hits,-hits*loss)+(catThefts?line('도둑고양이 음식 배상 × '+catThefts,-catThefts*catLoss):'')+(!wearHelmet||policeFines?line('경찰견 범칙금 × '+policeFines,-policeFines*fine):'')+'</section></div><div class="summary">오늘 순수입<strong>'+won(pay)+'</strong>보유 '+won(data.cash)+'</div>'
 if(wrecks.length)body+='<small class="low">'+wrecks.join(', ')+' 폐차 · 차고에서 재구매 가능</small>'
 if(pitsHit||pitsCleared||motorbike(runLevel))body+='<small>포트홀 점프 '+pitsCleared+'회 · 충격 '+pitsHit+'회'+(motorbike(runLevel)?' · 내구도 '+health(runLevel)+'%':'')+'</small>'
 if(balance<0)body+='<small>잔액이 부족해 보유금까지만 차감했어요</small>'
@@ -1714,6 +1807,38 @@ velocity=stun?0:speed*(bump>0?.55:1)*(Math.abs(x)>1.31?.7:1)
 let d=dt*velocity;dist+=d;travel+=d*1.83
 if(passedPit){passedPit.z-=d;if(passedPit.z<contact-4)passedPit=null}
 if(passedCop){passedCop.z-=d;if(passedCop.z<contact-5)passedCop=null}
+let elapsedNow=roundTime-timer
+if(!cat&&catPlan.length&&elapsedNow>=catPlan[0]&&loaded&&timer>2.5){
+ catPlan.shift()
+ cat={z:-4.6,l:clamp(x,-1,1),state:'chase',t:0,dir:Math.random()<.5?-1:1}
+ catAlert()
+ toast('🐱 도둑고양이 추격 중!\n좌우로 피하거나 점프해서 따돌려!',true)
+}
+if(cat){
+ cat.t+=dt
+ if(cat.state==='chase'){
+  if(!loaded){
+   cat.state='miss';cat.dir=cat.l<0?-1:1
+  }else{
+   if(cat.z<-1.95)cat.l+=clamp(x-cat.l,-1,1)*dt*1.45
+   cat.z+=dt*(stun?2.1:1.18)
+   if(cat.z>=-1.2){
+    if(Math.abs(cat.l-x)<.65&&jumping<=recovery&&loaded){
+     loaded=false;catThefts++;pay-=catLoss;combo=0;bump=.42;catSteal()
+     cat.state='flee';cat.dir=x>0?-1:1
+     toast('🐱 도둑고양이가 음식을 훔쳐갔어요!\n음식값 배상 −20,000원',true)
+    }else{
+     cat.state='miss';cat.dir=cat.l>=x?1:-1;tone(960,.1)
+     toast('🐱 도둑고양이 따돌림 성공!')
+    }
+   }
+  }
+ }else{
+  cat.l+=cat.dir*dt*3.2
+  cat.z+=(cat.state==='flee'?-1.8:2.4)*dt
+  if(Math.abs(cat.l)>2.6||cat.z<-7||cat.z>6)cat=null
+ }
+}
 foes=foes.map((v,i)=>v+dt*speed*1.83*(.866+i*.053+.035*Math.cos(t+i)))
 rank=1+foes.filter(v=>v>travel).length
 for(let r of rows){
@@ -1776,7 +1901,7 @@ evs.forEach((ev,i)=>$('drive').addEventListener(ev,[steer,drag,release,release][
 $('pause').onclick=()=>{
  finger=null;show('pause')
  let rule=motorbike(runLevel)?'포트홀 충격 시 내구도 −20%<br>0%가 되면 '+(trial?'시승 종료':'폐차 후 아래 등급으로 교체'):'도보·자전거는 포트홀에서 잠시 감속'
- modal('잠깐 정차 중','<div class="rules">'+roundTime+'초 동안 빠르게 가속해요<br>탭·드래그로 이동 · 점프 버튼 또는 스페이스바<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>라바콘은 옆으로 피하세요<br>픽업 후 충돌 시 음식값 24,000원 변상<br>하이바 미착용 시 건당 +500원 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원</div>',[['계속 달리기',()=>{show('run');resumeBgm()},false,'big'],['그만두고 정산',()=>finish(true)]])}
+ modal('잠깐 정차 중','<div class="rules">'+roundTime+'초 동안 빠르게 가속해요<br>탭·드래그로 이동 · 점프 버튼 또는 스페이스바<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>라바콘은 옆으로 피하세요 · 픽업 후 충돌 시 −24,000원<br>🐱 뒤에서 도둑고양이 추격! 뺏기면 −20,000원<br>하이바 미착용 +500원/건 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원</div>',[['계속 달리기',()=>{show('run');resumeBgm()},false,'big'],['그만두고 정산',()=>finish(true)]])}
 $('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'×':'♪';if(quiet)pauseBgm();else if(mode==='run')resumeBgm();tone(650)}
 onkeydown=e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.repeat)return;if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key=='Escape'&&mode=='run')$('pause').click()}
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='run')$('pause').click()}
