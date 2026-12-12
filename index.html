@@ -18,8 +18,32 @@ header{top:max(2.5%,env(safe-area-inset-top));font-size:min(calc(var(--cw,1vw) *
 footer{bottom:max(4%,env(safe-area-inset-bottom))}
 .pill{border-radius:40px;display:flex;align-items:center;gap:6px;padding:7px 13px;cursor:default}
 i{display:inline-grid;place-items:center;background:#ffd239;border:2px solid #352135;color:#a85310;width:24px;height:24px;border-radius:50%;font:bold 14px Arial}
-#sound,#pause{padding:7px;width:46px;font-size:19px}
+#sound,#pause,#boardBtn{padding:7px;width:46px;font-size:19px}
 #sound{margin-left:auto}
+input{user-select:text;-webkit-user-select:text;touch-action:manipulation;font:inherit}
+.name-box{margin:10px 0 4px;text-align:left}
+.name-inline{display:flex;align-items:center;gap:8px;margin:10px 0 2px;text-align:left}
+.name-inline label{font-size:min(3.5vw,1.8vh);font-weight:800;white-space:nowrap;color:#4b3c58}
+.name-input{width:100%;padding:9px 12px;border:3px solid #211c2c;border-radius:14px;background:#fff;color:#241d3d;font-size:min(4.2vw,2.1vh);font-weight:800;outline:none;box-shadow:inset 0 2px #ece2cc}
+.name-input:focus{border-color:#ff7838;box-shadow:0 0 0 3px #ffda58}
+.name-err{color:#b73336;font-size:min(3.3vw,1.65vh);font-weight:800;min-height:1.25em;margin-top:4px;text-align:center}
+.board-banner{background:#fff2b3;border:3px solid #ff9838;border-radius:16px;padding:9px 12px;margin:6px 0 10px}
+.board-banner strong{display:block;font-size:min(4.8vw,2.45vh);color:#d9531e}
+.board-banner small{margin:2px 0 0;color:#4d3852;font-weight:800}
+.board{max-height:38vh;overflow-y:auto;touch-action:pan-y;margin:8px 0 6px;padding:0 2px;text-align:left}
+.board-row{display:flex;align-items:center;gap:9px;padding:8px 10px;margin:6px 0;border-radius:14px;background:#f4e8ce;border:2px solid #e1cda7}
+.board-row.me{background:#fff3b0;border:3px solid #ff7838;box-shadow:0 3px #cc5424}
+.board-rank{width:30px;text-align:center;font-weight:900;font-size:min(4.4vw,2.2vh);flex-shrink:0}
+.board-info{flex:1;min-width:0}
+.board-name{font-weight:850;font-size:min(3.9vw,2vh);display:flex;align-items:center;gap:5px;min-width:0}
+.board-name span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.board-tag{font-size:10px;padding:1px 6px;border-radius:99px;background:#ff7838;color:#fff;flex-shrink:0}
+.board-meta{font-size:min(3vw,1.5vh);color:#675772;font-weight:700;margin-top:1px}
+.board-pay{font-weight:900;font-size:min(3.9vw,2vh);color:#e16b20;white-space:nowrap}
+.board-pay.debit{color:#b73336}
+.board-empty{background:#f4e8ce;border-radius:14px;padding:18px 12px;margin:10px 0;color:#5a4966;line-height:1.5;font-size:min(3.6vw,1.85vh)}
+.name-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f4e8ce;border-radius:14px;padding:7px 11px;margin:0 0 8px;font-size:min(3.5vw,1.8vh)}
+#card .name-bar button{width:auto;margin:0;padding:5px 10px;font-size:min(3.2vw,1.65vh);border-radius:10px}
 #home h1{position:absolute;top:14.95%;left:50%;transform:translate(-50%,-50%);width:min(94%,calc(38.5 * var(--ch,1vh)));margin:0;pointer-events:none}
 #home h1 svg{width:100%;height:auto;display:block}
 
@@ -137,7 +161,7 @@ button,#rank,article,.summary{border-radius:18px}
  header{top:1.65%;gap:4px}
  header .pill{padding:4px 8px}
  header i{width:20px;height:20px;font-size:12px}
- #sound,#pause{width:38px;height:35px;font-size:16px;padding:3px 0}
+ #sound,#pause,#boardBtn{width:38px;height:35px;font-size:16px;padding:3px 0}
  #home h1{top:15.15%;width:min(94%,calc(35 * var(--ch,1vh)))}
  #rank{padding:5px 12px}
  #drive #raceHud{padding:5px 7px}
@@ -145,7 +169,7 @@ button,#rank,article,.summary{border-radius:18px}
  #drive #danger{padding:4px 8px}
 }
 @media(max-height:525px){
- header .pill,#sound,#pause{height:7.1dvh;padding:0 6px;font-size:3.2dvh;border-width:2px}
+ header .pill,#sound,#pause,#boardBtn{height:7.1dvh;padding:0 6px;font-size:3.2dvh;border-width:2px}
  header i{width:4.5dvh;height:4.5dvh;font-size:3dvh}
  #rank{padding:2px 9px}
  #drive #daily{padding:2px 6px}
@@ -157,7 +181,7 @@ button,#rank,article,.summary{border-radius:18px}
 </style>
 <main id="game"><div id="boot-note">게임을 준비하고 있어요<br>이 안내가 계속 보이면 파일 미리보기에서 실행이 제한된 상태일 수 있어요<br>브라우저에서 게임 페이지를 열어 주세요</div>
 <canvas id="sky"></canvas><canvas id="world"></canvas><canvas id="front"></canvas>
-<header><div class="pill"><i>₩</i><b id="money"></b></div><div class="pill" id="clock" hidden></div><button id="sound" aria-label="소리">♪</button><button id="pause" hidden>Ⅱ</button></header>
+<header><div class="pill"><i>₩</i><b id="money"></b></div><div class="pill" id="clock" hidden></div><button id="sound" aria-label="소리">♪</button><button id="boardBtn" aria-label="일급 순위표" title="일급 순위표">🏆</button><button id="pause" hidden>Ⅱ</button></header>
 <section id="home"><h1>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 245" width="620" height="245" role="img" aria-label="딸배키우기">
   <defs>
@@ -266,10 +290,22 @@ button,#rank,article,.summary{border-radius:18px}
 <script>
 if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){let q=Array.isArray(r)?r:[r,r,r,r];q=[0,1,2,3].map(i=>Math.max(0,Math.min(q[i]||0,w/2,h/2)));this.moveTo(x+q[0],y);this.lineTo(x+w-q[1],y);this.quadraticCurveTo(x+w,y,x+w,y+q[1]);this.lineTo(x+w,y+h-q[2]);this.quadraticCurveTo(x+w,y+h,x+w-q[2],y+h);this.lineTo(x+q[3],y+h);this.quadraticCurveTo(x,y+h,x,y+h-q[3]);this.lineTo(x,y+q[0]);this.quadraticCurveTo(x,y,x+q[0],y);this.closePath();return this}}
 const $=id=>document.getElementById(id),ink='#231d39',gold='#ffcf28',mint='#12e2c0',cream='#fff8e2'
-let data={cash:0,total:0,best:0,motor:0,box:0,shield:0,level:0,bestDay:0,days:0}
+let data={cash:0,total:0,best:0,motor:0,box:0,shield:0,level:0,bestDay:0,days:0,name:'',board:[]}
 try{Object.assign(data,JSON.parse(localStorage.riderV2))}catch{}
 for(let k of ['cash','total','best','motor','box','shield','level','bestDay','days'])if(!Number.isFinite(data[k])||data[k]<0)data[k]=0;
 for(let k of ['motor','box','shield'])data[k]=Math.min(4,Math.floor(data[k]));
+if(typeof data.name!=='string')data.name=''
+data.name=data.name.trim().slice(0,12)
+if(!Array.isArray(data.board))data.board=[]
+data.board=data.board.filter(r=>r&&typeof r.name==='string'&&Number.isFinite(r.pay)).map(r=>({
+ id:Number.isFinite(r.id)?r.id:0,
+ name:r.name.trim().slice(0,12)||'익명 기사',
+ pay:Math.round(r.pay),
+ count:Number.isFinite(r.count)?Math.max(0,Math.floor(r.count)):0,
+ ride:typeof r.ride==='string'?r.ride:'',
+ day:Number.isFinite(r.day)?Math.max(1,Math.floor(r.day)):1,
+ date:typeof r.date==='string'?r.date:''
+}))
 const levels=[
 ['도보',0,8,3000,'네 발로 첫 배달 출발!'],
 ['자전거',20000,9.4,3300,'좀 낡았어도 잘 굴러가요!'],
@@ -318,6 +354,8 @@ window.onhashchange=()=>{let i=earlyRides.indexOf(window.location?.hash);if(mode
 let selected=owns(chosenByURL)?chosenByURL:bestRide(),runLevel=0,hits=0,settled=false,rush=false;
 const won=n=>n.toLocaleString('ko-KR')+'원';
 const man=n=>(n/10000)+'만 원';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))
+function sortBoard(){data.board.sort((a,b)=>(b.pay-a.pay)||(b.count-a.count)||(b.id-a.id));if(data.board.length>50)data.board.length=50}
 function save(){try{localStorage.riderV2=JSON.stringify(data)}catch{}}
 let c,W,H,F,Y,scale,ratio,mode='home',t=0,dist=0,lane=0,x=0,rows=[],timer,count,pay,loaded,stun,combo,notice=0,quiet=false,ac
 function tone(f,d=.12){try{const Audio=window.AudioContext||window.webkitAudioContext;if(quiet||!Audio)return;if(!ac)ac=new Audio();ac.resume().catch(()=>{});let a=ac.createOscillator(),v=ac.createGain();a.type='triangle';a.frequency.value=f;a.connect(v);v.connect(ac.destination);v.gain.value=.14;v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);a.start();a.stop(ac.currentTime+d)}catch{}}
@@ -1245,10 +1283,59 @@ $('skyInfo').textContent=['☀ 맑음','☔ 비 +1,000원','❄ 눈 +2,000원'][
 $('progress').max=next?next.cost:Math.max(1,data.bestDay,100000);$('progress').value=Math.max(0,next?data.cash+pay:pay)
 }
 function show(m){
-mode=m;$('world').hidden=m==='home'&&!tour;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('dialog').hidden=['home','run'].includes(m);$('toast').textContent='';refresh()}
+mode=m;$('world').hidden=m==='home'&&!tour;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('boardBtn').hidden=m!='home';$('dialog').hidden=['home','run'].includes(m);$('toast').textContent='';refresh()}
 function modal(title,body,buttons){
 let el=$('card');el.innerHTML='<h2>'+title+'</h2>'+body
 for(let [title,fn,off,style] of buttons){let bt=document.createElement('button');bt.innerHTML=title;bt.onclick=fn;bt.disabled=!!off;bt.className=style||'';el.append(bt)}
+}
+function askName(onDone,heading='라이더 이름 입력',cta='배달 시작 ▶',onCancel=home){
+ if(showBike)previewRide(false)
+ show('name')
+ const submit=()=>{
+  let input=$('riderName'),err=$('nameErr'),val=input.value.trim().slice(0,12)
+  if(!val){err.textContent='이름을 입력해 주세요!';input.focus();tone(220,.08);return}
+  data.name=val;save();tone(760,.1);onDone()
+ }
+ modal(heading,'<p>일급 순위표에 표시할 이름을 입력하세요</p><div class="name-box"><input id="riderName" class="name-input" type="text" maxlength="12" placeholder="예: 전주번개, 홍길동" autocomplete="off"><div id="nameErr" class="name-err"></div></div>',[[cta,submit,false,'big'],['돌아가기',onCancel]])
+ let input=$('riderName')
+ input.value=data.name
+ input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submit()}}
+ setTimeout(()=>input.focus(),20)
+}
+function leaderboard(entry=null,fromRun=false){
+ if(showBike)previewRide(false)
+ sortBoard()
+ show(fromRun?'end':'board')
+ let body=''
+ if(fromRun&&entry){
+  let rankIdx=data.board.findIndex(r=>r.id===entry.id)
+  let rankText=rankIdx>=0?(rankIdx===0?'🎉 1위 달성!':'이번 기록 '+(rankIdx+1)+'위'):'순위권 밖 (상위 50위)'
+  body+='<div class="board-banner"><strong>'+rankText+'</strong><small>'+esc(entry.name)+' · 일급 '+won(entry.pay)+(entry.count?' · '+entry.count+'건':'')+'</small></div>'
+ }else{
+  body+='<div class="name-bar"><span>내 이름: <b>'+esc(data.name||'미등록')+'</b></span><button id="editNameBtn">'+(data.name?'변경':'입력')+'</button></div>'
+ }
+ if(!data.board.length){
+  body+='<div class="board-empty">아직 등록된 일급 기록이 없어요.<br>배달을 완료하면 일급 순위표에 올라가요!</div>'
+ }else{
+  body+='<div class="board" id="boardList">'+data.board.map((r,i)=>{
+   let isMe=entry&&r.id===entry.id
+   let medal=i<3?['🥇','🥈','🥉'][i]:String(i+1)
+   let meta=[r.ride,r.count+'건',r.day+'일차',r.date].filter(Boolean).join(' · ')
+   return '<div class="board-row'+(isMe?' me':'')+'"'+(isMe?' id="myRankRow"':'')+'><span class="board-rank">'+medal+'</span><div class="board-info"><div class="board-name"><span>'+esc(r.name)+'</span>'+(isMe?'<span class="board-tag">방금</span>':'')+'</div><div class="board-meta">'+esc(meta)+'</div></div><span class="board-pay'+(r.pay<0?' debit':'')+'">'+won(r.pay)+'</span></div>'
+  }).join('')+'</div>'
+ }
+ let buttons
+ if(fromRun){
+  let next=levels[nextPurchase()]
+  buttons=[['차고로',shop,false,next&&data.cash>=next.cost?'big':''],['다시 배달하기',start,false,next&&data.cash>=next.cost?'':'big'],['홈으로',home]]
+ }else{
+  buttons=[['홈으로',home,false,'big']]
+ }
+ modal('🏆 일급 순위표',body,buttons)
+ let editBtn=$('editNameBtn')
+ if(editBtn)editBtn.onclick=()=>askName(()=>leaderboard(null,false),'라이더 이름 변경','저장하기',()=>leaderboard(null,false))
+ let myRow=$('myRankRow')
+ if(myRow)myRow.scrollIntoView({block:'center',behavior:'instant'})
 }
 function home(){if(showBike)previewRide(false);lane=x=0;stun=jumping=bump=0;if(!owns(selected))selected=bestRide();show('home')}
 function equip(i){if(!owns(i))return;selected=i;rider();home()}
@@ -1297,6 +1384,7 @@ levels.forEach((lv,i)=>{
 })}
 function start(){
 if(showBike)previewRide(false)
+if(!trial&&!data.name){askName(()=>start());return}
 if(!trial&&!owns(selected)){selected=bestRide();rider()}
 sideSpeed=follow=drift=zoom=velocity=steering=travel=0;rank=4;finger=null;foes=[4,9,15]
 jumping=bump=pitsHit=pitsCleared=0;wrecks=[];passedPit=null;startingRide=selected;trialHealth=100;nextPit=2.6
@@ -1349,14 +1437,25 @@ pay+=prize
 if(trial){trial=false;selected=oldRide;rider();show('end');modal(wrecks.length?'PCX 폐차 · 시승 종료':'PCX 시승 종료','최종 '+rank+'위 · 배달 '+count+'건<p>시승 수입 '+won(pay)+'</p><small>시승은 보유금과 내 오토바이 내구도에 영향을 주지 않아요</small>',[['정식 배달 시작',start,false,'big'],['홈으로',home]]);return}
 let next=levels[nextPurchase()],balance=data.cash+pay
 data.cash=Math.max(0,balance);data.total+=count;data.best=Math.max(data.best,count);data.bestDay=Math.max(data.bestDay,pay);data.days++
-save();show('end');tone(800,.35)
+let now=new Date(),dateStr=(now.getMonth()+1)+'/'+now.getDate()
+let entry={id:Date.now()+Math.random(),name:data.name||'익명 기사',pay:Math.round(pay),count,ride:levels[startingRide].name,day:data.days,date:dateStr}
+data.board.push(entry);sortBoard();save();show('end');tone(800,.35)
 let line=(key,n)=>'<div><span>'+key+'</span><b>'+won(n)+'</b></div>'
 let body='<span class="badge">'+data.days+'일차 · '+levels[startingRide].name+(wrecks.length?' → '+levels[runLevel].name:'')+' · '+count+'건</span><div class="receipt">'+line('기본료 · 가방 보너스',fares)+line(rank+'위 · 레이스 보너스',prize)+line('연속 배달 · 코인',chain+tips)+line('비 할증 × '+rain,rain*1000)+line('눈 할증 × '+snow,snow*2000)+'<section style="position:static;display:block" class="debit">'+line('오배달 변상 × '+hits,-hits*loss)+'</section></div><div class="summary">오늘 순수입<strong>'+won(pay)+'</strong>보유 '+won(data.cash)+'</div>'
 if(wrecks.length)body+='<small class="low">'+wrecks.join(', ')+' 폐차 · 차고에서 재구매 가능</small>'
 if(pitsHit||pitsCleared||motorbike(runLevel))body+='<small>포트홀 점프 '+pitsCleared+'회 · 충격 '+pitsHit+'회'+(motorbike(runLevel)?' · 내구도 '+health(runLevel)+'%':'')+'</small>'
 if(balance<0)body+='<small>잔액이 부족해 보유금까지만 차감했어요</small>'
 body+='<small>'+(next?(data.cash>=next.cost?next.name+(nextPurchase()<=data.level?' 재구매 가능!':' 구매 가능!'):next.name+'까지 '+won(next.cost-data.cash)):'최고 일급 '+won(data.bestDay))+'</small>'
-modal(abandoned?'조기 퇴근':'오늘의 정산',body,[['차고로',shop,false,next&&data.cash>=next.cost?'big':''],['다시 배달하기',start,false,next&&data.cash>=next.cost?'':'big'],['홈으로',home]])}
+body+='<div class="name-inline"><label for="endName">순위표 이름</label><input id="endName" class="name-input" type="text" maxlength="12" placeholder="이름 입력" autocomplete="off"></div><div id="nameErr" class="name-err"></div>'
+const goBoard=()=>{
+ let input=$('endName'),err=$('nameErr'),val=input.value.trim().slice(0,12)
+ if(!val){err.textContent='이름을 입력해 주세요!';input.focus();tone(220,.08);return}
+ data.name=val;entry.name=val;sortBoard();save();tone(880,.12);leaderboard(entry,true)
+}
+modal(abandoned?'조기 퇴근':'오늘의 정산',body,[['🏆 일급 순위표 보기 ▶',goBoard,false,'big']])
+let endInput=$('endName')
+endInput.value=data.name
+endInput.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();goBoard()}}}
 function skyAt(elapsed){let [a,b,c,d]=weatherTimes;return elapsed<a?0:elapsed<b?firstSky:elapsed<c?0:elapsed<d?3-firstSky:0}
 function step(dt){
 timer-=dt;if(timer<=0)return finish();
@@ -1438,8 +1537,8 @@ $('pause').onclick=()=>{
  finger=null;show('pause')
  let rule=motorbike(runLevel)?'포트홀 충격 시 내구도 −20%<br>0%가 되면 '+(trial?'시승 종료':'폐차 후 아래 등급으로 교체'):'도보·자전거는 포트홀에서 잠시 감속'
  modal('잠깐 정차 중','<div class="rules">45초 동안 점점 빨라져요<br>탭·드래그로 이동 · 점프 버튼 또는 스페이스바<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>라바콘은 옆으로 피하세요<br>픽업 후 충돌 시 음식값 24,000원 변상<br>비 +1,000원 · 눈 +2,000원 / 건<br>1위 완주 시 5,000원 추가</div>',[['계속 달리기',()=>show('run'),false,'big'],['그만두고 정산',()=>finish(true)]])}
-$('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'×':'♪';tone(650)}
-onkeydown=e=>{if(e.repeat)return;if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key=='Escape'&&mode=='run')$('pause').click()}
+$('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'×':'♪';tone(650)}
+onkeydown=e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.repeat)return;if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key=='Escape'&&mode=='run')$('pause').click()}
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='run')$('pause').click()}
 let last=performance.now()
 function loop(now){let dt=Math.min(.08,(now-last)/1000);last=now;t+=dt;if(mode=='run'){if(intro>0)intro=Math.max(0,intro-dt);else step(dt)}else if(mode=='home')dist+=dt*2;draw();requestAnimationFrame(loop)}
