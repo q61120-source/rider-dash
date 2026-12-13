@@ -19,13 +19,22 @@
  --shadow-sm:0 4px 12px rgba(28,22,52,.09);
  --shadow-md:0 10px 26px rgba(28,22,52,.14);
  --shadow-lg:0 20px 50px rgba(15,12,32,.34);
- --safe-t:max(10px,var(--safe-top,env(safe-area-inset-top)));
- --safe-b:max(12px,var(--safe-bottom,env(safe-area-inset-bottom)));
+ --dock-gap:16px;
  --ctrl-h:clamp(50px,7.2vh,64px);
 }
 *{box-sizing:border-box;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#121122;color:#fff;font:700 15px/1.35 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
-main{margin:auto;height:100vh;height:100dvh;width:min(100%,76vh);width:min(100%,76dvh);position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(170deg,#a9dcff 0%,#fff2e3 46%,#ffe3c7 76%,#ffd1a8 100%);container-type:size}
+@media(pointer:coarse),(max-width:600px){:root{--dock-gap:32px}}
+main{
+ --safe-t:max(10px,var(--safe-top,0px),env(safe-area-inset-top,0px));
+ --safe-b:max(var(--dock-gap),calc(max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)) + 16px));
+ --screen-h:100vh;
+ --game-h:min(var(--screen-h),var(--visible-h,100vh));
+ margin:auto;height:var(--game-h);width:min(100%,76vh);width:min(100%,76dvh);
+ position:fixed;inset:var(--visible-top,0px) 0 auto;overflow:hidden;isolation:isolate;
+ background:linear-gradient(170deg,#a9dcff 0%,#fff2e3 46%,#ffe3c7 76%,#ffd1a8 100%);container-type:size
+}
+@supports(height:100dvh){main{--screen-h:100dvh}}
 canvas,section{position:absolute;inset:0;width:100%;height:100%}
 canvas{pointer-events:none}
 #world{z-index:0;image-rendering:auto}#front{z-index:1}#home,#drive,#toast{z-index:2}
@@ -49,9 +58,8 @@ header i{display:inline-grid;place-items:center;background:linear-gradient(135de
 #sound,#pause,#boardBtn,#branchBtn{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:17px;flex-shrink:0;background:rgba(255,255,255,.9)}
 #sound{margin-left:auto}
 
-/* Home Screen: 3-zone bulletproof flex layout (ZERO overlap on any phone!) */
+/* Home */
 #home{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(var(--safe-t) + 44px) 4% var(--safe-b)}
-#home:before{content:"";position:absolute;top:56%;left:26%;width:48%;height:4.2%;background:radial-gradient(ellipse,rgba(105,64,40,.28),transparent 72%);z-index:-1;pointer-events:none}
 #homeTop{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:3;pointer-events:none}
 #home h1{width:min(74%,280px);margin:0;pointer-events:none}
 #home h1 svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 14px rgba(72,110,175,.18))}
@@ -62,15 +70,16 @@ header i{display:inline-grid;place-items:center;background:linear-gradient(135de
 #career small{display:none}
 
 /* Middle 3D stage with side action pills */
-#homeStage{flex:1;width:100%;position:relative;min-height:90px;pointer-events:none}
+#homeStage{flex:1;width:100%;position:relative;min-height:0;pointer-events:none}
+#homeStage:before{content:"";position:absolute;bottom:2%;left:24%;width:52%;height:14%;background:radial-gradient(ellipse,rgba(105,64,40,.22),transparent 72%);pointer-events:none}
 #helmetBtn,#demo,#backRide{position:absolute;top:16%;pointer-events:auto;border-radius:999px;padding:6px 11px;font-size:min(3vw,1.48vh);font-weight:800;background:rgba(255,255,255,.9);color:var(--ink);border:1.5px solid rgba(29,27,46,.08);box-shadow:0 5px 14px rgba(32,24,56,.12)}
 #helmetBtn{left:0}
 #helmetBtn[aria-pressed=false]{background:#fff1ee;color:#c92a3e;border-color:rgba(224,49,75,.32)}
 #demo{right:0;background:linear-gradient(135deg,#fff8db,#ffebb0);color:#5c3d00;border-color:rgba(245,168,26,.35)}
 #backRide{left:0}
 
-/* Bottom Home Dock (all stacked neatly with flex gap - impossible to overlap!) */
-#homeDock{width:100%;display:flex;flex-direction:column;align-items:center;gap:7px;z-index:3}
+/* Keep the action row above browser controls even when the address bar expands. */
+#homeDock{width:100%;display:flex;flex:none;flex-direction:column;align-items:center;gap:7px;z-index:3}
 #angle{display:inline-flex;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:3px;gap:2px;box-shadow:0 3px 10px rgba(40,30,60,.08)}
 #angle button{background:transparent;color:#685b70;min-width:44px;height:26px;box-shadow:none;border:none;border-radius:999px;padding:0 11px;font-size:min(3.1vw,1.52vh);font-weight:800;backdrop-filter:none}
 #angle button[aria-pressed=true]{color:#fff;background:var(--ink);box-shadow:0 2px 8px rgba(29,27,46,.25)}
@@ -159,7 +168,7 @@ header i{display:inline-grid;place-items:center;background:linear-gradient(135de
 #drive.launch+#toast:not(:empty){top:calc(var(--safe-t) + 54px)}
 
 /* Modern Modal Dialog & Cards */
-#dialog{display:flex;align-items:center;justify-content:center;background:rgba(15,12,30,.58);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:6;padding:14px}
+#dialog{--dialog-top:max(14px,var(--safe-t));--dialog-h:calc(var(--game-h) - var(--dialog-top) - var(--safe-b));display:flex;align-items:center;justify-content:center;background:rgba(15,12,30,.58);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:6;padding:var(--dialog-top) 14px var(--safe-b)}
 article{width:100%;max-width:400px;max-height:90%;overflow-y:auto;touch-action:pan-y;text-align:center;background:#ffffff;color:var(--ink);border:1px solid rgba(255,255,255,.8);border-radius:28px;padding:22px 18px 18px;box-shadow:var(--shadow-lg);font-size:min(3.8vw,1.95vh)}
 article *{touch-action:pan-y}
 h2{margin:0 0 12px;font-size:min(5.6vw,2.75vh);font-weight:900;letter-spacing:-.5px;color:#181529}
@@ -283,7 +292,7 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
  #toast{top:calc(var(--safe-t) + 132px)}
 }
 @media(max-height:560px){
- :root{--ctrl-h:42px}
+ :root{--ctrl-h:44px}
  #home h1{width:min(56%,190px)}
  #career p{display:none}
  #dogs img{width:36px;height:36px}
@@ -291,9 +300,36 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
  #hint{font-size:11px}
 }
 
+/* The visible viewport can be shorter than the CSS media-query viewport. */
+@container (max-height:720px){
+ #game>*{--ctrl-h:clamp(44px,7cqh,50px)}
+ #home h1{width:min(66%,34cqh)}
+ #homeDock{gap:5px}
+ #dogs button{padding:4px 2px}
+ #dogs img{width:min(76%,6.5cqh);height:min(76%,6.5cqh)}
+ #homeStamina{padding:6px 10px}
+}
+@container (max-height:600px){
+ #home h1{width:min(55%,30cqh)}
+ #career p{display:none}
+ #homeDock{gap:4px}
+ #shop{padding-inline:12px}
+ #angle button{height:23px}
+}
+@container (max-height:500px){
+ #hint,#career{display:none}
+ #dogs img{width:28px;height:28px}
+ #home h1{width:26cqh}
+ #homeStamina{padding-block:4px}
+}
+@container (max-height:420px){
+ #home h1,#dogs img{display:none}
+ #dogs button{padding-block:6px}
+ #homeDock{gap:3px}
+}
 /* Garage */
-#card:has(.garage){padding:0;max-height:96%;overflow:hidden}
-.garage{display:flex;flex-direction:column;max-height:min(85dvh,710px);font-size:14px;text-align:left}
+#card:has(.garage){padding:0;border:0;max-height:100%;overflow:hidden}
+.garage{display:flex;flex-direction:column;max-height:min(var(--dialog-h),710px);font-size:14px;text-align:left}
 .garage button{margin:0;padding:9px 10px;font-size:14px;min-height:42px;border-radius:13px;backdrop-filter:none}
 .garage header,.g-line,.g-actions,.g-tabs,.g-row,.g-stats{display:flex;align-items:center;gap:8px}
 .garage header{position:static;padding:10px 15px 8px;font-size:17px;font-weight:900}
@@ -349,7 +385,7 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
 .g-shades button[aria-pressed=true]{border-color:#ff8039;background:#fff4e9}
 .g-shades small{font-size:11px;margin-top:1px}
 .g-shades i{display:block;width:90%;max-width:85px;aspect-ratio:2;margin:0 auto 4px;background-image:url('art/shades.png');background-repeat:no-repeat}
-.garage:has(.g-fit){max-height:min(90dvh,740px)}
+.garage:has(.g-fit){max-height:min(var(--dialog-h),740px)}
 .g-body:has(.g-fit){padding-block:10px;gap:9px}
 @media(max-height:720px){
  .g-fit canvas{width:34%}.g-shades i{max-width:64px}.g-shades button{padding:4px 1px}
@@ -1526,9 +1562,11 @@ if(model)studio.remove(model.g)
 model=pilot(preview,levels[preview].color,data.dog,true,data.helmet,cLv);studio.add(model.g)}
 wearShades(model,tryOn??data.shades)
 let walk=preview===0,cycle=preview>=1&&preview<=3
-let size=walk?6.81:8.12
-focus(Math.max(size,2.04/aspect),size*.218,-9)
-if(ride!==undefined)focus((walk?1.98:2.4)/Math.min(1,aspect),walk?1.55:1.96,-9)
+if(ride===undefined){
+ const half=walk?1.98:2.25
+ const size=Math.max(walk?6.81:8.12,2.04/aspect,half*H/homeStageHeight)
+ focus(size,half+size*(2*homeStageCenter/H-1),-9)
+}else focus((walk?1.98:2.4)/Math.min(1,aspect),walk?1.55:1.96,-9)
 model.g.rotation.y=ride===undefined?-viewAngle*Math.PI/2:walk?-.3:-1.08
 if(tryOn!==undefined){
  focus(1.68/Math.min(1,aspect),2.16,-9)
@@ -1992,8 +2030,22 @@ async function init(){
   try{await oneSDK.startGameAsync()}catch(e){console.warn('ONE store startGameAsync:',e)}
  }
 }
+let homeStageHeight=1,homeStageCenter=0
+function measureHomeStage(){
+ const stage=$('homeStage')
+ if($('home').hidden)return
+ const height=stage.offsetHeight
+ homeStageHeight=Math.max(1,height-8)
+ homeStageCenter=stage.offsetTop+height/2
+}
+if(window.ResizeObserver)new ResizeObserver(measureHomeStage).observe($('homeStage'))
 function resize(){
-W=$('game').clientWidth;H=$('game').clientHeight;ratio=Math.min(devicePixelRatio,1.7);$('game').style.setProperty('--cw',W/100+'px');$('game').style.setProperty('--ch',H/100+'px');Y=H*.32;F=.78*H;scale=W/H/1.316
+const game=$('game'),view=window.visualViewport
+const visible=view?.height||window.innerHeight
+if(visible>0)game.style.setProperty('--visible-h',Math.floor(visible)+'px')
+game.style.setProperty('--visible-top',Math.max(0,view?.offsetTop||0)+'px')
+W=game.clientWidth;H=game.clientHeight;ratio=Math.min(devicePixelRatio,1.7);game.style.setProperty('--cw',W/100+'px');game.style.setProperty('--ch',H/100+'px');Y=H*.32;F=.78*H;scale=W/H/1.316
+measureHomeStage()
 for(let id of ['sky','front']){let a=$(id);a.width=W*ratio;a.height=H*ratio;a.getContext('2d').setTransform(ratio,0,0,ratio,0,0)}
 if(gl){gl.setPixelRatio(ratio);gl.setSize(W,H,false);cam.aspect=W/H;cam.fov=360/Math.PI*Math.atan(H/2/F);cam.setViewOffset(W,H,0,H/2-Y,W,H)}
 if(mode==='shop')document.querySelector('.g-list')?.onscroll?.()
@@ -2013,7 +2065,7 @@ for(let j=0;j<2;j++)for(let i=0;i<18;i++){let x=i*11-Math.floor((t*(j+1)*2)%33),
 r(0,-6,150,7,'#474764');r(0,-5,150,2,'#ffdaa0');r(0,0,150,160,'#56546d');r(0,1,150,1,'#373954')
 for(let i=0;i<6;i++)r(i*34-Math.floor(t*50%34),12,18,2,'#ffe4b7')
 let f=$('front').getContext('2d');f.clearRect(0,0,W,H);f.imageSmoothingEnabled=false
-let u=Math.min(W*.64/52,H*.29/50);f.drawImage(art.bike,Math.round(W/2-26*u),Math.round(H*.775-50*u+Math.sin(t*10)*u*.22),52*u,50*u)
+let u=Math.min(W*.64/52,H*.29/50,homeStageHeight/50);f.drawImage(art.bike,Math.round(W/2-26*u),Math.round(homeStageCenter-25*u+Math.sin(t*10)*u*.22),52*u,50*u)
 }
 function draw(){
 if(mode==='home'){if(tour){$('world').hidden=false;for(let k of ['sky','front'])$(k).getContext('2d').clearRect(0,0,W,H);tour()}else lobby();return}
@@ -2513,7 +2565,7 @@ function leaderboard(entry=null,fromRun=false,remoteRows=null,source=null,scope=
   else drawBoard(localBoardRows(boardScope),'local',false)
  })
 }
-function home(){if(showBike)previewRide(false);lane=x=0;stun=jumping=bump=0;cats=[];bananas=[];bananaCd=0;bird=null;braking=false;hellMode=null;clearPoop(false);if($('bananaBtn'))$('bananaBtn').hidden=true;if(!owns(selected))selected=bestRide();show('home')}
+function home(){if(showBike)previewRide(false);lane=x=0;stun=jumping=bump=0;cats=[];bananas=[];bananaCd=0;bird=null;braking=false;hellMode=null;clearPoop(false);if($('bananaBtn'))$('bananaBtn').hidden=true;if(!owns(selected))selected=bestRide();show('home');measureHomeStage()}
 function equip(i){if(!owns(i))return;selected=i;rider();home()}
 function purchase(i){
  let lv=levels[i]
@@ -3398,6 +3450,15 @@ for(let i=0;i<4;i++)$('dog'+i).onclick=()=>{chooseDog(i);tone(540+80*i)}
 chooseDog(data.dog,false)
 syncBranchOwner()
 window.addEventListener('online',syncBranchOwner)
-onresize=resize;if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);resize();home();$('boot-note').hidden=true;init();requestAnimationFrame(loop)
+let resizeFrame=0
+function scheduleResize(){
+ if(resizeFrame)return
+ resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;resize()})
+}
+window.addEventListener('resize',scheduleResize)
+window.addEventListener('pageshow',scheduleResize)
+window.visualViewport?.addEventListener('resize',scheduleResize)
+window.visualViewport?.addEventListener('scroll',scheduleResize)
+resize();home();$('boot-note').hidden=true;init();requestAnimationFrame(loop)
 </script></html>
 
