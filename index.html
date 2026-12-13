@@ -348,6 +348,14 @@ data.durability=levels.map((_,i)=>{
 function owns(i){return Number.isInteger(i)&&i>=0&&i<=data.level&&(!motorbike(i)||data.durability[i]>0)}
 function bestRide(i=data.level){while(i>0&&!owns(i))i--;return i}
 function nextPurchase(){return owns(data.level)?data.level+1:data.level}
+function repairCost(i){
+ if(!motorbike(i)||i>data.level)return 0
+ let hp=data.durability[i]
+ if(hp>=100)return 0
+ let rate=hp===0?.15:.05*(100-hp)/100
+ return Math.max(10000,Math.round(levels[i].cost*rate/1000)*1000)
+}
+function damagedCount(){return levels.filter((_,i)=>motorbike(i)&&i<=data.level&&data.durability[i]<100).length}
 function health(i){return trial?trialHealth:data.durability[i]}
 function healthCaption(i){
  if(!motorbike(i))return ''
@@ -1482,14 +1490,14 @@ else{c.fillStyle='#ffffffe0';c.fillRect(xx,y,4*f,4*f)}
 }}
 }
 function refresh(){
-let running=mode==='run'||mode==='pause',lv=levels[selected],next=levels[nextPurchase()]
+let running=mode==='run'||mode==='pause',lv=levels[selected],nextIdx=nextPurchase(),next=levels[nextIdx],nextWreck=next&&nextIdx<=data.level,nextCost=next?(nextWreck?repairCost(nextIdx):next.cost):0
 $('money').textContent=Math.max(0,data.cash+(running&&!trial?pay:0)).toLocaleString('ko-KR')
 if(!running){
 let hb=$('helmetBtn');hb.textContent=data.helmet?'🪖 하이바 ON':'💨 하이바 OFF';hb.setAttribute('aria-pressed',String(data.helmet))
 $('rank').textContent=showBike?'PCX · 무료 시승':'Lv.'+(selected+1)+' '+lv.name+(motorbike(selected)?' · 내구도 '+health(selected)+'%':' · 탈것 보기')
-$('career').innerHTML='<strong>'+(next?data.cash>=next.cost?next.name+' 구매 가능':next.name+'까지 '+won(next.cost-data.cash):'최고 일급 '+won(data.bestDay))+'</strong><p>“'+lv.quote+'”</p><small>기본 '+won(lv.fee)+' / 건 · 누적 '+data.total+'건</small>'
-$('hint').textContent=next&&data.cash>=next.cost?'차고에서 '+next.name+' 구매 가능!':'배달 한 건에 '+won(lv.fee+data.box*800+(data.helmet?0:riskBonus))+'부터 · '+roundTime+'초 도전!'
-if(!next&&levels.every((_,i)=>owns(i)))$('hint').textContent='모든 탈것 수집 완료 · 최고 일급에 도전!'
+$('career').innerHTML='<strong>'+(next?data.cash>=nextCost?next.name+(nextWreck?' 수리 가능':' 구매 가능'):next.name+(nextWreck?' 수리까지 ':'까지 ')+won(nextCost-data.cash):'최고 일급 '+won(data.bestDay))+'</strong><p>“'+lv.quote+'”</p><small>기본 '+won(lv.fee)+' / 건 · 누적 '+data.total+'건</small>'
+$('hint').textContent=motorbike(selected)&&health(selected)<=40?'⚠ 내구도 '+health(selected)+'%! 차고 정비소에서 미리 수리하세요!':next&&data.cash>=nextCost?'차고에서 '+next.name+(nextWreck?' 수리 가능!':' 구매 가능!'):'배달 한 건에 '+won(lv.fee+data.box*800+(data.helmet?0:riskBonus))+'부터 · '+roundTime+'초 도전!'
+if(!next&&levels.every((_,i)=>owns(i))&&!(motorbike(selected)&&health(selected)<=40))$('hint').textContent='모든 탈것 수집 완료 · 최고 일급에 도전!'
 return}
 $('raceHud').innerHTML='<b>'+rank+'</b> / 4'+(trial?' 시승':'')+'<br><strong>'+Math.round(velocity*([.8,1.65,2.15,3.4,3.8,4,4.2,4.4,4.6,4.8][runLevel]))+'</strong> km/h<small>Lv.'+(runLevel+1)+' '+levels[runLevel].name+' · '+(wearHelmet?'🪖':'💨+500')+'</small>'+(motorbike(runLevel)?healthCaption(runLevel):'')
 jumpUI()
@@ -1498,7 +1506,7 @@ $('task').textContent=(loaded?'🟢 배달':'🟡 픽업')+' '+(['왼쪽','중�
 $('clock').textContent=Math.max(0,Math.ceil(timer))+'초'
 $('income').innerHTML='일급 <b>'+won(pay)+'</b>'
 $('skyInfo').textContent=['☀ 맑음','☔ 비 +1,000원','❄ 눈 +2,000원'][weather]+' · 건당 '+won(lv.fee+data.box*800+weather*1000+(wearHelmet?0:riskBonus))+'부터'
-$('progress').max=next?next.cost:Math.max(1,data.bestDay,100000);$('progress').value=Math.max(0,next?data.cash+pay:pay)
+$('progress').max=next?nextCost:Math.max(1,data.bestDay,100000);$('progress').value=Math.max(0,next?data.cash+pay:pay)
 }
 function show(m){
 mode=m;if(m==='pause')pauseBgm();else if(m!=='run'){stopBgm();if($('copFlash'))$('copFlash').className=''}$('world').hidden=m==='home'&&!tour;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('boardBtn').hidden=m!='home';$('dialog').hidden=['home','run'].includes(m);$('toast').textContent='';refresh()}
@@ -1601,8 +1609,9 @@ function leaderboard(entry=null,fromRun=false,remoteRows=null,source=null,scope=
   }
   let buttons
   if(fromRun){
-   let next=levels[nextPurchase()]
-   buttons=[['차고로',shop,false,next&&data.cash>=next.cost?'big':''],['다시 배달하기',start,false,next&&data.cash>=next.cost?'':'big'],['홈으로',home]]
+   let nextIdx=nextPurchase(),next=levels[nextIdx],nextCost=next?(nextIdx<=data.level?repairCost(nextIdx):next.cost):0
+   let canShop=(next&&data.cash>=nextCost)||(motorbike(selected)&&health(selected)<100&&data.cash>=repairCost(selected))
+   buttons=[['차고로',shop,false,canShop?'big':''],['다시 배달하기',start,false,canShop?'':'big'],['홈으로',home]]
   }else{
    buttons=[['홈으로',home,false,'big']]
   }
@@ -1640,23 +1649,57 @@ function purchase(i){
  save();equip(i);tone(1060);show('upgrade')
  modal(replace?'재구매 완료':'레벨 업!','<span class="badge">Lv.'+(i+1)+' '+lv.name+'</span><p>'+lv.quote+'</p>'+(motorbike(i)?'<small>내구도 100% · 포트홀 5회 충격 시 폐차</small>':'')+'남은 돈 '+won(data.cash),[['배달 시작',start,false,'big'],['홈으로',home]])
 }
+function repairBike(i,after=shop){
+ let lv=levels[i],cost=repairCost(i)
+ if(!lv||!cost||data.cash<cost)return
+ let wasWreck=data.durability[i]===0
+ data.cash-=cost;data.durability[i]=100
+ if(wasWreck&&i>selected)selected=i
+ save();rider();tone(1040,.14);setTimeout(()=>tone(1320,.14),120)
+ show('upgrade')
+ modal(wasWreck?'🔧 폐차 수리 완료!':'🔧 정비 완료!','<span class="badge">Lv.'+(i+1)+' '+lv.name+'</span><div class="summary">내구도 100% 복구!<strong>−'+won(cost)+'</strong>남은 돈 '+won(data.cash)+'</div>',[['배달 시작',start,false,'big'],['차고로',after],['홈으로',home]])
+}
+function repairShop(){
+ show('shop')
+ let list=levels.map((lv,i)=>({lv,i,hp:data.durability[i],cost:repairCost(i)})).filter(x=>motorbike(x.i)&&x.i<=data.level&&x.hp<100)
+ if(!list.length){
+  modal('🔧 오토바이 정비소','<p>모든 오토바이의 내구도가 100%예요!</p><small>포트홀 충격으로 내구도가 줄거나 폐차되면 여기서 수리할 수 있어요</small>',[['차고로',shop,false,'big'],['홈으로',home]])
+  return
+ }
+ let body='보유 '+won(data.cash)+'<small>폐차 전 미리 수리하면 훨씬 저렴해요! (폐차 복구 시 차량가 15%)</small><div class="ladder" id="repairs"></div>'
+ modal('🔧 오토바이 정비소',body,[['차고로',shop,false,'big'],['홈으로',home]])
+ list.forEach(({lv,i,hp,cost})=>{
+  let bt=document.createElement('button')
+  bt.disabled=data.cash<cost
+  if(hp===0)bt.className='low'
+  bt.innerHTML='Lv.'+(i+1)+' '+lv.name+' · '+(hp===0?'폐차 수리 ':'내구도 '+hp+'% → 100% · ')+won(cost)+'<small>'+(data.cash<cost?won(cost-data.cash)+' 더 필요':'눌러서 즉시 내구도 100% 복구')+'</small>'
+  bt.onclick=()=>repairBike(i,repairShop)
+  $('repairs').append(bt)
+ })
+}
 function replaceRide(i){
- let lv=levels[i]
+ let lv=levels[i],cost=repairCost(i)
  if(i>data.level||owns(i))return
  show('shop')
- modal(lv.name+' 재구매','<div class="summary">내구도 100%<strong>'+won(lv.cost)+'</strong>보유 '+won(data.cash)+'</div>',[['새로 구매하기',()=>purchase(i),data.cash<lv.cost,'big'],['목록으로',ladder]])
+ modal('🔧 '+lv.name+' 폐차 수리','<div class="summary">내구도 100% 복구 (차량가 15%)<strong>'+won(cost)+'</strong>보유 '+won(data.cash)+'</div><small>새로 사지 않고 수리해서 다시 탈 수 있어요!</small>',[['🔧 수리해서 복구하기',()=>repairBike(i,ladder),data.cash<cost,'big'],['목록으로',ladder]])
 }
 function shop(){
 home();show('shop')
-let i=nextPurchase(),n=levels[i],lv=levels[selected]
-let body='<span class="badge">Lv.'+(selected+1)+' '+lv.name+'</span><br>보유 '+won(data.cash)+(motorbike(selected)?'<small>내구도 '+health(selected)+'% · 0%가 되면 폐차돼요</small>':'')
+let i=nextPurchase(),n=levels[i],lv=levels[selected],isWreck=n&&i<=data.level
+let body='<span class="badge">Lv.'+(selected+1)+' '+lv.name+'</span><br>보유 '+won(data.cash)+(motorbike(selected)?'<small>내구도 '+health(selected)+'% · 0%가 되면 폐차 (정비소에서 수리 가능)</small>':'')
 let actions=[]
+if(motorbike(selected)&&health(selected)<100){
+ let rc=repairCost(selected)
+ actions.push(['🔧 '+lv.name+' 수리 ('+health(selected)+'%→100% · '+won(rc)+')',()=>repairBike(selected,shop),data.cash<rc,health(selected)<=40&&data.cash>=rc?'big':''])
+}
 if(n){
-let gap=Math.max(0,n.cost-data.cash)
-body+='<div class="summary">Lv.'+(i+1)+' · '+n.name+(i<=data.level?' 재구매':'')+'<strong>'+won(n.cost)+'</strong><small>기본 '+won(n.fee)+' / 건 · 속도 +'+Math.round((n.speed/levels[bestRide(i-1)].speed-1)*100)+'%</small><div class="road"><div style="width:'+Math.min(100,100*data.cash/n.cost)+'%"></div></div>'+(gap?won(gap)+' 더 모으기':'구매 가능')+'</div>'
-actions.push([n.name+(i<=data.level?' 다시 구매하기':' 구매하기'),()=>purchase(i),gap>0,'big'])
+let targetCost=isWreck?repairCost(i):n.cost,gap=Math.max(0,targetCost-data.cash)
+body+='<div class="summary">Lv.'+(i+1)+' · '+n.name+(isWreck?' 폐차 수리 (15%)':'')+'<strong>'+won(targetCost)+'</strong><small>기본 '+won(n.fee)+' / 건 · 속도 +'+Math.round((n.speed/levels[bestRide(i-1)].speed-1)*100)+'%</small><div class="road"><div style="width:'+Math.min(100,100*data.cash/targetCost)+'%"></div></div>'+(gap?won(gap)+' 더 모으기':isWreck?'수리 가능':'구매 가능')+'</div>'
+actions.push([isWreck?'🔧 '+n.name+' 폐차 수리하기':n.name+' 구매하기',()=>isWreck?repairBike(i,shop):purchase(i),gap>0,'big'])
 }else if(levels.every((_,id)=>owns(id)))body+='<p>탈것 10종 수집 완료!</p>'
-else body+='<p>탈것 목록에서 폐차된 오토바이를 다시 구매할 수 있어요.</p>'
+else body+='<p>정비소나 탈것 목록에서 폐차된 오토바이를 수리할 수 있어요.</p>'
+let dmg=damagedCount()
+if(data.level>=3)actions.push(['🔧 오토바이 정비소'+(dmg?' (수리 '+dmg+'대)':''),repairShop])
 modal('내 차고',body,[...actions,['보유 탈것 · 전체 목록',ladder],['장비 강화',gear],['홈으로',home]])}
 function gear(){
 show('gear')
@@ -1665,11 +1708,11 @@ let l=data[k],cost=[50000,120000,250000,500000][l]||0
 return [n+' Lv.'+l+'　'+(l==4?'MAX':won(cost))+'<small>'+d+'</small>',()=>{if(data.cash<cost||l>=4)return;data.cash-=cost;data[k]++;tone(990);save();rider();gear()},l>=4||data.cash<cost]})
 modal('장비 강화','보유 '+won(data.cash)+'<small>모든 탈것에 적용돼요</small>',[...opts,['차고로',shop,false,'big']])}
 function ladder(){
-if(showBike)previewRide(false);show('ladder');modal('탈것  '+levels.filter((_,i)=>owns(i)).length+' / '+levels.length,'<small>탈것을 눌러 바꿔 타거나 다시 구매하세요</small><div class="ladder" id="levels"></div>',[['차고로',shop,false,'big'],['홈으로',home]])
+if(showBike)previewRide(false);show('ladder');modal('탈것  '+levels.filter((_,i)=>owns(i)).length+' / '+levels.length,'<small>탈것을 눌러 바꿔 타거나 폐차된 오토바이를 수리하세요</small><div class="ladder" id="levels"></div>',[['🔧 정비소',repairShop,data.level<3],['차고로',shop,false,'big'],['홈으로',home]])
 levels.forEach((lv,i)=>{
  let bt=document.createElement('button'),lost=i<=data.level&&!owns(i)
  bt.disabled=i>data.level
- let status=bt.disabled?man(lv.cost):lost?'폐차 · 재구매 '+man(lv.cost):i===selected?'선택 중':'보유'
+ let status=bt.disabled?man(lv.cost):lost?'폐차 · 수리 '+won(repairCost(i)):i===selected?'선택 중':'보유'
  bt.innerHTML='Lv.'+(i+1)+' '+lv.name+' · '+status+'<small>건당 '+won(lv.fee)+' · '+(motorbike(i)&&owns(i)?'내구도 '+health(i)+'%':lv.quote)+'</small>'
  if(lost)bt.className='low'
  bt.onclick=()=>lost?replaceRide(i):equip(i);$('levels').append(bt)
@@ -1754,17 +1797,17 @@ if(settled)return;settled=true
 let prize=abandoned?0:[0,5000,3000,1000,0][rank]
 pay+=prize
 if(trial){trial=false;selected=oldRide;rider();show('end');modal(wrecks.length?'PCX 폐차 · 시승 종료':'PCX 시승 종료','최종 '+rank+'위 · 배달 '+count+'건<p>시승 수입 '+won(pay)+'</p><small>시승은 보유금과 내 오토바이 내구도에 영향을 주지 않아요</small>',[['정식 배달 시작',start,false,'big'],['홈으로',home]]);return}
-let next=levels[nextPurchase()],balance=data.cash+pay
+let nextIdx=nextPurchase(),next=levels[nextIdx],nextWreck=next&&nextIdx<=data.level,nextCost=next?(nextWreck?repairCost(nextIdx):next.cost):0,balance=data.cash+pay
 data.cash=Math.max(0,balance);data.total+=count;data.best=Math.max(data.best,count);data.bestDay=Math.max(data.bestDay,pay);data.days++
 let now=new Date(),dateStr=(now.getMonth()+1)+'/'+now.getDate(),playDate=todayKST()
 let entry={id:Date.now()+Math.random(),name:data.name||'익명 기사',pay:Math.round(pay),count,ride:levels[startingRide].name,day:data.days,date:dateStr,play_date:playDate}
 data.board.push(entry);sortBoard();save();show('end');tone(800,.35)
 let line=(key,n)=>'<div><span>'+key+'</span><b>'+won(n)+'</b></div>'
 let body='<span class="badge">'+data.days+'일차 · '+levels[startingRide].name+(wrecks.length?' → '+levels[runLevel].name:'')+' · '+(wearHelmet?'🪖 하이바':'💨 노하이바')+' · '+count+'건</span><div class="receipt">'+line('기본료 · 가방 보너스',fares)+line(rank+'위 · 레이스 보너스',prize)+line('연속 배달 · 코인',chain+tips)+(!wearHelmet?line('위험수당 (미착용 × '+count+')',dangerBonus):'')+line('비 할증 × '+rain,rain*1000)+line('눈 할증 × '+snow,snow*2000)+'<section style="position:static;display:block" class="debit">'+line('오배달 변상 × '+hits,-hits*loss)+(catThefts?line('도둑고양이 음식 배상 × '+catThefts,-catThefts*catLoss):'')+(!wearHelmet||policeFines?line('경찰견 범칙금 × '+policeFines,-policeFines*fine):'')+'</section></div><div class="summary">오늘 순수입<strong>'+won(pay)+'</strong>보유 '+won(data.cash)+'</div>'
-if(wrecks.length)body+='<small class="low">'+wrecks.join(', ')+' 폐차 · 차고에서 재구매 가능</small>'
+if(wrecks.length)body+='<small class="low">'+wrecks.join(', ')+' 폐차 · 차고 정비소에서 수리 가능!</small>'
 if(pitsHit||pitsCleared||motorbike(runLevel))body+='<small>포트홀 점프 '+pitsCleared+'회 · 충격 '+pitsHit+'회'+(motorbike(runLevel)?' · 내구도 '+health(runLevel)+'%':'')+'</small>'
 if(balance<0)body+='<small>잔액이 부족해 보유금까지만 차감했어요</small>'
-body+='<small>'+(next?(data.cash>=next.cost?next.name+(nextPurchase()<=data.level?' 재구매 가능!':' 구매 가능!'):next.name+'까지 '+won(next.cost-data.cash)):'최고 일급 '+won(data.bestDay))+'</small>'
+body+='<small>'+(next?(data.cash>=nextCost?next.name+(nextWreck?' 수리 가능!':' 구매 가능!'):next.name+(nextWreck?' 수리까지 ':'까지 ')+won(nextCost-data.cash)):'최고 일급 '+won(data.bestDay))+'</small>'
 body+='<div class="name-inline"><label for="endName">순위표 이름</label><input id="endName" class="name-input" type="text" maxlength="12" placeholder="이름 입력" autocomplete="off"></div><div id="nameErr" class="name-err"></div>'
 let submitting=false
 const goBoard=async()=>{
