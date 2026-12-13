@@ -655,8 +655,8 @@ world.fog=new T.FogExp2(0xffe7cf,.0104)
 let hemiLight=new T.HemisphereLight(0xfff6f0,0xdfcbff,1.92);world.add(hemiLight)
 let fillLight=new T.DirectionalLight(0xffecd8,.39);world.add(fillLight)
 let sun=new T.DirectionalLight(0xffe8db,2.36);sun.position.set(-45,65,20);world.add(sun)
-let points=[[0,0,0],[0,0,-65],[35,2,-113],[111,4,-116],[150,2,-70],[126,0,-9],[163,1,43],[142,3,115],[70,2,121],[33,0,69],[-11,0,43]].map(([x,y,z])=>new V(x,0,z))
-let path=new T.CatmullRomCurve3(points,true);path.arcLengthDivisions=1400
+let points=[[0,0,0],[0,0,-68],[-42,0,-120],[-22,0,-182],[38,0,-210],[102,0,-180],[146,0,-220],[212,0,-192],[242,0,-124],[192,0,-76],[238,0,-16],[210,0,52],[244,0,122],[196,0,184],[126,0,166],[90,0,214],[22,0,186],[-42,0,148],[-18,0,88],[-58,0,46]].map(([x,y,z])=>new V(x,0,z))
+let path=new T.CatmullRomCurve3(points,true);path.arcLengthDivisions=2800
 let len=path.getLength(),loc=d=>((d/len)%1+1)%1
 function frame(d){
 let o=path.getPointAt(loc(d)),v=path.getTangentAt(loc(d)),r=new V(-v.z,0,v.x).normalize()
@@ -701,9 +701,9 @@ gl_FragColor=vec4(base,1.);
 #include <colorspace_fragment>
 }`})
 let vertices=[],indices=[],uv=[]
-for(let i=0;i<=900;i++){
-let f=frame(len*i/900)
-for(let side of [-1,1]){vertices.push(...f.at(side*6.14).toArray());uv.push(side*6.14,len*i/900)}
+for(let i=0;i<=1800;i++){
+let f=frame(len*i/1800)
+for(let side of [-1,1]){vertices.push(...f.at(side*6.14).toArray());uv.push(side*6.14,len*i/1800)}
 let j=i*2;if(i)indices.push(j-2,j-1,j,j,j-1,j+1)}
 let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(indices)
 road.side=T.DoubleSide;let asphalt=new T.Mesh(geo,road);world.add(asphalt)
@@ -740,9 +740,9 @@ c.fillStyle=rand()<.15?'#fff4bece':'rgba(25,38,86,'+rand()*.33+')';c.fillRect(x,
 c.fillStyle=i%2?'#fffcea90':'#22234499';c.fillRect(x,y,32,i%3?4:9);c.fillRect(x,y,2,32)}
 c.fillStyle='#ffffff22';c.beginPath();c.moveTo(0,70);c.lineTo(w,350);c.lineTo(w,450);c.lineTo(0,165);c.fill()})
 mats['glass'+i]=new T.MeshLambertMaterial({map,emissiveMap:map,emissive:0xffffff,emissiveIntensity:.32})}
-let floor=new T.Mesh(new T.PlaneGeometry(600,600),new T.MeshBasicMaterial({color:0x696995}));floor.rotation.x=-Math.PI/2;floor.position.y=-.25;world.add(floor)
+let floor=new T.Mesh(new T.PlaneGeometry(1200,1200),new T.MeshBasicMaterial({color:0x696995}));floor.rotation.x=-Math.PI/2;floor.position.set(95,-.25,0);world.add(floor)
 turnAt=d=>frame(d).r.dot(frame(d+9).v)
-let lanes=360,stepLen=len/lanes
+let lanes=720,stepLen=len/lanes
 let lowBall=new T.SphereGeometry(.5,12,8)
 let route=Array.from({length:lanes},(_,i)=>frame(i*stepLen))
 function decorate(i){
@@ -756,7 +756,7 @@ obj(cube,i%4<2?'#fc4368':'#fff4e4',X(5.94),.36,.45,.74,K)
 obj(cube,navy,X(5.95),.8,.48,.21,K)
 obj(cube,i%8<4?'ice':'snow',X(5.69),.78,.05,.076,K)
 obj(cube,'#aca1ba',X(9.8),.03,7.4,.36,K*1.14)
-if(i%9===0&&Math.abs(turn)>.105&&Math.sign(turn)===-side){
+if(i%7===0&&Math.abs(turn)>.085&&Math.sign(turn)===-side){
 obj(tube,navy,X(6.42),1.45,.13,2.9,.13)
 obj(panel,'turn'+Math.sign(turn),X(6.37),2.15,3.64,1.4,1,0,face*.56)}
 if(i%12===4){
@@ -812,9 +812,9 @@ obj(cube,'#1fa6da',k*9.15,8.41,9.02,.41,3.26)
 for(let j=-2;j<=2;j++)obj(cube,'#464a75',k*9.15+j*1.69,9.54,1.33,1.21,3.24)}}
 }
 for(let i=0;i<lanes;i++)decorate(i)
-for(let i=0;i<90;i++){
-let a=i*.06981,h=18+rand()*52
-put(null,cube,'glass'+i%7,68+Math.cos(a)*181,h/2,Math.sin(a)*188,14,h,14)}
+for(let i=0;i<110;i++){
+let a=i*(Math.PI*2/110),h=18+rand()*52
+put(null,cube,'glass'+i%7,95+Math.cos(a)*300,h/2,Math.sin(a)*315,15,h,15)}
 let staticSets=[]
 for(let {shape,mat,arr} of batch.values()){
 let mesh=new T.InstancedMesh(shape,mat,arr.length);mesh.frustumCulled=false
@@ -1385,13 +1385,16 @@ let catSignIcon=canvasMap(256,112,c=>{
 let catSign=new T.Sprite(new T.SpriteMaterial({map:catSignIcon,transparent:true,depthWrite:false,fog:false}))
 catSign.position.set(0,3.65,0);catSign.scale.set(2.9,1.28,1);thiefCat.add(catSign)
 const minimap=$('course'),brush=minimap.getContext('2d')
+let mMinX=1e9,mMaxX=-1e9,mMinZ=1e9,mMaxZ=-1e9
+route.forEach(({o})=>{if(o.x<mMinX)mMinX=o.x;if(o.x>mMaxX)mMaxX=o.x;if(o.z<mMinZ)mMinZ=o.z;if(o.z>mMaxZ)mMaxZ=o.z})
+const mScale=192/Math.max(mMaxX-mMinX,mMaxZ-mMinZ),mCx=(mMinX+mMaxX)/2,mCz=(mMinZ+mMaxZ)/2
 function drawMap(d){
 let c=brush;c.clearRect(0,0,240,240)
-c.save();c.translate(51,118);c.scale(.916,.916)
-c.beginPath();route.forEach(({o},i)=>{if(i%3===0)c.lineTo(o.x,o.z)});c.closePath();c.lineJoin='round'
-for(let [w,k] of [[23,'#201434bb'],[14,'#fff8eb']]){c.strokeStyle=k;c.lineWidth=w;c.stroke()}
-function marker(at,r,col){let o=frame(at).o;c.beginPath();c.arc(o.x,o.z,r,0,7);c.fillStyle=col;c.fill();c.strokeStyle='#37243d';c.lineWidth=3;c.stroke()}
-foes.forEach(a=>marker(a+4,7,'#00e4ff'));marker(d,12,'#ff3265');c.restore()}
+c.save();c.translate(120-mCx*mScale,120-mCz*mScale);c.scale(mScale,mScale)
+c.beginPath();route.forEach(({o},i)=>{if(i%4===0)c.lineTo(o.x,o.z)});c.closePath();c.lineJoin='round'
+for(let [w,k] of [[16/mScale,'#201434bb'],[9.5/mScale,'#fff8eb']]){c.strokeStyle=k;c.lineWidth=w;c.stroke()}
+function marker(at,r,col){let o=frame(at).o;c.beginPath();c.arc(o.x,o.z,r/mScale,0,7);c.fillStyle=col;c.fill();c.strokeStyle='#37243d';c.lineWidth=3/mScale;c.stroke()}
+foes.forEach(a=>marker(a+4,5.5,'#00e4ff'));marker(d,8.5,'#ff3265');c.restore()}
 
 
 
@@ -1980,6 +1983,10 @@ let corner=turnAt(travel+4),inside=Math.abs(corner)>.135&&x*Math.sign(corner)>.5
 drift+=((!stun&&runLevel>0&&inside?1:0)-drift)*(1-Math.exp(-dt*6))
 let speed=cruise()
 velocity=stun?0:speed*(bump>0?.55:1)*(Math.abs(x)>1.31?.7:1)
+if(!stun&&Math.abs(corner)>.09){
+ let gForce=-Math.sign(corner)*(Math.abs(corner)-.09)*Math.min(velocity,36)*.055
+ lane=clamp(lane+gForce*dt,-1.42,1.42)
+}
 
 
 
