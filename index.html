@@ -2164,7 +2164,9 @@ function askName(onDone,heading='라이더 이름 입력',cta='배달 시작 ▶
   if(data.cash<cost){err.textContent='보유금이 부족해요.';return}
   submitted=true
   data.cash-=cost
-  data.name=val;save();tone(760,.1);onDone()
+  data.name=val;save()
+  if(data.ownedBranchId)syncBranchOwner()
+  tone(760,.1);onDone()
  }
  modal(previous?'닉네임 변경':heading,info+'<div class="name-box"><input id="riderName" class="name-input" type="text" maxlength="12" placeholder="닉네임 입력 (최대 12자)" autocomplete="off"><div id="nameErr" class="name-err" role="alert"></div></div>',[[previous?man(cost)+' 내고 변경하기':cta,submit,gap>0,'big'],['돌아가기',onCancel]])
  let input=$('riderName')
@@ -2197,6 +2199,24 @@ async function apiRpc(fn,params={}){
   if(!res.ok)return {ok:false,error:parsed?.message||parsed?.details||'HTTP '+res.status,code:parsed?.code||''}
   return {ok:true,data:parsed}
  }catch(e){return {ok:false,error:String(e?.message||'네트워크 오류')}}
+}
+// branchOwner is the last server-confirmed nickname. Keep the paid local name
+// across offline sessions and retry without running the paid rename flow again.
+let ownerSync=null
+function syncBranchOwner(){
+ if(ownerSync)return ownerSync
+ const id=data.ownedBranchId,token=data.branchToken
+ if(!id||!token||!data.name||data.branchOwner===data.name)return Promise.resolve()
+ ownerSync=(async()=>{
+  while(data.ownedBranchId===id&&data.branchToken===token){
+   const name=data.name
+   const result=await apiRpc('sync_branch_owner_name',{p_branch_id:id,p_owner_token:token,p_owner_name:name})
+   if(data.ownedBranchId!==id||data.branchToken!==token)return
+   if(result.ok&&result.data===name){data.branchOwner=name;save()}
+   if(data.name===name)return
+  }
+ })().finally(()=>{ownerSync=null})
+ return ownerSync
 }
 function foundBranch(returnTo=branchHub){
  if(!data.name){askName(()=>foundBranch(returnTo),'지사장 이름 입력','다음 ▶',()=>returnTo());return}
@@ -2353,10 +2373,21 @@ function branchHub(flashMsg='',returnTo=home){
  Promise.all([
   apiRpc('list_branches',{}),
   data.ownedBranchId&&data.branchToken?apiRpc('get_my_branch',{p_branch_id:data.ownedBranchId,p_owner_token:data.branchToken}):Promise.resolve(null)
- ]).then(([listRes,myRes])=>{
+ ]).then(async ([listRes,myRes])=>{
   if(reqId!==branchReqId||mode!=='branch')return
   let list=listRes.ok&&Array.isArray(listRes.data)?listRes.data:[]
   let myBranch=myRes&&myRes.ok&&Array.isArray(myRes.data)?myRes.data[0]||null:null
+  if(myBranch&&data.name&&myBranch.owner_name!==data.name){
+   data.branchOwner=myBranch.owner_name
+   await syncBranchOwner()
+   if(reqId!==branchReqId||mode!=='branch')return
+   myBranch.owner_name=data.branchOwner
+   if(data.branchOwner!==data.name)flashMsg='지사장 닉네임 반영 대기 중 · 다음에 다시 시도해요.'
+  }
+  if(myBranch){
+   const mine=list.find(b=>b.id===data.ownedBranchId)
+   if(mine)mine.owner_name=myBranch.owner_name
+  }
   if(data.branchId&&list.length){
    let found=list.find(b=>b.id===data.branchId)
    if(found){data.branchName=found.name;data.branchOwner=found.owner_name;save()}
@@ -3365,6 +3396,8 @@ let last=performance.now()
 function loop(now){let dt=Math.min(.08,(now-last)/1000);last=now;t+=dt;if(mode=='run'){if(intro>0)intro=Math.max(0,intro-dt);else step(dt)}else if(mode=='home')dist+=dt*2;draw();requestAnimationFrame(loop)}
 for(let i=0;i<4;i++)$('dog'+i).onclick=()=>{chooseDog(i);tone(540+80*i)}
 chooseDog(data.dog,false)
+syncBranchOwner()
+window.addEventListener('online',syncBranchOwner)
 onresize=resize;if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);resize();home();$('boot-note').hidden=true;init();requestAnimationFrame(loop)
 </script></html>
 
