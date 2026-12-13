@@ -2,6 +2,7 @@
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>딸배키우기</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://h5sdk.onestore.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin media="print" onload="this.media='all'">
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -14,8 +15,8 @@ section{display:flex;flex-direction:column;align-items:center;justify-content:ce
 button,.pill{font:inherit;color:#201b37;border:3px solid #201b37;border-radius:16px;background:#fffaf1;padding:10px 15px;box-shadow:0 4px #201b37;cursor:pointer}
 button:active{transform:translateY(3px);box-shadow:0 1px #201b37}
 header,footer{position:absolute;display:flex;justify-content:space-between;gap:8px;align-items:center;left:5%;right:5%;z-index:3}
-header{top:max(2.5%,env(safe-area-inset-top));font-size:min(calc(var(--cw,1vw) * 4),calc(var(--ch,1vh) * 2.4))}
-footer{bottom:max(4%,env(safe-area-inset-bottom))}
+header{top:max(2.5%,var(--safe-top,env(safe-area-inset-top)));font-size:min(calc(var(--cw,1vw) * 4),calc(var(--ch,1vh) * 2.4))}
+footer{bottom:max(4%,var(--safe-bottom,env(safe-area-inset-bottom)))}
 .pill{border-radius:40px;display:flex;align-items:center;gap:6px;padding:7px 13px;cursor:default}
 i{display:inline-grid;place-items:center;background:#ffd239;border:2px solid #352135;color:#a85310;width:24px;height:24px;border-radius:50%;font:bold 14px Arial}
 #sound,#pause,#boardBtn{padding:7px;width:46px;font-size:19px}
@@ -468,11 +469,12 @@ const man=n=>(n/10000).toLocaleString('ko-KR')+'만 원';
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))
 function sortBoard(){data.board.sort((a,b)=>(b.pay-a.pay)||(b.count-a.count)||(b.id-a.id));if(data.board.length>50)data.board.length=50}
 function save(){try{localStorage.riderV2=JSON.stringify(data)}catch{}}
-let c,W,H,F,Y,scale,ratio,mode='home',t=0,dist=0,lane=0,x=0,rows=[],timer,count,pay,loaded,stun,combo,notice=0,quiet=false,ac
-function tone(f,d=.12){try{const Audio=window.AudioContext||window.webkitAudioContext;if(quiet||!Audio)return;if(!ac)ac=new Audio();ac.resume().catch(()=>{});let a=ac.createOscillator(),v=ac.createGain();a.type='triangle';a.frequency.value=f;a.connect(v);v.connect(ac.destination);v.gain.value=.28;v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);a.start();a.stop(ac.currentTime+d)}catch{}}
+let c,W,H,F,Y,scale,ratio,mode='home',t=0,dist=0,lane=0,x=0,rows=[],timer,count,pay,loaded,stun,combo,notice=0,quiet=false,ringerMuted=false,ac
+const isMuted=()=>quiet||ringerMuted
+function tone(f,d=.12){try{const Audio=window.AudioContext||window.webkitAudioContext;if(isMuted()||!Audio)return;if(!ac)ac=new Audio();ac.resume().catch(()=>{});let a=ac.createOscillator(),v=ac.createGain();a.type='triangle';a.frequency.value=f;a.connect(v);v.connect(ac.destination);v.gain.value=.28;v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);a.start();a.stop(ac.currentTime+d)}catch{}}
 function siren(urgent=false){
  try{
-  const Audio=window.AudioContext||window.webkitAudioContext;if(quiet||!Audio)return
+  const Audio=window.AudioContext||window.webkitAudioContext;if(isMuted()||!Audio)return
   if(!ac)ac=new Audio();ac.resume().catch(()=>{})
   let now=ac.currentTime,cycles=urgent?3:2,step=urgent?.24:.34
   let o=ac.createOscillator(),g=ac.createGain()
@@ -491,7 +493,7 @@ function siren(urgent=false){
 }
 function catAlert(){
  try{
-  const Audio=window.AudioContext||window.webkitAudioContext;if(quiet||!Audio)return
+  const Audio=window.AudioContext||window.webkitAudioContext;if(isMuted()||!Audio)return
   if(!ac)ac=new Audio();ac.resume().catch(()=>{})
   let now=ac.currentTime
   for(let i=0;i<3;i++){
@@ -518,10 +520,10 @@ function startBgm(){
  let pool=bgmTracks.map((_,i)=>i).filter(i=>i!==lastBgm)
  let idx=pool[Math.floor(Math.random()*pool.length)]
  lastBgm=idx
- try{bgm.pause();bgm.src=bgmTracks[idx];bgm.currentTime=0;if(!quiet)bgm.play().catch(()=>{})}catch{}
+ try{bgm.pause();bgm.src=bgmTracks[idx];bgm.currentTime=0;if(!isMuted())bgm.play().catch(()=>{})}catch{}
 }
 function pauseBgm(){try{bgm.pause()}catch{}}
-function resumeBgm(){try{if(!quiet&&bgm.src)bgm.play().catch(()=>{})}catch{}}
+function resumeBgm(){try{if(!isMuted()&&bgm.src)bgm.play().catch(()=>{})}catch{}}
 function stopBgm(){try{bgm.pause();bgm.currentTime=0}catch{}}
 function box(x,y,w,h,color,r=0,b=0){c.beginPath();c.roundRect(x,y,w,h,r);paint(color,b)}
 function paint(color,b){c.fillStyle=color;c.fill();if(b){c.strokeStyle=ink;c.lineWidth=b;c.stroke()}}
@@ -1590,16 +1592,72 @@ gl.render(world,camera)
 }
 
 let gl,scene,cam,pool=[],used,tex={},T
-async function init(){
-for(let url of ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js','https://unpkg.com/three@0.160.0/build/three.module.min.js']){
-try{T=await import(url);break}catch{}
+let oneSDK=null,oneInfo=null,oneReady=false
+function applySafeArea(sa){
+ if(!sa)return
+ let g=$('game')
+ if(Number.isFinite(sa.top)&&sa.top>0)g.style.setProperty('--safe-top',sa.top+'px')
+ if(Number.isFinite(sa.bottom)&&sa.bottom>0)g.style.setProperty('--safe-bottom',sa.bottom+'px')
 }
-if(!T)return
-try{
-scene=new T.Scene();cam=new T.PerspectiveCamera(60,1,.1,130)
-for(let k in art){tex[k]=new T.CanvasTexture(art[k]);tex[k].magFilter=tex[k].minFilter=T.NearestFilter;tex[k].generateMipmaps=false;tex[k].colorSpace=T.SRGBColorSpace}
-gl=new T.WebGLRenderer({canvas:$('world'),alpha:true,antialias:true});resize();tour=circuit()
-}catch(e){console.warn(e);gl=null;$('world').style.display='none'}}
+function applyRingerSilent(silent){
+ ringerMuted=!!silent
+ $('sound').textContent=isMuted()?'×':'♪'
+ if(ringerMuted){pauseBgm();if(ac&&ac.state==='running')ac.suspend().catch(()=>{})}
+}
+async function initOneStore(){
+ try{
+  const mod=await import('https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js')
+  if(!mod||typeof mod.createSDK!=='function')return
+  oneSDK=mod.createSDK()
+  oneSDK.on('pause',()=>{
+   pauseBgm()
+   if(ac&&ac.state==='running')ac.suspend().catch(()=>{})
+   if(mode==='run')$('pause').click()
+  })
+  oneSDK.on('resume',ev=>{
+   if(ev&&typeof ev.ringerSilent==='boolean')applyRingerSilent(ev.ringerSilent)
+   if(!isMuted()&&ac&&ac.state==='suspended')ac.resume().catch(()=>{})
+   if(mode==='run'&&!isMuted())resumeBgm()
+  })
+  oneSDK.onClose(()=>{
+   save();stopBgm()
+   if(ac&&ac.state==='running')ac.suspend().catch(()=>{})
+   try{oneSDK.quit()}catch{}
+  })
+  oneSDK.onBackPressed(()=>{
+   if(mode==='run'){$('pause').click();return true}
+   if(mode==='pause'){show('run');resumeBgm();return true}
+   if(['shop','gear','ladder','board','helmet','name','upgrade'].includes(mode)){home();return true}
+   save();return false
+  })
+  const info=await oneSDK.initializeAsync()
+  if(info&&!info.err){
+   oneInfo=info;oneReady=true
+   applySafeArea(info.safeArea)
+   if(info.ringerSilent===true)applyRingerSilent(true)
+   oneSDK.setLoadingProgress(25)
+  }
+ }catch(e){console.warn('ONE store SDK fallback:',e)}
+}
+async function init(){
+ const sdkBoot=initOneStore()
+ for(let url of ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js','https://unpkg.com/three@0.160.0/build/three.module.min.js']){
+  try{T=await import(url);break}catch{}
+ }
+ if(oneSDK&&oneReady)oneSDK.setLoadingProgress(75)
+ if(T){
+  try{
+   scene=new T.Scene();cam=new T.PerspectiveCamera(60,1,.1,130)
+   for(let k in art){tex[k]=new T.CanvasTexture(art[k]);tex[k].magFilter=tex[k].minFilter=T.NearestFilter;tex[k].generateMipmaps=false;tex[k].colorSpace=T.SRGBColorSpace}
+   gl=new T.WebGLRenderer({canvas:$('world'),alpha:true,antialias:true});resize();tour=circuit()
+  }catch(e){console.warn(e);gl=null;$('world').style.display='none'}
+ }
+ await sdkBoot
+ if(oneSDK&&oneReady){
+  oneSDK.setLoadingProgress(100)
+  try{await oneSDK.startGameAsync()}catch(e){console.warn('ONE store startGameAsync:',e)}
+ }
+}
 function resize(){
 W=$('game').clientWidth;H=$('game').clientHeight;ratio=Math.min(devicePixelRatio,1.7);$('game').style.setProperty('--cw',W/100+'px');$('game').style.setProperty('--ch',H/100+'px');Y=H*.32;F=.78*H;scale=W/H/1.316
 for(let id of ['sky','front']){let a=$(id);a.width=W*ratio;a.height=H*ratio;a.getContext('2d').setTransform(ratio,0,0,ratio,0,0)}
@@ -2405,7 +2463,7 @@ $('pause').onclick=()=>{
  finger=null;show('pause')
  let rule=runLevel===0?'포트홀 충격 시 하루 체력 −10%<br>하루 체력 0% 또는 수익 0원 이하 시 즉시 종료!':'포트홀 충격 시 내구도 −'+damage+'% · 체력 −5%<br>체력·내구도 0% 또는 수익 0원 이하 시 즉시 종료!'
  modal('잠깐 정차 중','<div class="rules">아침·점심·오후·저녁 각 30초(2분) 근무!<br>⚡ 하루 체력은 주행 중 서서히 줄어들고, 상점 에너지드링크로 채울 수 있어요 (주행 중 E키/버튼 사용)<br>체력이 남으면 🌙 야간배달 +30초 연장 (+1,500원/건)<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>라바콘은 옆으로 피하세요 · 픽업 후 충돌 시 −24,000원<br>🐱 도둑고양이 습격! 냥펀치 막기·간식 던지기 성공 +1,500원 / 실패 −20,000원<br>하이바 미착용 +500원/건 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원<br>정산 시 배달 수수료 건당 −500원 차감<br><span class="low">🚨 중간에 나가면 불성실딸배 경고 + 오늘 일급 전액 몰수!</span></div>',[['계속 달리기',()=>{show('run');resumeBgm()},false,'big'],['근무 포기하고 나가기 (일급 0원)',()=>finish(true),false,'low']])}
-$('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'×':'♪';if(quiet)pauseBgm();else if(mode==='run')resumeBgm();tone(650)}
+$('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{if(isMuted()){quiet=false;ringerMuted=false}else quiet=true;$('sound').textContent=isMuted()?'×':'♪';if(isMuted())pauseBgm();else if(mode==='run')resumeBgm();tone(650)}
 onkeydown=e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.repeat)return;if(e.key=='Escape'&&mode=='run'){$('pause').click();return}if(mode==='run'&&catGame){if(!catGame.done){if(catGame.type==='punch'){if(e.key==='ArrowLeft'||e.code==='KeyA'){e.preventDefault();hitCatPunch(0)}else if(e.key==='ArrowUp'||e.code==='Space'||e.code==='KeyW'){e.preventDefault();hitCatPunch(1)}else if(e.key==='ArrowRight'||e.code==='KeyD'){e.preventDefault();hitCatPunch(2)}}else{let idx=['Digit1','Digit2','Digit3','Digit4'].indexOf(e.code);if(idx>=0){e.preventDefault();pickCatBait(idx)}}}return}if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.code==='KeyE'&&mode==='run'){e.preventDefault();useDrink()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1)}
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='run')$('pause').click()}
 let last=performance.now()
