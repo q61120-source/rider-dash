@@ -46,7 +46,7 @@ header{position:absolute;left:4%;right:4%;top:var(--safe-t);display:flex;align-i
 header i{display:inline-grid;place-items:center;background:linear-gradient(135deg,#ffe055,#ffae19);color:#7a3e00;width:24px;height:24px;border-radius:50%;font:900 13px/1 Arial;box-shadow:inset 0 -2px rgba(176,94,0,.22)}
 #clock{background:linear-gradient(135deg,#ffe259,#ffb830);color:#2d1f06;padding:6px 12px;font-variant-numeric:tabular-nums;border-color:rgba(255,255,255,.55)}
 #clock.night{background:linear-gradient(135deg,#1d2856,#2e3b7a);color:#ffe985;border-color:rgba(255,226,112,.45)}
-#sound,#pause,#boardBtn{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:17px;flex-shrink:0;background:rgba(255,255,255,.9)}
+#sound,#pause,#boardBtn,#branchBtn{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:17px;flex-shrink:0;background:rgba(255,255,255,.9)}
 #sound{margin-left:auto}
 
 /* Home Screen: 3-zone bulletproof flex layout (ZERO overlap on any phone!) */
@@ -251,6 +251,19 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
 .board-pay{font-weight:900;font-size:min(3.7vw,1.85vh);color:#e65822;white-space:nowrap;font-variant-numeric:tabular-nums}
 .board-pay.debit{color:#e0314b}
 .board-empty{background:#f5f6fa;border-radius:16px;padding:20px 14px;margin:8px 0;color:var(--muted);line-height:1.5;font-size:min(3.4vw,1.7vh)}
+.branch-card{background:linear-gradient(135deg,#1f2347,#2d356b);color:#fff;border-radius:18px;padding:12px 14px;margin:6px 0 10px;text-align:left;box-shadow:0 8px 18px rgba(31,35,71,.22)}
+.branch-card.solo{background:#f5f6fa;color:var(--ink);box-shadow:none;border:1.5px solid rgba(29,27,46,.07)}
+.branch-card strong{display:block;font-size:min(4.2vw,2.1vh);font-weight:900;margin-bottom:2px}
+.branch-card small{color:#c9d6ff;margin:3px 0 0;font-size:min(3vw,1.5vh)}
+.branch-card.solo small{color:var(--muted)}
+.branch-vault{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.16);font-size:min(3.3vw,1.65vh)}
+.branch-vault b{color:#ffe45c;font-size:min(4.2vw,2.1vh);font-variant-numeric:tabular-nums}
+.branch-row{display:flex;align-items:center;gap:8px;padding:9px 11px;margin:5px 0;border-radius:14px;background:#f7f8fb;border:1px solid rgba(29,27,46,.05);text-align:left}
+.branch-row.mine{background:#eefaf5;border:1.5px solid #12cfa0}
+.branch-row .br-info{flex:1;min-width:0}
+.branch-row .br-name{font-weight:850;font-size:min(3.7vw,1.85vh);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.branch-row .br-meta{font-size:min(2.85vw,1.42vh);color:var(--muted);font-weight:650;margin-top:2px}
+#card .branch-row button{width:auto;margin:0;padding:7px 12px;font-size:min(3.15vw,1.58vh);border-radius:12px;flex-shrink:0}
 
 /* Banana Peel Throw Button */
 #bananaBtn{position:absolute;left:50%;bottom:calc(var(--safe-b) + var(--ctrl-h) + 52px);transform:translateX(-50%);z-index:4;min-width:52%;padding:12px 18px;border-radius:20px;background:linear-gradient(135deg,#ffe84d,#ffbe1a);color:#2d1a04;border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 24px rgba(255,180,20,.45),0 0 0 3px rgba(255,232,77,.35);font-size:min(4.2vw,2.1vh);font-weight:950;text-align:center;white-space:nowrap;animation:bananaPop .65s ease-in-out infinite}
@@ -269,7 +282,7 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
  #dogs button{padding:4px 2px}
  #dogs img{width:min(76%,44px);height:min(76%,44px)}
  #homeStamina{padding:6px 10px}
- #sound,#pause,#boardBtn{width:34px;height:34px;font-size:15px}
+ #sound,#pause,#boardBtn,#branchBtn{width:34px;height:34px;font-size:15px}
  #daily{padding:6px 10px;gap:3px}
  #toast{top:calc(var(--safe-t) + 132px)}
 }
@@ -284,7 +297,7 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
 </style>
 <main id="game"><div id="boot-note">게임을 준비하고 있어요<br>이 안내가 계속 보이면 파일 미리보기에서 실행이 제한된 상태일 수 있어요<br>브라우저에서 게임 페이지를 열어 주세요</div>
 <canvas id="sky"></canvas><canvas id="world"></canvas><canvas id="front"></canvas>
-<header><div class="pill"><i>₩</i><b id="money"></b></div><div class="pill" id="clock" hidden></div><button id="sound" aria-label="소리">♪</button><button id="boardBtn" aria-label="일급 순위표" title="일급 순위표">🏆</button><button id="pause" hidden>Ⅱ</button></header>
+<header><div class="pill"><i>₩</i><b id="money"></b></div><div class="pill" id="clock" hidden></div><button id="sound" aria-label="소리">♪</button><button id="branchBtn" aria-label="배달 지사" title="배달 지사">🏢</button><button id="boardBtn" aria-label="일급 순위표" title="일급 순위표">🏆</button><button id="pause" hidden>Ⅱ</button></header>
 <section id="home"><div id="homeTop"><h1>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 245" width="620" height="245" role="img" aria-label="딸배키우기">
   <defs>
@@ -393,13 +406,18 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
 <script>
 if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){let q=Array.isArray(r)?r:[r,r,r,r];q=[0,1,2,3].map(i=>Math.max(0,Math.min(q[i]||0,w/2,h/2)));this.moveTo(x+q[0],y);this.lineTo(x+w-q[1],y);this.quadraticCurveTo(x+w,y,x+w,y+q[1]);this.lineTo(x+w,y+h-q[2]);this.quadraticCurveTo(x+w,y+h,x+w-q[2],y+h);this.lineTo(x+q[3],y+h);this.quadraticCurveTo(x,y+h,x,y+h-q[3]);this.lineTo(x,y+q[0]);this.quadraticCurveTo(x,y,x+q[0],y);this.closePath();return this}}
 const $=id=>document.getElementById(id),ink='#231d39',gold='#ffcf28',mint='#12e2c0',cream='#fff8e2'
-let data={cash:0,total:0,best:0,motor:0,box:0,shield:0,cargo:0,level:0,bestDay:0,days:0,name:'',board:[],helmet:true,stamina:100,drinks:0}
+let data={cash:0,total:0,best:0,motor:0,box:0,shield:0,cargo:0,level:0,bestDay:0,days:0,name:'',board:[],helmet:true,stamina:100,drinks:0,branchId:null,branchName:'',branchOwner:'',ownedBranchId:null,branchToken:''}
 try{Object.assign(data,JSON.parse(localStorage.riderV2))}catch{}
 for(let k of ['cash','total','best','motor','box','shield','cargo','level','bestDay','days'])if(!Number.isFinite(data[k])||data[k]<0)data[k]=0;
 for(let k of ['motor','box','shield','cargo'])data[k]=Math.min(4,Math.floor(data[k]));
 data.helmet=data.helmet!==false
 data.stamina=Number.isFinite(data.stamina)?Math.max(0,Math.min(100,Math.round(data.stamina))):100
 data.drinks=Number.isFinite(data.drinks)?Math.max(0,Math.min(5,Math.floor(data.drinks))):0
+data.branchId=Number.isInteger(data.branchId)&&data.branchId>0?data.branchId:null
+data.ownedBranchId=Number.isInteger(data.ownedBranchId)&&data.ownedBranchId>0?data.ownedBranchId:null
+if(typeof data.branchName!=='string')data.branchName=''
+if(typeof data.branchOwner!=='string')data.branchOwner=''
+if(typeof data.branchToken!=='string')data.branchToken=''
 if(typeof data.name!=='string')data.name=''
 data.name=data.name.trim().slice(0,12)
 if(!Array.isArray(data.board))data.board=[]
@@ -476,7 +494,8 @@ function staminaBarHtml(v,drinks=data.drinks){
  return '<div class="stamina-card"><div class="stamina-card-top"><span>⚡ 하루 체력</span><b>'+pct+'%</b></div><div class="stamina-card-track"><em class="stamina-card-fill" style="width:'+pct+'%;background:'+staminaColor(pct)+'"></em></div><small>휴대용 에너지드링크 '+drinks+' / 5개 · 체력 0% 시 즉시 운행 종료</small></div>'
 }
 let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[],wearHelmet=data.helmet,dangerBonus=0,policeFines=0,signalFines=0,copPlan=[],copBurst=0,catThefts=0,catPlan=[],cat=null,bananas=[],bananaCd=0,signalPlan=[],birdPlan=[],bird=null,poop=0,poopDirty=0,poopWiping=false,poopPrev=null,lastWipeSfx=0,braking=false,nightShift=false,nightCount=0,lastStage=-1
-const loss=24000,fine=20000,signalFine=40000,riskBonus=500,catLoss=20000,nightBonus=1500,platformFee=500,signalWait=1.7
+const loss=24000,fine=20000,signalFine=40000,riskBonus=500,catLoss=20000,nightBonus=1500,platformFee=500,branchCost=20000000,branchDiscount=200,branchShare=300,signalWait=1.7
+const unitFee=()=>data.branchId?platformFee-branchDiscount:platformFee
 let showBike=false,intro=0
 const puppies=['바둑이','시바견','블랙탄','실버푸들']
 if(!Number.isInteger(data.dog)||!puppies[data.dog])data.dog=1
@@ -1929,7 +1948,7 @@ hs.className=stPct<=25?'low':''
 hs.innerHTML='<span class="st-lbl">⚡ 하루 체력</span><span class="st-track"><em class="st-fill" style="width:'+stPct+'%;background:'+staminaColor(stPct)+'"></em></span><span class="st-val">'+stPct+'%</span><span class="st-cta">'+(data.drinks?'🥤'+data.drinks+' · ':'')+'충전 ▸</span>'
 $('rank').textContent=showBike?'PCX · 무료 시승':'Lv.'+(selected+1)+' '+lv.name+(motorbike(selected)?' · 내구도 '+health(selected)+'%':' · 탈것 보기')
 $('career').innerHTML='<strong>'+(next?data.cash>=nextCost?next.name+(nextWreck?' 수리 가능':' 구매 가능'):next.name+(nextWreck?' 수리까지 ':'까지 ')+won(nextCost-data.cash):'최고 일급 '+won(data.bestDay))+'</strong><p>“'+lv.quote+'”</p><small>기본 '+won(lv.fee)+' / 건 · '+(motorbike(selected)?'배달통 '+maxCarry(selected)+'개 적재':'단건배달 전용')+' · 누적 '+data.total+'건</small>'
-$('hint').textContent=stPct<=25?'🥵 하루 체력 '+stPct+'%! 상점에서 에너지드링크로 채우세요!':motorbike(selected)&&health(selected)<=40?'⚠ 내구도 '+health(selected)+'%! 상점 정비소에서 미리 수리하세요!':next&&data.cash>=nextCost?'상점에서 '+next.name+(nextWreck?' 수리 가능!':' 구매 가능!'):'배달 한 건에 '+won(lv.fee+data.box*800+(data.helmet?0:riskBonus))+'부터 · 2분 근무 + 야간 30초!'
+$('hint').textContent=stPct<=25?'🥵 하루 체력 '+stPct+'%! 상점에서 에너지드링크로 채우세요!':motorbike(selected)&&health(selected)<=40?'⚠ 내구도 '+health(selected)+'%! 상점 정비소에서 미리 수리하세요!':next&&data.cash>=nextCost?'상점에서 '+next.name+(nextWreck?' 수리 가능!':' 구매 가능!'):data.branchId?'🏢 '+data.branchName+' 소속 · 수수료 200원 할인(건당 300원)!':'배달 한 건에 '+won(lv.fee+data.box*800+(data.helmet?0:riskBonus))+'부터 · 2분 근무 + 야간 30초!'
 if(!next&&levels.every((_,i)=>owns(i))&&stPct>25&&!(motorbike(selected)&&health(selected)<=40))$('hint').textContent='모든 탈것 수집 완료 · 야간배달 & 최고 일급 도전!'
 return}
 $('raceHud').innerHTML='<b>'+rank+'</b> / 4'+(trial?' 시승':'')+'<br><strong>'+Math.round(velocity*([.8,1.5,1.85,2.15,3.2,3.45,3.8,3.95,4.08,4.22,4.4,4.55,4.7,4.9,5.1,5.3][runLevel]))+'</strong> km/h<small>Lv.'+(runLevel+1)+' '+levels[runLevel].name+' · '+(wearHelmet?'🪖':'💨+500')+'</small>'+healthCaption(runLevel)
@@ -1951,7 +1970,7 @@ $('skyInfo').textContent=dayNames[dayStage()]+' · '+['맑음','☔비 +1천','�
 $('progress').max=next?nextCost:Math.max(1,data.bestDay,100000);$('progress').value=Math.max(0,next?data.cash+pay:pay)
 }
 function show(m){
-mode=m;if(m==='pause')pauseBgm();else if(m!=='run'){stopBgm();if($('copFlash'))$('copFlash').className=''}$('world').hidden=m==='home'&&!tour;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('boardBtn').hidden=m!='home';$('dialog').hidden=['home','run'].includes(m);if($('poopWrap'))$('poopWrap').hidden=m!=='run'||poop<=0;if($('brakeBtn'))$('brakeBtn').hidden=m!=='run'||!rows.some(r=>r.type==='signal'&&!r.done&&!r.green);if($('bananaBtn'))$('bananaBtn').hidden=m!=='run'||!(cat&&cat.state==='chase');if(m!=='run')braking=false;$('toast').textContent='';refresh()}
+mode=m;if(m==='pause')pauseBgm();else if(m!=='run'){stopBgm();if($('copFlash'))$('copFlash').className=''}$('world').hidden=m==='home'&&!tour;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('boardBtn').hidden=$('branchBtn').hidden=m!='home';$('dialog').hidden=['home','run'].includes(m);if($('poopWrap'))$('poopWrap').hidden=m!=='run'||poop<=0;if($('brakeBtn'))$('brakeBtn').hidden=m!=='run'||!rows.some(r=>r.type==='signal'&&!r.done&&!r.green);if($('bananaBtn'))$('bananaBtn').hidden=m!=='run'||!(cat&&cat.state==='chase');if(m!=='run')braking=false;$('toast').textContent='';refresh()}
 function modal(title,body,buttons){
 let el=$('card');el.innerHTML='<h2>'+title+'</h2>'+body
 for(let [title,fn,off,style] of buttons){let bt=document.createElement('button');bt.innerHTML=title;bt.onclick=fn;bt.disabled=!!off;bt.className=style||'';el.append(bt)}
@@ -1971,8 +1990,151 @@ function askName(onDone,heading='라이더 이름 입력',cta='배달 시작 ▶
  setTimeout(()=>input.focus(),20)
 }
 const SB_URL='https://gwguunzviqhkklnrsgfo.supabase.co/rest/v1/leaderboard'
+const SB_RPC='https://gwguunzviqhkklnrsgfo.supabase.co/rest/v1/rpc/'
 const SB_KEY='sb_publishable_qUhj5c25CSZkNHXkW7D1rw_cf3ONlgN'
-let boardScope='today',boardReqId=0
+let boardScope='today',boardReqId=0,branchReqId=0
+function genToken(){
+ try{if(crypto&&crypto.randomUUID)return crypto.randomUUID().replace(/-/g,'')}catch{}
+ return 'br'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)
+}
+async function apiRpc(fn,params={}){
+ try{
+  let ctrl=typeof AbortController!=='undefined'?new AbortController():null
+  let tmr=ctrl?setTimeout(()=>ctrl.abort(),6000):null
+  let res=await fetch(SB_RPC+fn,{
+   method:'POST',
+   headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},
+   body:JSON.stringify(params),
+   signal:ctrl?ctrl.signal:undefined
+  })
+  if(tmr)clearTimeout(tmr)
+  let txt=await res.text()
+  let parsed=null;try{parsed=txt?JSON.parse(txt):null}catch{}
+  if(!res.ok)return {ok:false,error:parsed?.message||parsed?.details||'HTTP '+res.status,code:parsed?.code||''}
+  return {ok:true,data:parsed}
+ }catch(e){return {ok:false,error:String(e?.message||'네트워크 오류')}}
+}
+function foundBranch(returnTo=branchHub){
+ if(!data.name){askName(()=>foundBranch(returnTo),'지사장 이름 입력','다음 ▶',()=>returnTo());return}
+ show('branch')
+ let gap=Math.max(0,branchCost-data.cash)
+ let body='<div class="summary">배달 지사 설립 비용<strong>'+won(branchCost)+'</strong>보유 '+won(data.cash)+(gap?' ('+won(gap)+' 부족)':' · 설립 가능!')+'</div><p>지사를 설립하면 지사에 가입한 유저들이 배달할 때마다<br>수수료 500원 중 <b>300원</b>을 지사장이 수익으로 받고,<br>소속 라이더는 <b>200원 할인</b>(건당 300원) 혜택을 받아요!</p><div class="name-box"><input id="branchNameInput" class="name-input" type="text" maxlength="14" placeholder="지사명 입력 (2~14자 · 예: 전주번개지사)" autocomplete="off"><div id="branchErr" class="name-err"></div></div>'
+ let busy=false
+ const submit=async()=>{
+  if(busy)return
+  if(data.cash<branchCost){$('branchErr').textContent=won(branchCost-data.cash)+'이 더 필요해요!';tone(220,.08);return}
+  let input=$('branchNameInput'),err=$('branchErr'),val=input.value.trim().slice(0,14)
+  if(val.length<2){err.textContent='지사명은 2글자 이상 입력해 주세요!';input.focus();tone(220,.08);return}
+  busy=true;err.textContent=''
+  let btn=$('card').querySelector('button.big')
+  if(btn){btn.disabled=true;btn.textContent='지사 설립 중...'}
+  let tok=genToken()
+  let res=await apiRpc('create_branch',{p_name:val,p_owner_name:data.name,p_owner_token:tok})
+  let row=res.ok&&Array.isArray(res.data)?res.data[0]:res.data
+  if(!res.ok||!row||!row.id){
+   busy=false
+   if(btn){btn.disabled=false;btn.textContent='🏢 2,000만 원으로 지사 설립'}
+   err.textContent=res.code==='23505'?'이미 사용 중인 지사명이에요! 다른 이름을 입력하세요.':'설립 실패: '+(res.error||'잠시 후 다시 시도해 주세요')
+   tone(220,.1);return
+  }
+  let oldId=data.branchId
+  if(oldId&&oldId!==row.id)apiRpc('set_branch_membership',{p_old_branch_id:oldId,p_new_branch_id:null})
+  data.cash-=branchCost
+  data.ownedBranchId=row.id;data.branchId=row.id;data.branchName=row.name;data.branchOwner=row.owner_name;data.branchToken=tok
+  save();tone(880,.1);setTimeout(()=>tone(1180,.12),100);setTimeout(()=>tone(1480,.18),210)
+  branchHub('🎉 '+row.name+' 설립 완료! 이제 지사장님이 되셨어요!',returnTo===shop?shop:home)
+ }
+ modal('🏢 배달 지사 설립',body,[['🏢 2,000만 원으로 지사 설립',submit,gap>0,'big'],['돌아가기',()=>branchHub('',returnTo===shop?shop:home)]])
+ let inp=$('branchNameInput')
+ inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submit()}}
+ setTimeout(()=>inp.focus(),20)
+}
+function branchHub(flashMsg='',returnTo=home){
+ if(showBike)previewRide(false)
+ show('branch')
+ let reqId=++branchReqId
+ const drawHub=(list,myBranch,loading)=>{
+  if(reqId!==branchReqId||mode!=='branch')return
+  let body=(flashMsg?'<div class="drink-flash">'+flashMsg+'</div>':'')
+  if(myBranch){
+   data.branchName=myBranch.name;data.branchOwner=myBranch.owner_name;save()
+   let un=Number(myBranch.unclaimed_revenue)||0,tot=Number(myBranch.total_revenue)||0
+   body+='<div class="branch-card"><strong>👑 내 지사 · '+esc(myBranch.name)+'</strong><small>지사장 '+esc(myBranch.owner_name)+' · 소속 '+myBranch.member_count+'명 · 누적 배달 '+Number(myBranch.total_deliveries||0).toLocaleString('ko-KR')+'건 · 총 수익 '+won(tot)+'</small><div class="branch-vault"><span>💰 미정산 수수료 수익 (건당 +300원)</span><b>'+won(un)+'</b></div></div>'
+  }else if(data.branchId){
+   body+='<div class="branch-card"><strong>🏢 소속 지사 · '+esc(data.branchName||'가입 지사')+'</strong><small>지사장 '+esc(data.branchOwner||'')+' · 배달 수수료 500원 → 300원 (−200원 할인 적용 중!)</small></div>'
+  }else{
+   body+='<div class="branch-card solo"><strong>🛵 현재 무소속 라이더 (수수료 500원/건)</strong><small>아래 지사에 가입하면 건당 수수료 200원 할인(300원/건)!</small></div>'
+  }
+  body+='<div class="board-source">🏢 전체 배달 지사 목록 (가입 시 수수료 −200원 · 지사장 +300원)</div>'
+  if(loading){
+   body+='<div class="board-empty">지사 목록 불러오는 중...</div>'
+  }else if(!list||!list.length){
+   body+='<div class="board-empty">아직 설립된 지사가 없어요.<br>2,000만 원을 모아 첫 번째 지사장이 되어보세요!</div>'
+  }else{
+   body+='<div class="board" id="branchList">'+list.map(b=>{
+    let joined=data.branchId===b.id,isOwner=data.ownedBranchId===b.id,locked=joined||!!data.ownedBranchId
+    let btnTxt=isOwner?'내 지사':joined?'가입 중':data.ownedBranchId?'지사장':'가입'
+    return '<div class="branch-row'+(joined?' mine':'')+'"><div class="br-info"><div class="br-name">🏢 '+esc(b.name)+(isOwner?' <span class="board-tag">지사장</span>':'')+'</div><div class="br-meta">지사장 '+esc(b.owner_name)+' · 👥 '+b.member_count+'명 · 📦 '+Number(b.total_deliveries||0).toLocaleString('ko-KR')+'건</div></div><button type="button" data-bid="'+b.id+'"'+(locked?' disabled':'')+'>'+btnTxt+'</button></div>'
+   }).join('')+'</div>'
+  }
+  let btns=[]
+  if(myBranch){
+   let un=Number(myBranch.unclaimed_revenue)||0
+   const claim=async()=>{
+    if(un<=0)return
+    let res=await apiRpc('claim_branch_revenue',{p_branch_id:data.ownedBranchId,p_owner_token:data.branchToken})
+    let amt=res.ok?Number(res.data)||0:0
+    if(res.ok&&amt>0){
+     data.cash+=amt;save();tone(980,.1);setTimeout(()=>tone(1320,.14),100)
+     branchHub('💰 지사 수익 '+won(amt)+' 정산 완료! 보유금에 입금됐어요!',returnTo)
+    }else branchHub('정산할 수익이 없거나 잠시 후 다시 시도해 주세요.',returnTo)
+   }
+   btns.push([un>0?'💰 지사 수익 정산받기 (+'+won(un)+')':'💰 미정산 지사 수익 없음 (0원)',claim,un<=0,un>0?'big':''])
+  }else{
+   let canFound=data.cash>=branchCost
+   btns.push(['🏢 지사 설립하기 · '+man(branchCost)+'<small>'+(canFound?'설립 가능! 지사원 배달 건당 +300원 수익':won(branchCost-data.cash)+' 더 모으면 설립 가능')+'</small>',()=>foundBranch(returnTo),!canFound,canFound?'big':''])
+  }
+  if(data.branchId&&data.branchId!==data.ownedBranchId){
+   const leave=async()=>{
+    let oldId=data.branchId
+    await apiRpc('set_branch_membership',{p_old_branch_id:oldId,p_new_branch_id:null})
+    data.branchId=null;data.branchName='';data.branchOwner='';save();tone(420,.08)
+    branchHub('소속 지사에서 탈퇴했어요 (무소속 수수료 500원/건)',returnTo)
+   }
+   btns.push(['소속 지사 탈퇴하기',leave,false,'low'])
+  }
+  btns.push(returnTo===shop?['차고로',shop]:['홈으로',home,false,myBranch&&Number(myBranch.unclaimed_revenue)>0?'':'big'])
+  if(returnTo===shop)btns.push(['홈으로',home])
+  modal('🏢 배달 지사',body,btns)
+  if(list&&list.length){
+   $('branchList')?.querySelectorAll('[data-bid]').forEach(bt=>{
+    bt.onclick=async()=>{
+     let bid=Number(bt.dataset.bid),target=list.find(x=>x.id===bid)
+     if(!target||data.branchId===bid)return
+     bt.disabled=true;bt.textContent='가입 중...'
+     let res=await apiRpc('set_branch_membership',{p_old_branch_id:data.branchId,p_new_branch_id:bid})
+     if(res.ok){
+      data.branchId=target.id;data.branchName=target.name;data.branchOwner=target.owner_name;save();tone(880,.1)
+      branchHub('✅ '+target.name+' 가입 완료! 건당 수수료 200원 할인(300원/건)!',returnTo)
+     }else branchHub('가입 처리에 실패했어요. 잠시 후 다시 시도해 주세요.',returnTo)
+    }
+   })
+  }
+ }
+ drawHub([],null,true)
+ Promise.all([
+  apiRpc('list_branches',{}),
+  data.ownedBranchId&&data.branchToken?apiRpc('get_my_branch',{p_branch_id:data.ownedBranchId,p_owner_token:data.branchToken}):Promise.resolve(null)
+ ]).then(([listRes,myRes])=>{
+  let list=listRes.ok&&Array.isArray(listRes.data)?listRes.data:[]
+  let myBranch=myRes&&myRes.ok&&Array.isArray(myRes.data)?myRes.data[0]||null:null
+  if(data.branchId&&list.length){
+   let found=list.find(b=>b.id===data.branchId)
+   if(found){data.branchName=found.name;data.branchOwner=found.owner_name;save()}
+  }
+  drawHub(list,myBranch,false)
+ })
+}
 function todayKST(){
  try{
   let p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date())
@@ -2199,6 +2361,7 @@ let i=nextPurchase(),n=levels[i],lv=levels[selected],isWreck=n&&i<=data.level
 let body='<span class="badge">Lv.'+(selected+1)+' '+lv.name+'</span><br>보유 '+won(data.cash)+(motorbike(selected)?'<small>내구도 '+health(selected)+'% · 배달통 '+cargoNames[data.cargo]+' · 0% 시 폐차</small>':'<small>자전거까지는 무조건 단건배달(1개) · 오토바이부터 배달통 구매 가능</small>')+staminaBarHtml(data.stamina,data.drinks)
 let actions=[]
 actions.push(['⚡ 에너지드링크 상점 (체력 '+Math.round(data.stamina)+'%'+(data.drinks?' · 휴대 '+data.drinks+'개':'')+')',()=>drinkShop(shop),false,data.stamina<=30?'big':''])
+actions.push(['🏢 배달 지사 ('+(data.ownedBranchId?'👑 '+data.branchName+' 지사장':data.branchId?data.branchName+' · 수수료 300원':'가입 −200원 / 설립 2천만')+')',()=>branchHub('',shop)])
 if(data.level>=4)actions.push(['📦 오토바이 배달통 (Lv.'+(data.cargo+1)+' · 최대 '+(1+data.cargo)+'개'+(data.cargo<4?' · 다음 '+won(cargoCosts[data.cargo]):' · MAX')+')',()=>cargoShop()])
 else actions.push(['🔒 오토바이 배달통 (단건배달 전용)<small>Lv.5 시티 100 오토바이 구매 후 해금 (최대 5개 적재)</small>',()=>cargoShop()])
 if(motorbike(selected)&&health(selected)<100){
@@ -2399,7 +2562,7 @@ function finish(abandoned=false,reason=''){
 if(settled)return;settled=true
 bananas=[];bananaCd=0;bird=null;braking=false;clearPoop(false);if($('brakeBtn'))$('brakeBtn').hidden=true;if($('bananaBtn'))$('bananaBtn').hidden=true
 let quitEarly=abandoned&&!reason
-let prize=abandoned?0:[0,5000,3000,1000,0][rank],feeCut=count*platformFee
+let feeUnit=unitFee(),prize=abandoned?0:[0,5000,3000,1000,0][rank],feeCut=count*feeUnit
 if(quitEarly){
  let lostPay=Math.max(0,pay-feeCut)
  if(trial){
@@ -2424,8 +2587,11 @@ data.cash=Math.max(0,balance);data.total+=count;data.best=Math.max(data.best,cou
 let now=new Date(),dateStr=(now.getMonth()+1)+'/'+now.getDate(),playDate=todayKST()
 let entry={id:Date.now()+Math.random(),name:data.name||'익명 기사',pay:Math.round(pay),count,ride:levels[startingRide].name,day:data.days,date:dateStr,play_date:playDate}
 data.board.push(entry);sortBoard();save();show('end');tone(800,.35)
+if(data.branchId&&count>0)apiRpc('record_branch_delivery',{p_branch_id:data.branchId,p_deliveries:count})
 let line=(key,n)=>'<div><span>'+key+'</span><b>'+won(n)+'</b></div>'
-let body='<span class="badge">'+data.days+'일차 · '+levels[startingRide].name+' · '+(wearHelmet?'🪖 하이바':'💨 노하이바')+(nightShift?' · 🌙 야간':'')+' · '+count+'건</span>'+shiftReview(pay)+'<div class="receipt">'+line('기본료 · 가방 보너스',fares)+line(rank+'위 · 레이스 보너스',prize)+line('연속 배달 · 코인',chain+tips)+(nightCount?line('야간 할증 × '+nightCount,nightCount*nightBonus):'')+(!wearHelmet?line('위험수당 (미착용 × '+count+')',dangerBonus):'')+line('비 할증 × '+rain,rain*1000)+line('눈 할증 × '+snow,snow*2000)+'<section style="position:static;display:block" class="debit">'+line('배달 수수료 (500원 × '+count+'건)',-feeCut)+line('오배달 변상 × '+hits,-hits*loss)+(catThefts?line('도둑고양이 음식 배상 × '+catThefts,-catThefts*catLoss):'')+(!wearHelmet||policeFines?line('경찰견 범칙금 × '+policeFines,-policeFines*fine):'')+(signalFines?line('신호위반 범칙금 × '+signalFines,-signalFines*signalFine):'')+'</section></div><div class="summary">오늘 순수입<strong>'+won(pay)+'</strong>보유 '+won(data.cash)+'</div>'
+let feeLabel=data.branchId?'배달 수수료 ('+feeUnit+'원 × '+count+'건 · 🏢지사 −200원)':'배달 수수료 ('+feeUnit+'원 × '+count+'건)'
+let body='<span class="badge">'+data.days+'일차 · '+levels[startingRide].name+' · '+(wearHelmet?'🪖 하이바':'💨 노하이바')+(nightShift?' · 🌙 야간':'')+(data.branchId?' · 🏢 '+esc(data.branchName):'')+' · '+count+'건</span>'+shiftReview(pay)+'<div class="receipt">'+line('기본료 · 가방 보너스',fares)+line(rank+'위 · 레이스 보너스',prize)+line('연속 배달 · 코인',chain+tips)+(nightCount?line('야간 할증 × '+nightCount,nightCount*nightBonus):'')+(!wearHelmet?line('위험수당 (미착용 × '+count+')',dangerBonus):'')+line('비 할증 × '+rain,rain*1000)+line('눈 할증 × '+snow,snow*2000)+'<section style="position:static;display:block" class="debit">'+line(feeLabel,-feeCut)+line('오배달 변상 × '+hits,-hits*loss)+(catThefts?line('도둑고양이 음식 배상 × '+catThefts,-catThefts*catLoss):'')+(!wearHelmet||policeFines?line('경찰견 범칙금 × '+policeFines,-policeFines*fine):'')+(signalFines?line('신호위반 범칙금 × '+signalFines,-signalFines*signalFine):'')+'</section></div><div class="summary">오늘 순수입<strong>'+won(pay)+'</strong>보유 '+won(data.cash)+'</div>'
+if(data.branchId&&count>0)body+='<small>🏢 '+esc(data.branchName)+' 소속 혜택: 수수료 '+won(count*branchDiscount)+' 할인 · 지사 수익 '+won(count*branchShare)+' 적립!</small>'
 if(reason==='stamina')body+='<small class="low">하루 체력이 0%가 되어 강제 퇴근 처리됐어요 · 상점에서 에너지드링크로 충전하세요!</small>'
 if(reason==='bankrupt')body+='<small class="low">오늘 수익이 0원 이하가 되어 강제 퇴근 처리됐어요</small>'
 if(wrecks.length)body+='<small class="low">'+wrecks.join(', ')+' 폐차 · 상점 정비소에서 수리 가능!</small>'
@@ -2766,8 +2932,8 @@ evs.forEach((ev,i)=>$('drive').addEventListener(ev,[steer,drag,release,release][
 $('pause').onclick=()=>{
  finger=null;show('pause')
  let rule=runLevel===0?'포트홀 충격 시 하루 체력 −10%<br>하루 체력 0% 또는 수익 0원 이하 시 즉시 종료!':'포트홀 충격 시 내구도 −'+damage+'% · 체력 −5%<br>체력·내구도 0% 또는 수익 0원 이하 시 즉시 종료!'
- modal('잠깐 정차 중','<div class="rules">아침·점심·오후·저녁 각 30초(2분) 근무!<br>⚡ 하루 체력은 주행 중 서서히 줄어들고, 상점 에너지드링크로 채울 수 있어요 (주행 중 E키/버튼 사용)<br>체력이 남으면 🌙 야간배달 +30초 연장 (+1,500원/건)<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>📦 도보·자전거는 단건배달(1개) · 오토바이는 배달통 업그레이드로 최대 5개 적재 & 묶음배달!<br>🚦 빨간불 신호등: 🛑 정지(↓키) 1.7초 대기 시 +1,000원 / 무시하고 돌파 시 랜덤 경찰견 −40,000원!<br>🐦 새똥이 시야를 가리면 손가락으로 문질러 닦으세요!<br>라바콘은 옆으로 피하세요 · 픽업 후 충돌 시 −24,000원<br>🐱 도둑고양이가 뒤에서 계속 추격! 🍌 바나나 뿌리기(B키)로 퇴치 +1,500원 / 잡히면 음식 뺏김 −20,000원<br>하이바 미착용 +500원/건 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원<br>정산 시 배달 수수료 건당 −500원 차감<br><span class="low">🚨 중간에 나가면 불성실딸배 경고 + 오늘 일급 전액 몰수!</span></div>',[['계속 달리기',()=>{show('run');resumeBgm()},false,'big'],['근무 포기하고 나가기 (일급 0원)',()=>finish(true),false,'low']])}
-$('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{if(isMuted()){quiet=false;ringerMuted=false}else quiet=true;$('sound').textContent=isMuted()?'×':'♪';if(isMuted())pauseBgm();else if(mode==='run')resumeBgm();tone(650)}
+ modal('잠깐 정차 중','<div class="rules">아침·점심·오후·저녁 각 30초(2분) 근무!<br>⚡ 하루 체력은 주행 중 서서히 줄어들고, 상점 에너지드링크로 채울 수 있어요 (주행 중 E키/버튼 사용)<br>체력이 남으면 🌙 야간배달 +30초 연장 (+1,500원/건)<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>📦 도보·자전거는 단건배달(1개) · 오토바이는 배달통 업그레이드로 최대 5개 적재 & 묶음배달!<br>🚦 빨간불 신호등: 🛑 정지(↓키) 1.7초 대기 시 +1,000원 / 무시하고 돌파 시 랜덤 경찰견 −40,000원!<br>🐦 새똥이 시야를 가리면 손가락으로 문질러 닦으세요!<br>라바콘은 옆으로 피하세요 · 픽업 후 충돌 시 −24,000원<br>🐱 도둑고양이가 뒤에서 계속 추격! 🍌 바나나 뿌리기(B키)로 퇴치 +1,500원 / 잡히면 음식 뺏김 −20,000원<br>하이바 미착용 +500원/건 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원<br>정산 시 배달 수수료 건당 −500원 (🏢 지사 가입 시 200원 할인 → −300원 · 지사장 +300원 적립)<br><span class="low">🚨 중간에 나가면 불성실딸배 경고 + 오늘 일급 전액 몰수!</span></div>',[['계속 달리기',()=>{show('run');resumeBgm()},false,'big'],['근무 포기하고 나가기 (일급 0원)',()=>finish(true),false,'low']])}
+$('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('branchBtn').onclick=()=>branchHub('',home);$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{if(isMuted()){quiet=false;ringerMuted=false}else quiet=true;$('sound').textContent=isMuted()?'×':'♪';if(isMuted())pauseBgm();else if(mode==='run')resumeBgm();tone(650)}
 onkeydown=e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.repeat)return;if(e.key=='Escape'&&mode=='run'){$('pause').click();return}if((e.code==='KeyB'||e.code==='KeyX'||e.key==='Shift')&&mode==='run'){e.preventDefault();dropBanana();return}if((e.key==='ArrowDown'||e.code==='KeyS')&&mode==='run'){e.preventDefault();setBrake(true);return}if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.code==='KeyE'&&mode==='run'){e.preventDefault();useDrink()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1)}
 onkeyup=e=>{if(e.key==='ArrowDown'||e.code==='KeyS')setBrake(false)}
 document.onvisibilitychange=()=>{if(document.hidden){pauseBgm();if(ac&&ac.state==='running')ac.suspend().catch(()=>{});if(mode=='run')$('pause').click()}else if(!isMuted()&&ac&&ac.state==='suspended'){ac.resume().catch(()=>{})}}
