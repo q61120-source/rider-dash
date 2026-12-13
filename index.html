@@ -449,7 +449,7 @@ const levels=[
 ['포르자 750',21000000,9.4,9300,'듀얼 클러치로 번개 배달'],
 ['골드윙',40000000,9.4,10500,'배달 한 건도 퍼스트 클래스']
 ].map(([name,cost,speed,fee,quote],i)=>({name,cost,speed,fee,quote,color:['#e85136','#e95242','#3b82f6','#25bcaa','#ba3934','#e7a43b','#f9f4df','#457adc','#d95b43','#2b6cb0','#25c7b8','#687086','#4b6b5c','#ae77e4','#344966','#ffbb35'][i]}))
-// The unlocked tier survives a wreck. Only the motorbike that hit zero leaves the garage.
+// Keep unlocked tiers after a wreck (0 HP) or sale (-1). Only wrecks can be repaired.
 const motorbike=i=>i>=4, pcxIdx=6, damage=10
 const cargoCosts=[150000,400000,900000,2000000]
 const cargoNames=['기본 배달통 (1개)','중형 배달통 (2개)','대형 배달통 (3개)','특대 배달통 (4개)','초대형 배달통 (5개)']
@@ -469,19 +469,23 @@ data.level=Math.min(levels.length-1,Math.floor(data.level));
 data.durability=levels.map((_,i)=>{
  if(i>data.level||!motorbike(i))return 0
  const n=data.durability?.[i]
- return Number.isInteger(n)&&n>=0&&n<=100?n:100
+ return Number.isInteger(n)&&n>=-1&&n<=100?n:100
 })
 function owns(i){return Number.isInteger(i)&&i>=0&&i<=data.level&&(!motorbike(i)||data.durability[i]>0)}
-function bestRide(i=data.level){while(i>0&&!owns(i))i--;return i}
-function nextPurchase(){return owns(data.level)?data.level+1:data.level}
+function isWrecked(i){return motorbike(i)&&i<=data.level&&data.durability[i]===0}
+function isSold(i){return motorbike(i)&&i<=data.level&&data.durability[i]===-1}
+function sellPrice(i){return motorbike(i)&&levels[i]?Math.round(levels[i].cost*.5):0}
+function ownedBikes(){return levels.map((lv,i)=>({lv,i,hp:data.durability[i],price:sellPrice(i)})).filter(x=>motorbike(x.i)&&owns(x.i))}
+function bestRide(i=data.level,exclude=-1){while(i>0&&(i===exclude||!owns(i)))i--;return i}
+function nextPurchase(){return isWrecked(data.level)?data.level:data.level+1}
 function repairCost(i){
  if(!motorbike(i)||i>data.level)return 0
  let hp=data.durability[i]
- if(hp>=100)return 0
+ if(hp<0||hp>=100)return 0
  let rate=hp===0?.15:.05*(100-hp)/100
  return Math.max(10000,Math.round(levels[i].cost*rate/1000)*1000)
 }
-function damagedCount(){return levels.filter((_,i)=>motorbike(i)&&i<=data.level&&data.durability[i]<100).length}
+function damagedCount(){return levels.filter((_,i)=>motorbike(i)&&i<=data.level&&data.durability[i]>=0&&data.durability[i]<100).length}
 function health(i){return trial?trialHealth:motorbike(i)?data.durability[i]:runHp}
 function healthCaption(i){
  if(i===0)return ''
@@ -2283,7 +2287,7 @@ function repairBike(i,after=shop){
 }
 function repairShop(){
  show('shop')
- let list=levels.map((lv,i)=>({lv,i,hp:data.durability[i],cost:repairCost(i)})).filter(x=>motorbike(x.i)&&x.i<=data.level&&x.hp<100)
+ let list=levels.map((lv,i)=>({lv,i,hp:data.durability[i],cost:repairCost(i)})).filter(x=>motorbike(x.i)&&x.i<=data.level&&x.hp>=0&&x.hp<100)
  if(!list.length){
   modal('🔧 오토바이 정비소','<p>모든 오토바이의 내구도가 100%예요!</p><small>포트홀 충격으로 내구도가 줄거나 폐차되면 여기서 수리할 수 있어요</small>',[['차고로',shop,false,'big'],['홈으로',home]])
   return
@@ -2299,10 +2303,47 @@ function repairShop(){
   $('repairs').append(bt)
  })
 }
+function sellBike(i,after=sellShop){
+ if(!motorbike(i)||!owns(i))return
+ let lv=levels[i],price=sellPrice(i)
+ data.durability[i]=-1
+ data.cash+=price
+ if(selected===i)selected=bestRide()
+ save();rider();tone(960,.1);setTimeout(()=>tone(1280,.14),95)
+ after('💰 Lv.'+(i+1)+' '+lv.name+' 중고 판매 완료! +'+won(price)+' 입금!')
+}
+function confirmSellBike(i,after=sellShop){
+ if(!motorbike(i)||!owns(i))return
+ let lv=levels[i],price=sellPrice(i)
+ show('shop')
+ const switchNotice=selected===i?'<p>판매 후 탑승할 탈것 · '+levels[bestRide(data.level,i)].name+'</p>':''
+ modal('🏷️ '+lv.name+' 중고 판매','<div class="summary">중고 매입가 (정가의 50%)<strong>+'+won(price)+'</strong>판매 후 보유금 '+won(data.cash+price)+'</div><p>현재 내구도 '+health(i)+'% · 정가 '+won(lv.cost)+'</p>'+switchNotice+'<small class="low">다시 타려면 탈것 목록에서 정가로 재구매해야 해요.</small>',[['💰 '+won(price)+'에 판매하기',()=>sellBike(i,after),false,'big'],['취소',()=>after()]])
+}
+function sellShop(flashMsg=''){
+ show('shop')
+ let list=ownedBikes()
+ if(!list.length){
+  modal('🏷️ 오토바이 중고 판매',(flashMsg?'<div class="drink-flash">'+flashMsg+'</div>':'')+'<p>판매할 수 있는 보유 오토바이가 없어요!</p><small>오토바이(Lv.5 시티 100 이상)를 보유 중이면 원가의 50% 가격으로 중고 판매할 수 있어요</small>',[['차고로',shop,false,'big'],['홈으로',home]])
+  return
+ }
+ let body='보유 '+won(data.cash)+(flashMsg?'<div class="drink-flash">'+flashMsg+'</div>':'')+'<small>보유 중인 오토바이를 정가의 50%에 중고로 팔 수 있어요 (폐차 차량 제외)</small><div class="ladder" id="sellList"></div>'
+ modal('🏷️ 오토바이 중고 판매',body,[['차고로',shop,false,'big'],['홈으로',home]])
+ list.forEach(({lv,i,hp,price})=>{
+  let bt=document.createElement('button')
+  bt.innerHTML='Lv.'+(i+1)+' '+lv.name+(i===selected?' (탑승 중)':'')+' · 중고가 '+won(price)+'<small>내구도 '+hp+'% · 원가 '+won(lv.cost)+'의 50% · 눌러서 판매</small>'
+  bt.onclick=()=>confirmSellBike(i,sellShop)
+  $('sellList').append(bt)
+ })
+}
 function replaceRide(i){
- let lv=levels[i],cost=repairCost(i)
+ let lv=levels[i]
  if(i>data.level||owns(i))return
  show('shop')
+ if(isSold(i)){
+  modal('🛵 '+lv.name+' 재구매','<div class="summary">중고 판매한 오토바이 재구매 (정가)<strong>'+won(lv.cost)+'</strong>보유 '+won(data.cash)+'</div><small>기본 '+won(lv.fee)+' / 건 · 재구매 시 내구도 100%로 차고에 입고돼요!</small>',[['🛵 '+won(lv.cost)+'에 재구매하기',()=>purchase(i),data.cash<lv.cost,'big'],['목록으로',ladder]])
+  return
+ }
+ let cost=repairCost(i)
  modal('🔧 '+lv.name+' 폐차 수리','<div class="summary">내구도 100% 복구 (차량가 15%)<strong>'+won(cost)+'</strong>보유 '+won(data.cash)+'</div><small>새로 사지 않고 수리해서 다시 탈 수 있어요!</small>',[['🔧 수리해서 복구하기',()=>repairBike(i,ladder),data.cash<cost,'big'],['목록으로',ladder]])
 }
 function drinkShop(returnTo=shop,flashMsg=''){
@@ -2380,9 +2421,13 @@ let targetCost=isWreck?repairCost(i):n.cost,gap=Math.max(0,targetCost-data.cash)
 body+='<div class="summary">Lv.'+(i+1)+' · '+n.name+(isWreck?' 폐차 수리 (15%)':'')+'<strong>'+won(targetCost)+'</strong><small>기본 '+won(n.fee)+' / 건'+(feeDiff>0?' (+'+won(feeDiff)+')':'')+(motorbike(i)&&!motorbike(bestRide(i-1))?' · 체력 소모 ↓':'')+'</small><div class="road"><div style="width:'+Math.min(100,100*data.cash/targetCost)+'%"></div></div>'+(gap?won(gap)+' 더 모으기':isWreck?'수리 가능':'구매 가능')+'</div>'
 actions.push([isWreck?'🔧 '+n.name+' 폐차 수리하기':n.name+' 구매하기',()=>isWreck?repairBike(i,shop):purchase(i),gap>0,data.stamina>30?'big':''])
 }else if(levels.every((_,id)=>owns(id)))body+='<p>탈것 '+levels.length+'종 수집 완료!</p>'
-else body+='<p>정비소나 탈것 목록에서 폐차된 오토바이를 수리할 수 있어요.</p>'
-let dmg=damagedCount()
+else {
+ if(levels.some((_,id)=>isSold(id)))body+='<p>판매한 오토바이는 탈것 목록에서 정가로 다시 살 수 있어요.</p>'
+ if(levels.some((_,id)=>isWrecked(id)))body+='<p>폐차된 오토바이는 정비소에서 수리할 수 있어요.</p>'
+}
+let dmg=damagedCount(),bikesCnt=ownedBikes().length
 if(data.level>=4)actions.push(['🔧 오토바이 정비소'+(dmg?' (수리 '+dmg+'대)':''),repairShop])
+if(bikesCnt>0)actions.push(['🏷️ 오토바이 중고 판매 (50% · '+bikesCnt+'대 보유)',()=>sellShop()])
 modal('내 차고 · 상점',body,[...actions,['보유 탈것 · 전체 목록',ladder],['장비 강화',gear],['홈으로',home]])}
 function gear(){
 show('gear')
@@ -2391,13 +2436,13 @@ let l=data[k],cost=[50000,120000,250000,500000][l]||0
 return [n+' Lv.'+l+'　'+(l==4?'MAX':won(cost))+'<small>'+d+'</small>',()=>{if(data.cash<cost||l>=4)return;data.cash-=cost;data[k]++;tone(990);save();rider();gear()},l>=4||data.cash<cost]})
 modal('장비 강화','보유 '+won(data.cash)+'<small>모든 탈것에 적용돼요</small>',[...opts,['차고로',shop,false,'big']])}
 function ladder(){
-if(showBike)previewRide(false);show('ladder');modal('탈것  '+levels.filter((_,i)=>owns(i)).length+' / '+levels.length,'<small>탈것을 눌러 바꿔 타거나 폐차된 오토바이를 수리하세요</small><div class="ladder" id="levels"></div>',[['🔧 정비소',repairShop,data.level<4],['차고로',shop,false,'big'],['홈으로',home]])
+if(showBike)previewRide(false);show('ladder');modal('탈것  '+levels.filter((_,i)=>owns(i)).length+' / '+levels.length,'<small>탈것을 눌러 바꿔 타거나 폐차 수리 · 중고 재구매를 할 수 있어요</small><div class="ladder" id="levels"></div>',[['🔧 정비소',repairShop,data.level<4],['🏷️ 중고 판매 (50%)',()=>sellShop(),!ownedBikes().length],['차고로',shop,false,'big'],['홈으로',home]])
 levels.forEach((lv,i)=>{
- let bt=document.createElement('button'),lost=i<=data.level&&!owns(i)
+ let bt=document.createElement('button'),wreck=isWrecked(i),sold=isSold(i),lost=wreck||sold
  bt.disabled=i>data.level
- let status=bt.disabled?man(lv.cost):lost?'폐차 · 수리 '+won(repairCost(i)):i===selected?'선택 중':'보유'
- bt.innerHTML='Lv.'+(i+1)+' '+lv.name+' · '+status+'<small>건당 '+won(lv.fee)+' · '+(motorbike(i)&&owns(i)?'내구도 '+health(i)+'%':lv.quote)+'</small>'
- if(lost)bt.className='low'
+ let status=bt.disabled?man(lv.cost):wreck?'폐차 · 수리 '+won(repairCost(i)):sold?'판매됨 · 재구매 '+man(lv.cost):i===selected?'선택 중':'보유'
+ bt.innerHTML='Lv.'+(i+1)+' '+lv.name+' · '+status+'<small>건당 '+won(lv.fee)+' · '+(motorbike(i)&&owns(i)?'내구도 '+health(i)+'% · 중고가 '+man(sellPrice(i)):lv.quote)+'</small>'
+ if(wreck)bt.className='low'
  bt.onclick=()=>lost?replaceRide(i):equip(i);$('levels').append(bt)
 })}
 function askHelmet(){
