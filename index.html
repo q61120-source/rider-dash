@@ -222,8 +222,6 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
 
 /* Leaderboard & Name Input */
 .name-box{margin:10px 0 4px;text-align:left}
-.name-inline{display:flex;align-items:center;gap:8px;margin:10px 0 2px;text-align:left}
-.name-inline label{font-size:min(3.35vw,1.68vh);font-weight:800;white-space:nowrap;color:#4a4560}
 .name-input{width:100%;padding:10px 13px;border:1.5px solid #dcdfe8;border-radius:14px;background:#f8f9fc;color:var(--ink);font-size:min(4vw,2vh);font-weight:800;outline:none;transition:border-color .15s,background .15s}
 .name-input:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(255,107,53,.18)}
 .name-err{color:#e0314b;font-size:min(3.2vw,1.6vh);font-weight:750;min-height:1.25em;margin-top:4px;text-align:center}
@@ -234,7 +232,8 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
 #card .board-tabs button{flex:1;margin:0;padding:7px 8px;font-size:min(3.3vw,1.65vh);border-radius:10px;background:transparent;color:#68647c;border:none;font-weight:800}
 #card .board-tabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(25,20,45,.1)}
 .name-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f5f6fa;border-radius:14px;padding:8px 12px;margin:0 0 8px;font-size:min(3.4vw,1.7vh)}
-#card .name-bar button{width:auto;margin:0;padding:5px 11px;font-size:min(3.1vw,1.55vh);border-radius:10px;background:#fff;border:1px solid #e2e4ed}
+.name-bar span{overflow-wrap:anywhere}
+#card .name-bar button{width:auto;flex-shrink:0;margin:0;padding:8px 11px;font-size:min(3.1vw,1.55vh);border-radius:10px;background:#fff;border:1px solid #e2e4ed}
 .board-source{font-size:min(2.9vw,1.45vh);color:var(--muted);font-weight:700;margin:2px 0 6px}
 .board{max-height:36vh;overflow-y:auto;touch-action:pan-y;margin:4px 0 6px;padding:0 1px;text-align:left}
 .board-row{display:flex;align-items:center;gap:9px;padding:9px 11px;margin:5px 0;border-radius:14px;background:#f7f8fb;border:1px solid rgba(29,27,46,.04)}
@@ -297,7 +296,7 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
 .garage{display:flex;flex-direction:column;max-height:min(85dvh,710px);font-size:14px;text-align:left}
 .garage button{margin:0;padding:9px 10px;font-size:14px;min-height:42px;border-radius:13px;backdrop-filter:none}
 .garage header,.g-line,.g-actions,.g-tabs,.g-row,.g-stats{display:flex;align-items:center;gap:8px}
-.garage header{padding:12px 15px 9px;font-size:19px;font-weight:900}
+.garage header{position:static;padding:10px 15px 8px;font-size:17px;font-weight:900}
 .garage header span{margin-left:auto;font-size:14px;font-weight:850;color:#a3450e;background:#fff1dd;border-radius:22px;padding:6px 10px}
 .garage header button{width:40px;min-height:40px;font-size:21px;line-height:1}
 .g-tabs{margin:0 15px;background:#f2f2f7;border-radius:16px;padding:4px;gap:2px}
@@ -338,6 +337,31 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
 .g-empty{text-align:center;padding:25px 0}
 .g-empty strong{display:block;font-size:18px;margin-bottom:6px}
 @media(max-height:690px){.g-body{gap:8px;padding-top:9px}.g-stage{padding:6px 0}.g-stage canvas{height:112px}.garage header{padding-block:6px}.g-list canvas{height:40px;width:40px}}
+.g-categories{display:flex;gap:8px}
+.g-categories button{flex:1;border-radius:22px;font-size:13px;padding:7px;min-height:37px}
+.g-categories button[aria-pressed=true]{color:#ad400c;background:#fff0e3;border-color:#ffab73}
+.g-fit{display:flex;align-items:center;border-radius:18px;background:linear-gradient(135deg,#d9edff,#fff2de);padding:5px 10px 0;gap:8px}
+.g-fit canvas{position:static;width:44%;height:auto;align-self:end}
+.g-fit strong{display:block;font-size:17px;letter-spacing:-.5px}
+.g-fit small{color:#625470}
+.g-shades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.g-shades button{padding:7px 2px;font-size:12px;letter-spacing:-.35px;border:1.5px solid transparent}
+.g-shades button[aria-pressed=true]{border-color:#ff8039;background:#fff4e9}
+.g-shades small{font-size:11px;margin-top:1px}
+.g-shades i{display:block;width:90%;max-width:85px;aspect-ratio:2;margin:0 auto 4px;background-image:url('art/shades.png');background-repeat:no-repeat}
+.garage:has(.g-fit){max-height:min(90dvh,740px)}
+.g-body:has(.g-fit){padding-block:10px;gap:9px}
+@media(max-height:720px){
+ .g-fit canvas{width:34%}.g-shades i{max-width:64px}.g-shades button{padding:4px 1px}
+ .g-body:has(.g-fit){gap:6px;padding-block:6px}
+ .garage:has(.g-fit) button{min-height:34px;padding-block:4px}
+ .garage:has(.g-fit) header{padding-block:5px}
+}
+@media(max-height:600px){
+ .g-shades i{max-width:54px;margin-bottom:1px}
+ .g-shades{gap:4px}
+ .g-fit small{font-size:11px}
+}
 </style>
 <main id="game"><div id="boot-note">게임을 준비하고 있어요<br>이 안내가 계속 보이면 파일 미리보기에서 실행이 제한된 상태일 수 있어요<br>브라우저에서 게임 페이지를 열어 주세요</div>
 <canvas id="sky"></canvas><canvas id="world"></canvas><canvas id="front"></canvas>
@@ -674,6 +698,29 @@ function paint(color,b){c.fillStyle=color;c.fill();if(b){c.strokeStyle=ink;c.lin
 function oval(x,y,w,h,color,b=0){c.beginPath();c.ellipse(x,y,w,h,0,0,7);paint(color,b)}
 function poly(color,...p){c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();paint(color,0)}
 function label(s,x,y,n,color=ink){c.font='1000 '+n+'px "Pretendard Variable",Pretendard,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=color;c.fillText(s,x,y)}
+// Source rectangles in the 1448 x 1086 eyewear sheet, in shop order.
+const shades=[
+ ['클래식 블랙',200000,24,99,450,225,'#302b37'],
+ ['캣아이',250000,497,102,450,225,'#312d37'],
+ ['라운드 블랙',300000,968,86,450,225,'#292432'],
+ ['골드 파일럿',400000,27,414,450,225,'#f3ae3d'],
+ ['허니 브라운',500000,497,416,450,225,'#aa4e21'],
+ ['핑크 하트',600000,970,413,450,225,'#ff66ad'],
+ ['블루 스포츠',700000,24,748,450,225,'#354aaf'],
+ ['퍼플 스타',800000,490,738,450,225,'#a35ae0'],
+ ['레인보우',1000000,967,735,450,225,'#ff76b7']
+].map(([name,cost,x,y,w,h,color],index)=>({id:index+1,name,cost,x,y,w,h,color}))
+data.ownedShades=shades.filter(s=>Array.isArray(data.ownedShades)&&data.ownedShades.includes(s.id)).map(s=>s.id)
+if(!data.ownedShades.includes(data.shades))data.shades=0
+const shadeSheet=new Image()
+shadeSheet.onload=()=>{
+ rider()
+ if(mode==='shop'){
+  document.querySelector('.g-fit')?.refreshFit()
+  if(tour&&data.shades)document.querySelector('.g-list')?.refreshPreviews?.()
+ }
+}
+shadeSheet.src='art/shades.png'
 let art={}
 const pal={k:'#291d26',n:'#17263c',b:'#323b64',u:'#42618a',w:'#fff4d3',c:'#f6ce96',s:'#bc7354',o:'#f39a3e',a:'#ffbc57',r:'#b64d2a',d:'#77362c',t:'#157188',g:'#3ec7b5',y:'#ffda53',p:'#ef4841',v:'#a32e39',m:'#9ea5bd',h:'#575774',l:'#e4e6f1'}
 function pixel(key,w,h,fn){
@@ -714,6 +761,10 @@ H?'.knnnnnnnnnnnnnnnnnnnk.':'.kroooooooooooooooorok.',
 '...kdrrccccccccccccsk..',
 '....kkdssssssssssskk...',
 '......kkkkkkkkkkkk.....'])
+if(data.shades&&shadeSheet.naturalWidth){
+ const {x,y,w,h}=shades[data.shades-1]
+ ctx.drawImage(shadeSheet,x,y,w,h,15,10,22,11)
+}
 if(!L){
 ctx.clearRect(0,29,52,21);ctx.clearRect(33,24,19,5);ctx.clearRect(0,20,3,9);ctx.clearRect(3,29,15,4)
 B(4,27,14,6,bag);R(5,28,12,2,bag);B(18,28,13,7,'t')
@@ -1435,18 +1486,54 @@ studio.environment=clayEnv
 studio.add(new T.HemisphereLight(0xfffaf6,0xffe4de,1.38))
 let light=new T.DirectionalLight(0xfff6ee,1.62);light.position.set(5,7,-6);studio.add(light)
 let edge=new T.DirectionalLight(0xffece0,1.18);edge.position.set(-5,4,6);studio.add(edge)
+// Wrap the supplied frames around the muzzle and attach the temples to the head.
+let shadeMaterial
+const shadeShapes=new Map()
+function wearShades(p,id){
+ if(p.shadeId===id)return
+ if(p.glasses)p.head.remove(p.glasses)
+ p.glasses=null;p.shadeId=0
+ if(!id||!shadeSheet.naturalWidth)return
+ const {x,y,w,h,color}=shades[id-1]
+ if(!shadeMaterial){
+  const map=new T.Texture(shadeSheet)
+  map.colorSpace=T.SRGBColorSpace;map.needsUpdate=true
+  shadeMaterial=new T.MeshBasicMaterial({map,side:T.DoubleSide,alphaTest:.55,toneMapped:false})
+ }
+ if(!shadeShapes.has(id)){
+  const shape=new T.PlaneGeometry(1.84,.92,32,1)
+  const {position,uv}=shape.attributes
+  for(let j=0;j<position.count;j++){
+   position.setZ(j,1.045-.25*position.getX(j)**2)
+   uv.setXY(j,(x+uv.getX(j)*w)/shadeSheet.naturalWidth,1-(y+(1-uv.getY(j))*h)/shadeSheet.naturalHeight)
+  }
+  shadeShapes.set(id,shape)
+ }
+ const frames=group(),front=new T.Mesh(shadeShapes.get(id),shadeMaterial)
+ front.rotation.y=Math.PI;frames.add(front)
+ for(const side of [-1,1]){
+  segment(put(frames,tube,color,0,0,0,.075,1,.075),new V(.85*side,.04,-.85),new V(side*(p.hasHelmet?1.25:1.01),.03,-.04))
+ }
+ frames.position.y=p.hasHelmet?-.065:.005
+ p.head.add(frames);p.glasses=frames;p.shadeId=id
+}
 let model=null
-function present(ride){
+function present(ride,tryOn){
 let aspect=W/H
 function focus(size,y,z){portrait.left=-size*aspect;portrait.right=size*aspect;portrait.top=size;portrait.bottom=-size;portrait.position.set(0,y,z);portrait.lookAt(0,y,0);portrait.updateProjectionMatrix()}
 let preview=ride??(showBike?pcxIdx:selected),cLv=motorbike(preview)?data.cargo:0;if(!model||model.kind!==data.dog||model.l!==preview||model.hasHelmet!==data.helmet||(motorbike(preview)&&model.cargo!==cLv)){
 if(model)studio.remove(model.g)
 model=pilot(preview,levels[preview].color,data.dog,true,data.helmet,cLv);studio.add(model.g)}
+wearShades(model,tryOn??data.shades)
 let walk=preview===0,cycle=preview>=1&&preview<=3
 let size=walk?6.81:8.12
 focus(Math.max(size,2.04/aspect),size*.218,-9)
 if(ride!==undefined)focus((walk?1.98:2.4)/Math.min(1,aspect),walk?1.55:1.96,-9)
 model.g.rotation.y=ride===undefined?-viewAngle*Math.PI/2:walk?-.3:-1.08
+if(tryOn!==undefined){
+ focus(1.68/Math.min(1,aspect),2.16,-9)
+ model.g.rotation.y=0
+}
 model.head.rotation.y=.024*Math.sin(t*1.92)
 model.head.rotation.z=.019*Math.sin(t*2)
 if(cycle){
@@ -1713,10 +1800,11 @@ foes.forEach(a=>marker(a+4,5.5,'#00e4ff'));marker(d,8.5,'#ff3265');c.restore()}
 
 
 
-return function(ride){
-if(mode==='home'||ride!==undefined){present(ride);return}
+return function(ride,tryOn){
+if(mode==='home'||ride!==undefined){present(ride,tryOn);return}
 let lineup=data.dog*5+Math.min(4,runLevel);if(lastKind!==lineup){for(let p of others)world.remove(p.g);others=(!motorbike(runLevel)?[runLevel,runLevel,runLevel]:[4,7,10]).map((l,i)=>pilot(l,[red,blue,green][i],(data.dog+i+1)%4));lastKind=lineup}
 let cLv=motorbike(runLevel)?data.cargo:0;if(!player||player.l!==runLevel||player.kind!==data.dog||player.hasHelmet!==wearHelmet||(motorbike(runLevel)&&player.cargo!==cLv)){if(player)world.remove(player.g);player=pilot(runLevel,levels[runLevel].color,data.dog,false,wearHelmet,cLv)}
+wearShades(player,data.shades)
 let d=travel+4,f=frame(d),bend=clamp((lane-x)*.27+steering*.51,-1,1)
 pose(player,d,x*3.15,bend)
 // Keep the contact shadow on the pavement while the dog and vehicle rise together.
@@ -1896,6 +1984,7 @@ async function init(){
    gl=new T.WebGLRenderer({canvas:$('world'),alpha:true,antialias:true});gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.06;resize();tour=circuit()
   }catch(e){console.warn(e);gl=null;$('world').style.display='none'}
  }
+ if(tour&&mode==='shop')document.querySelector('.g-fit')?.refreshFit()
  await sdkBoot
  if(tour&&mode==='shop')document.querySelector('.g-list')?.refreshPreviews?.()
  if(oneSDK&&oneReady){
@@ -2056,19 +2145,33 @@ $('card').scrollTop=0
 let el=$('card');el.innerHTML='<h2>'+title+'</h2>'+body
 for(let [title,fn,off,style] of buttons){let bt=document.createElement('button');bt.innerHTML=title;bt.onclick=fn;bt.disabled=!!off;bt.className=style||'';el.append(bt)}
 }
+const riderRenameCost=1000000
+function riderNameBar(){
+ const label=data.name?'변경 · '+man(riderRenameCost):'무료 등록'
+ return '<div class="name-bar"><span>닉네임 <b>'+esc(data.name||'미등록')+'</b></span><button id="editNameBtn">'+label+'</button></div>'
+}
 function askName(onDone,heading='라이더 이름 입력',cta='배달 시작 ▶',onCancel=home){
  if(showBike)previewRide(false)
  show('name')
+ const previous=data.name,cost=previous?riderRenameCost:0,gap=cost-data.cash
+ const info=previous?'<div class="summary">현재 닉네임 <b>'+esc(previous)+'</b><strong>변경 비용 '+man(cost)+'</strong>보유 '+won(data.cash)+'<small>'+(gap>0?won(gap)+' 부족':'변경 후 잔액 '+won(data.cash-cost))+'</small></div>':'<p>일급 순위표에 표시할 이름을 입력하세요.</p><small>처음 등록할 때는 무료예요.</small>'
+ let submitted=false
  const submit=()=>{
-  let input=$('riderName'),err=$('nameErr'),val=input.value.trim().slice(0,12)
+  if(submitted||!input.isConnected||data.name!==previous)return
+  const err=$('nameErr'),val=input.value.trim().slice(0,12)
   if(!val){err.textContent='이름을 입력해 주세요!';input.focus();tone(220,.08);return}
+  if(val===previous){err.textContent='현재 닉네임과 다른 이름을 입력해 주세요.';return}
+  if(data.cash<cost){err.textContent='보유금이 부족해요.';return}
+  submitted=true
+  data.cash-=cost
   data.name=val;save();tone(760,.1);onDone()
  }
- modal(heading,'<p>일급 순위표에 표시할 이름을 입력하세요</p><div class="name-box"><input id="riderName" class="name-input" type="text" maxlength="12" placeholder="예: 전주번개, 홍길동" autocomplete="off"><div id="nameErr" class="name-err"></div></div>',[[cta,submit,false,'big'],['돌아가기',onCancel]])
+ modal(previous?'닉네임 변경':heading,info+'<div class="name-box"><input id="riderName" class="name-input" type="text" maxlength="12" placeholder="닉네임 입력 (최대 12자)" autocomplete="off"><div id="nameErr" class="name-err" role="alert"></div></div>',[[previous?man(cost)+' 내고 변경하기':cta,submit,gap>0,'big'],['돌아가기',onCancel]])
  let input=$('riderName')
  input.value=data.name
- input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submit()}}
- setTimeout(()=>input.focus(),20)
+ input.disabled=gap>0
+ input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(previous)input.blur();else submit()}}
+ if(gap<=0)setTimeout(()=>input.focus(),20)
 }
 const SB_URL='https://gwguunzviqhkklnrsgfo.supabase.co/rest/v1/leaderboard'
 const SB_RPC='https://gwguunzviqhkklnrsgfo.supabase.co/rest/v1/rpc/'
@@ -2332,7 +2435,7 @@ function leaderboard(entry=null,fromRun=false,remoteRows=null,source=null,scope=
    let rankText=loading?'순위 계산 중...':rankIdx>=0?(rankIdx===0?'🎉 1위 달성!':'이번 기록 '+(rankIdx+1)+'위'):'순위권 밖 (상위 50위)'
    body+='<div class="board-banner"><strong>'+rankText+'</strong><small>'+esc(entry.name)+' · 일급 '+won(entry.pay)+(entry.count?' · '+entry.count+'건':'')+'</small></div>'
   }else{
-   body+='<div class="name-bar"><span>내 이름: <b>'+esc(data.name||'미등록')+'</b></span><button id="editNameBtn">'+(data.name?'변경':'입력')+'</button></div>'
+   body+=riderNameBar()
   }
   let srcLabel=loading?'🔄 전체 유저 순위 불러오는 중...':src==='global'?'🌐 전체 유저 실시간 '+(boardScope==='today'?'오늘':'월간')+' 랭킹':'📱 오프라인 · 이 기기 기록'
   body+='<div class="board-source">'+srcLabel+'</div>'
@@ -2358,7 +2461,7 @@ function leaderboard(entry=null,fromRun=false,remoteRows=null,source=null,scope=
   }
   modal('🏆 일급 랭킹',body,buttons)
   let editBtn=$('editNameBtn')
-  if(editBtn)editBtn.onclick=()=>askName(()=>leaderboard(null,false,null,null,boardScope),'라이더 이름 변경','저장하기',()=>leaderboard(null,false,null,null,boardScope))
+  if(editBtn)editBtn.onclick=()=>askName(()=>leaderboard(null,false,null,null,boardScope),'닉네임 등록','등록하기',()=>leaderboard(null,false,null,null,boardScope))
   let tabToday=$('tabToday'),tabMonth=$('tabMonth'),nextSrc=src==='local'?'local':null
   if(tabToday)tabToday.onclick=()=>{if(boardScope!=='today')leaderboard(entry,fromRun,null,nextSrc,'today')}
   if(tabMonth)tabMonth.onclick=()=>{if(boardScope!=='month')leaderboard(entry,fromRun,null,nextSrc,'month')}
@@ -2475,7 +2578,7 @@ function cargoShop(flashMsg=''){
 }
 // Share a single studio capture between the large preview and the vehicle strip.
 const ridePreviews=new Map()
-const previewLook=id=>[data.dog,data.helmet,motorbike(id)?data.cargo:0].join('/')
+const previewLook=id=>[data.dog,data.helmet,motorbike(id)?data.cargo:0,data.shades&&shadeSheet.naturalWidth?data.shades:0].join('/')
 function ridePreview(id){
  const look=previewLook(id)
  const cached=ridePreviews.get(id)
@@ -2523,6 +2626,7 @@ function garagePreviews(strip,hero,current,ids){
   if(!scheduled&&pending.size){scheduled=true;requestAnimationFrame(update)}
  }
  strip.refreshPreviews=()=>{
+  ids.forEach((id,index)=>pending.set(id,strip.children[index].querySelector('canvas')))
   paint(hero,current)
   for(const [id,canvas] of pending){
    canvas.hidden=false
@@ -2538,7 +2642,48 @@ function shop(){home();garage('owned')}
 function market(){garage('store')}
 function gear(){garage('gear')}
 function repairShop(){garage('repair')}
-function garage(tab,focus,message=''){
+function useShades(id){
+ const item=shades[id-1]
+ if(!item)return
+ if(!data.ownedShades.includes(id)){
+  if(data.cash<item.cost)return
+  data.cash-=item.cost
+  data.ownedShades.push(id)
+ }
+ data.shades=data.shades===id?0:id
+ save();rider();tone(data.shades?880:550,.1)
+}
+function shadeShop(add,body,focus,removed){
+ const item=shades[(focus||data.shades||1)-1]
+ const owned=data.ownedShades.includes(item.id),wearing=data.shades===item.id
+ const gap=item.cost-data.cash
+ const fit=add('g-fit',`<canvas width="360" height="360" aria-label="${item.name} 착용 미리보기"></canvas>
+  <div><strong>${item.name}</strong><small>${removed?'벗었어요':wearing?'착용 중':'착용 미리보기'} · ${man(item.cost)}</small><small>착용 시 새똥 불투명도<br>100% → 90%</small></div>`)
+ fit.refreshFit=()=>{
+  const ctx=fit.querySelector('canvas').getContext('2d')
+  ctx.clearRect(0,0,360,360)
+  if(!shadeSheet.naturalWidth)return
+  if(tour){
+   tour(0,removed?0:item.id)
+   const src=$('world'),side=Math.min(src.width,src.height)
+   ctx.drawImage(src,(src.width-side)/2,(src.height-side)/2,side,side,0,0,360,360)
+  }else ctx.drawImage(shadeSheet,item.x,item.y,item.w,item.h,0,90,360,180)
+ }
+ fit.refreshFit()
+ const action=wearing?'벗기':owned?'착용하기':gap>0?won(gap)+' 부족':man(item.cost)+'에 구매하고 착용'
+ add(wearing?'':'primary',action,body,()=>{
+  useShades(item.id)
+  garage('store',item.id,wearing?'removed':'','shades')
+ },!owned&&gap>0)
+ const grid=add('g-shades','')
+ for(const s of shades){
+  const label=s.id===data.shades?'착용 중':data.ownedShades.includes(s.id)?'보유':man(s.cost)
+  const style=`background-size:${1448/s.w*100}% ${1086/s.h*100}%;background-position:${100*s.x/(1448-s.w)}% ${100*s.y/(1086-s.h)}%`
+  const btn=add('',`<i style="${style}"></i>${s.name}<small>${label}</small>`,grid,()=>garage('store',s.id,'','shades'))
+  btn.setAttribute('aria-pressed',s.id===item.id)
+ }
+}
+function garage(tab,focus,message='',category='rides'){
  show('shop')
  const tabs={owned:'내 차고',store:'상점',repair:'정비소',gear:'강화'}
  const card=$('card')
@@ -2553,6 +2698,14 @@ function garage(tab,focus,message=''){
   el.className=cls;el.innerHTML=html
   if(action){el.onclick=action;el.disabled=disabled}
   parent.append(el);return el
+ }
+ if(tab==='store'){
+  const categories=add('g-categories','')
+  for(const [key,label] of [['rides','탈것 · 충전'],['shades','🕶️ 꾸미기']]){
+   const btn=add('',label,categories,()=>garage('store',undefined,'',key))
+   btn.setAttribute('aria-pressed',category===key)
+  }
+  if(category==='shades')return shadeShop(add,body,focus,message==='removed')
  }
  if(message)add('g-note',message)
  if(tab==='gear'){
@@ -2840,14 +2993,12 @@ else if(reason==='wreck')body+='<small class="low">내구도가 0%가 되어 운
 body+='<small>남은 하루 체력 '+data.stamina+'%'+(runLevel>0?' · 내구도 '+health(runLevel)+'%':'')+' · 포트홀 점프 '+pitsCleared+'회</small>'
 if(balance<0)body+='<small>잔액이 부족해 보유금까지만 차감했어요</small>'
 body+='<small>'+(next?(data.cash>=nextCost?next.name+(nextWreck?' 수리 가능!':' 구매 가능!'):next.name+(nextWreck?' 수리까지 ':'까지 ')+won(nextCost-data.cash)):'최고 일급 '+won(data.bestDay))+'</small>'
-body+='<div class="name-inline"><label for="endName">순위표 이름</label><input id="endName" class="name-input" type="text" maxlength="12" placeholder="이름 입력" autocomplete="off"></div><div id="nameErr" class="name-err"></div>'
 let submitting=false
 const goBoard=()=>{
  if(submitting)return
- let input=$('endName'),err=$('nameErr'),val=input.value.trim().slice(0,12)
- if(!val){err.textContent='이름을 입력해 주세요!';input.focus();tone(220,.08);return}
  submitting=true
- data.name=val;entry.name=val;sortBoard();save()
+ const val=data.name
+ entry.name=val;sortBoard();save()
  tone(880,.12)
  let postReq=apiBoard('POST',{name:val,pay:entry.pay,count:entry.count,ride:entry.ride,day:entry.day,scope:'today'})
  showAd(async()=>{
@@ -2859,10 +3010,12 @@ const goBoard=()=>{
  },'🏆 일급 순위표 보기 ▶')
 }
 let title=reason==='stamina'?'🥵 체력 방전 · 종료':reason==='wreck'?(motorbike(runLevel)?'💥 '+levels[runLevel].name+' 폐차 · 종료':'💥 내구도 0% · 종료'):reason==='bankrupt'?'💸 수익 0원 이하 · 종료':abandoned?'조기 퇴근':'오늘의 정산'
-modal(title,body,[['🏆 일급 순위표 보기 ▶',goBoard,false,'big']])
-let endInput=$('endName')
-endInput.value=data.name
-endInput.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();goBoard()}}}
+const showSummary=()=>{
+ show('end')
+ modal(title,body+riderNameBar(),[['🏆 일급 순위표 보기 ▶',goBoard,false,'big']])
+ $('editNameBtn').onclick=()=>askName(goBoard,'닉네임 등록','등록하고 순위표 보기',showSummary)
+}
+showSummary()}
 function skyAt(elapsed){for(let [a,b,k] of weatherTimes)if(elapsed>=a&&elapsed<b)return k;return 0}
 function step(dt){
 timer-=dt
@@ -3087,6 +3240,7 @@ function clearPoop(byUser=false){
 function spawnPoop(){
  let pw=$('poopWrap'),pc=$('poopCanvas')
  if(!pw||!pc)return
+ pc.style.opacity=data.shades?'0.9':'1'
  pw.hidden=false;pw.style.opacity='1'
  let rect=pw.getBoundingClientRect()
  let cw=Math.max(180,Math.round(rect.width||W)),ch=Math.max(180,Math.round(rect.height||H*.6))
