@@ -331,13 +331,13 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
 .g-list,.g-list *{touch-action:pan-x pan-y}
 .g-list button{flex:none;min-width:90px;border:1.5px solid transparent;font-size:13px;line-height:1.3;background:#f6f6fa}
 .g-list button[aria-pressed=true]{background:#fff5ed;border-color:#fa732d;color:#af3a0c}
-.g-list canvas{position:static;width:42px;height:40px;display:block;margin:0 auto 4px;image-rendering:pixelated}
+.g-list canvas{position:static;width:54px;height:54px;display:block;margin:0 auto 3px;image-rendering:auto}
 .g-price{text-align:center}
 .g-price .road{max-width:none;margin:6px 0}
 .g-note{background:#e3faf1;color:#14694a;border-radius:12px;padding:10px;text-align:center;font-size:13px}
 .g-empty{text-align:center;padding:25px 0}
 .g-empty strong{display:block;font-size:18px;margin-bottom:6px}
-@media(max-height:690px){.g-body{gap:8px;padding-top:9px}.g-stage{padding:6px 0}.g-stage canvas{height:112px}.garage header{padding-block:6px}.g-list canvas{height:30px;width:31px}}
+@media(max-height:690px){.g-body{gap:8px;padding-top:9px}.g-stage{padding:6px 0}.g-stage canvas{height:112px}.garage header{padding-block:6px}.g-list canvas{height:40px;width:40px}}
 </style>
 <main id="game"><div id="boot-note">게임을 준비하고 있어요<br>이 안내가 계속 보이면 파일 미리보기에서 실행이 제한된 상태일 수 있어요<br>브라우저에서 게임 페이지를 열어 주세요</div>
 <canvas id="sky"></canvas><canvas id="world"></canvas><canvas id="front"></canvas>
@@ -1897,6 +1897,7 @@ async function init(){
   }catch(e){console.warn(e);gl=null;$('world').style.display='none'}
  }
  await sdkBoot
+ if(tour&&mode==='shop')document.querySelector('.g-list')?.refreshPreviews?.()
  if(oneSDK&&oneReady){
   oneSDK.setLoadingProgress(100)
   try{await oneSDK.startGameAsync()}catch(e){console.warn('ONE store startGameAsync:',e)}
@@ -1906,6 +1907,7 @@ function resize(){
 W=$('game').clientWidth;H=$('game').clientHeight;ratio=Math.min(devicePixelRatio,1.7);$('game').style.setProperty('--cw',W/100+'px');$('game').style.setProperty('--ch',H/100+'px');Y=H*.32;F=.78*H;scale=W/H/1.316
 for(let id of ['sky','front']){let a=$(id);a.width=W*ratio;a.height=H*ratio;a.getContext('2d').setTransform(ratio,0,0,ratio,0,0)}
 if(gl){gl.setPixelRatio(ratio);gl.setSize(W,H,false);cam.aspect=W/H;cam.fov=360/Math.PI*Math.atan(H/2/F);cam.setViewOffset(W,H,0,H/2-Y,W,H)}
+if(mode==='shop')document.querySelector('.g-list')?.onscroll?.()
 }
 function object(k,a,z,w,h,b=0,angle=0){
 h*=.53;b*=.53;if(gl){
@@ -2426,6 +2428,67 @@ function cargoShop(flashMsg=''){
  btns.push(['강화로',gear,false,cur>=4?'big':''],['홈으로',home])
  modal('📦 오토바이 배달통',body,btns)
 }
+// Share a single studio capture between the large preview and the vehicle strip.
+const ridePreviews=new Map()
+const previewLook=id=>[data.dog,data.helmet,motorbike(id)?data.cargo:0].join('/')
+function ridePreview(id){
+ const look=previewLook(id)
+ const cached=ridePreviews.get(id)
+ if(cached?.look===look)return cached.image
+ const image=document.createElement('canvas')
+ image.width=image.height=400
+ tour(id)
+ const src=$('world'),side=Math.min(src.width,src.height)
+ image.getContext('2d').drawImage(src,(src.width-side)/2,(src.height-side)/2,side,side,0,0,400,400)
+ ridePreviews.set(id,{look,image})
+ return image
+}
+function garagePreviews(strip,hero,current,ids){
+ const paint=(canvas,id)=>{
+  const ctx=canvas.getContext('2d')
+  ctx.clearRect(0,0,canvas.width,canvas.height)
+  ctx.imageSmoothingEnabled=true
+  ctx.imageSmoothingQuality='high'
+  ctx.drawImage(ridePreview(id),0,0,canvas.width,canvas.height)
+ }
+ const pending=new Map()
+ ids.forEach((id,index)=>{
+  const canvas=document.createElement('canvas')
+  canvas.width=canvas.height=162
+  canvas.hidden=true
+  strip.children[index].prepend(canvas)
+  pending.set(id,canvas)
+ })
+ // Render only visible thumbnails, at most one new model per frame.
+ let scheduled=false
+ function update(){
+  scheduled=false
+  if(mode!=='shop'||!strip.isConnected)return
+  const left=strip.scrollLeft,right=left+strip.clientWidth
+  for(const [id,canvas] of pending){
+   const item=canvas.parentElement
+   if(item.offsetLeft+item.offsetWidth<=left||item.offsetLeft>=right)continue
+   paint(canvas,id)
+   pending.delete(id)
+   schedule()
+   break
+  }
+ }
+ function schedule(){
+  if(!scheduled&&pending.size){scheduled=true;requestAnimationFrame(update)}
+ }
+ strip.refreshPreviews=()=>{
+  paint(hero,current)
+  for(const [id,canvas] of pending){
+   canvas.hidden=false
+   if(ridePreviews.get(id)?.look===previewLook(id)){paint(canvas,id);pending.delete(id)}
+  }
+  strip.onscroll=schedule
+  schedule()
+ }
+ if(tour)strip.refreshPreviews()
+ else hero.getContext('2d').drawImage(rideIcon(current),0,8,400,384)
+}
 function shop(){home();garage('owned')}
 function market(){garage('store')}
 function gear(){garage('gear')}
@@ -2481,14 +2544,6 @@ function garage(tab,focus,message=''){
  const state=i===selected?'탑승 중':owns(i)?'보유 중':wreck?'폐차':sold?'판매됨':locked?'잠김':data.cash<lv.cost?'다음 탈것':'구매 가능'
  const go=j=>garage(tab,j)
  const stage=add('g-stage',`<canvas width="400" height="400" aria-label="${lv.name} 미리보기"></canvas><small>Lv.${i+1} · ${state}</small><strong>${lv.name}</strong>`)
- const canvas=stage.querySelector('canvas'),ctx=canvas.getContext('2d')
- if(tour){
-  tour(i)
-  const src=$('world'),side=Math.min(src.width,src.height)
-  ctx.drawImage(src,(src.width-side)/2,(src.height-side)/2,side,side,0,0,400,400)
- }else{
-  ctx.imageSmoothingEnabled=false;ctx.drawImage(rideIcon(i),0,8,400,384)
- }
  for(const dir of [-1,1]){
   const next=list[pos+dir]
   const arrow=add('',dir<0?'‹':'›',stage,()=>go(next),next===undefined)
@@ -2528,9 +2583,9 @@ function garage(tab,focus,message=''){
  for(const id of list){
   const tag=id===selected?'탑승 중':isSold(id)?'재구매':isWrecked(id)?'폐차':owns(id)?'보유':id>target?'🔒 잠김':man(levels[id].cost)
   const item=add('',levels[id].name+'<small>'+tag+'</small>',strip,()=>go(id))
-  item.prepend(rideIcon(id))
   item.setAttribute('aria-pressed',id===i)
  }
+ garagePreviews(strip,stage.querySelector('canvas'),i,list)
  const active=strip.children[pos]
  strip.scrollLeft=active.offsetLeft-strip.offsetLeft-(strip.clientWidth-active.offsetWidth)/2
 }
