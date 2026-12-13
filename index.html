@@ -149,14 +149,39 @@ button,#rank,article,.summary{border-radius:18px}
 #drive.launch #task,#drive.launch #daily,#drive.launch #raceHud{visibility:hidden}#drive.launch+#toast{top:12%}
 #drive #course{position:absolute;inset:auto 2.7% 16% auto;width:23%;height:auto;pointer-events:none}
 #drive.launch #course{display:none}
-#drive #daily{top:10%;width:92%;padding:5px 8px;display:flex;align-items:center;justify-content:space-between;background:#211b3ada;border-radius:14px;font-size:min(3.6vw,1.8vh);box-shadow:0 2px 2px #40204045}
+#homeStamina{position:absolute;bottom:11.3%;width:90%;display:flex;align-items:center;gap:8px;padding:6px 11px;border-radius:16px;background:#241c3deb;color:#fff8e6;border:2px solid #211c2c;box-shadow:0 3px #211c2c;font-size:min(3.3vw,1.65vh);z-index:3}
+#homeStamina.low{background:#6e1d2deb;border-color:#ff7272}
+#homeStamina .st-lbl{white-space:nowrap;font-weight:850;color:#ffe66d}
+#homeStamina .st-track{flex:1;height:10px;border-radius:99px;background:#ffffff2b;overflow:hidden;border:1px solid #ffffff30}
+#homeStamina .st-fill{display:block;height:100%;border-radius:inherit;transition:width .2s}
+#homeStamina .st-val{white-space:nowrap;font-weight:900;min-width:2.8em;text-align:right}
+#homeStamina .st-cta{white-space:nowrap;background:#ffda36;color:#241d3d;padding:2px 8px;border-radius:99px;font-size:min(2.9vw,1.45vh);font-weight:900}
+#homeStamina.low .st-cta{background:#ff5b6b;color:#fff}
+#drive #daily{top:9.5%;width:92%;padding:5px 9px;display:flex;flex-direction:column;align-items:stretch;gap:4px;background:#211b3ada;border-radius:14px;font-size:min(3.5vw,1.75vh);box-shadow:0 2px 2px #40204045}
+#drive .daily-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#drive .stamina-row{display:flex;align-items:center;gap:7px;font-size:min(3vw,1.48vh);color:#e9f8ff}
+#drive .stamina-row.low{color:#ff9aa6}
+#drive .stamina-track{flex:1;height:8px;border-radius:99px;background:#ffffff29;overflow:hidden;border:1px solid #ffffff2e}
+#drive .stamina-fill{display:block;height:100%;border-radius:inherit;background:#2de39d;transition:width .12s linear}
+#drive .stamina-pct{min-width:2.7em;text-align:right;font-weight:900}
 #drive #progress{display:none}
-#drive #skyInfo{margin:0;font-size:min(3.3vw,1.63vh)}
-#drive #task{top:15.3%;background:#241935dd;color:#fff7cb;border:1.8px solid #fff2c4;padding:6px 13px;font-size:min(3.7vw,1.8vh)}
+#drive #skyInfo{margin:0;font-size:min(3.2vw,1.58vh)}
+#drive #task{top:17.8%;background:#241935dd;color:#fff7cb;border:1.8px solid #fff2c4;padding:5px 13px;font-size:min(3.6vw,1.75vh)}
+#drinkBtn{position:absolute;right:2.7%;bottom:calc(16.5% + 23cqw + 8px);padding:6px 10px;border-radius:16px;background:linear-gradient(#74ffd2,#24d9a6);color:#182436;border:2px solid #211c2c;box-shadow:0 3px #211c2c;font-size:min(3.2vw,1.58vh);font-weight:900;z-index:3;white-space:nowrap}
+#drinkBtn.urgent{background:linear-gradient(#ffe45e,#ff8c3b);animation:drinkPulse .75s ease-in-out infinite}
+@keyframes drinkPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+#drive.launch #drinkBtn{display:none}
+.stamina-card{background:#231b3c;color:#fff9ec;border-radius:15px;padding:10px 12px;margin:8px 0;text-align:left;border:2px solid #211c2c}
+.stamina-card-top{display:flex;justify-content:space-between;align-items:center;font-size:min(3.6vw,1.8vh);font-weight:850;margin-bottom:6px}
+.stamina-card-top b{color:#ffe45c}
+.stamina-card-track{height:11px;border-radius:99px;background:#ffffff2a;overflow:hidden}
+.stamina-card-fill{display:block;height:100%;border-radius:inherit;transition:width .25s}
+.stamina-card small{color:#cfe4ff;margin:5px 0 0;font-size:min(3.1vw,1.55vh)}
+.drink-flash{background:#dffef2;color:#0e6b53;border:2px solid #26c497;border-radius:12px;padding:6px 10px;margin:6px 0;font-size:min(3.4vw,1.7vh);font-weight:850}
 #drive #raceHud{border:2px solid #271733;border-radius:15px;box-shadow:0 3px 0 #2c1d46;background:#fffafaed;color:#331934;line-height:1.1;font-weight:1000;font-size:min(3.3vw,1.64vh);text-align:center;bottom:16.5%}
 #raceHud b{color:#ed2950;font:italic 1000 min(7vw,3.7vh) Arial}
 #raceHud strong{font:italic 1000 min(5vw,2.45vh) Arial;color:#402b5f}
-#toast:not(:empty){top:22%;font-size:min(4.3vw,2.24vh);border-radius:18px}
+#toast:not(:empty){top:23.8%;font-size:min(4.3vw,2.24vh);border-radius:18px}
 #drive.launch+#toast:not(:empty){top:12%}
 #drive footer button{height:min(7.4vh,17vw);border-radius:20px;background:#fffcf3e8;box-shadow:0 3px 0 #2f183b}
 
@@ -167,7 +192,7 @@ button,#rank,article,.summary{border-radius:18px}
 #demo,#backRide{top:38%;font-size:min(2.9vw,1.46vh);padding:6px 8px}
 #dogs{top:68.25%;height:11.8%}
 #dogs canvas{width:min(96%,7.5vh)}
-#hint{bottom:16.15%}
+#hint{bottom:16.8%}
 #career{top:28.45%}
 #career p{margin:1px}
 #career strong{font-size:min(4.8vw,2.48vh)}
@@ -183,15 +208,18 @@ button,#rank,article,.summary{border-radius:18px}
  #home h1{top:15.15%;width:min(94%,calc(35 * var(--ch,1vh)))}
  #rank{padding:5px 12px}
  #drive #raceHud{padding:5px 7px}
- #drive #task{padding:4px 8px;top:15.75%}
+ #drive #task{padding:4px 8px;top:18.3%}
+ #homeStamina{padding:4px 9px;bottom:11.1%}
  #drive #danger{padding:4px 8px}
 }
 @media(max-height:525px){
  header .pill,#sound,#pause,#boardBtn{height:7.1dvh;padding:0 6px;font-size:3.2dvh;border-width:2px}
  header i{width:4.5dvh;height:4.5dvh;font-size:3dvh}
  #rank{padding:2px 9px}
- #drive #daily{padding:2px 6px}
- #drive #task{top:16.3%}
+ #drive #daily{padding:2px 6px;gap:2px}
+ #drive #task{top:19%}
+ #homeStamina{padding:3px 8px;bottom:10.8%}
+ #hint{bottom:16.3%}
  #drive #danger{padding:2px 5px}
  #drive #raceHud{padding:3px 6px}
  #home h1{width:calc(33 * var(--ch,1vh))}
@@ -301,18 +329,20 @@ button,#rank,article,.summary{border-radius:18px}
     </g>
   </g>
 </svg>
-</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="helmetBtn" aria-pressed="true">🪖 하이바 ON</button><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>바둑이</button></div><div id="hint">2분 근무 + 체력 남으면 30초 야간배달!</div><footer><button id="shop">차고</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
-<section id="drive" hidden><div id="copFlash"></div><canvas width="240" height="240" id="course"></canvas><div id="raceHud"></div><div id="task"></div><div id="daily"><span id="income"></span><div id="skyInfo"></div><progress id="progress" value="0" max="50000"></progress></div><div id="danger" hidden></div><footer><button id="left">◀</button><button id="jump" aria-label="점프">↑ 점프</button><button id="right">▶</button></footer></section>
+</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div><button id="helmetBtn" aria-pressed="true">🪖 하이바 ON</button><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><canvas width="160" height="160" id="dogPic1"></canvas>시바견</button><button id="dog3" aria-pressed="false"><canvas width="160" height="160" id="dogPic3"></canvas>실버푸들</button><button id="dog2" aria-pressed="false"><canvas width="160" height="160" id="dogPic2"></canvas>블랙탄</button><button id="dog0" aria-pressed="false"><canvas width="160" height="160" id="dogPic0"></canvas>바둑이</button></div><div id="hint">2분 근무 + 체력 남으면 30초 야간배달!</div><button id="homeStamina" type="button" aria-label="하루 체력 충전"></button><footer><button id="shop">상점</button><button id="start" class="big">배달 시작 ▶</button></footer></section>
+<section id="drive" hidden><div id="copFlash"></div><canvas width="240" height="240" id="course"></canvas><button id="drinkBtn" type="button" hidden></button><div id="raceHud"></div><div id="task"></div><div id="daily"><div class="daily-top"><span id="income"></span><div id="skyInfo"></div></div><div class="stamina-row" id="staminaRow"><span>⚡ 하루 체력</span><div class="stamina-track"><em class="stamina-fill" id="staminaFill"></em></div><span class="stamina-pct" id="staminaPct">100%</span></div><progress id="progress" value="0" max="50000"></progress></div><div id="danger" hidden></div><footer><button id="left">◀</button><button id="jump" aria-label="점프">↑ 점프</button><button id="right">▶</button></footer></section>
 <div id="toast"></div><section id="dialog" hidden><article id="card"></article></section>
 </main>
 <script>
 if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){let q=Array.isArray(r)?r:[r,r,r,r];q=[0,1,2,3].map(i=>Math.max(0,Math.min(q[i]||0,w/2,h/2)));this.moveTo(x+q[0],y);this.lineTo(x+w-q[1],y);this.quadraticCurveTo(x+w,y,x+w,y+q[1]);this.lineTo(x+w,y+h-q[2]);this.quadraticCurveTo(x+w,y+h,x+w-q[2],y+h);this.lineTo(x+q[3],y+h);this.quadraticCurveTo(x,y+h,x,y+h-q[3]);this.lineTo(x,y+q[0]);this.quadraticCurveTo(x,y,x+q[0],y);this.closePath();return this}}
 const $=id=>document.getElementById(id),ink='#231d39',gold='#ffcf28',mint='#12e2c0',cream='#fff8e2'
-let data={cash:0,total:0,best:0,motor:0,box:0,shield:0,level:0,bestDay:0,days:0,name:'',board:[],helmet:true}
+let data={cash:0,total:0,best:0,motor:0,box:0,shield:0,level:0,bestDay:0,days:0,name:'',board:[],helmet:true,stamina:100,drinks:0}
 try{Object.assign(data,JSON.parse(localStorage.riderV2))}catch{}
 for(let k of ['cash','total','best','motor','box','shield','level','bestDay','days'])if(!Number.isFinite(data[k])||data[k]<0)data[k]=0;
 for(let k of ['motor','box','shield'])data[k]=Math.min(4,Math.floor(data[k]));
 data.helmet=data.helmet!==false
+data.stamina=Number.isFinite(data.stamina)?Math.max(0,Math.min(100,Math.round(data.stamina))):100
+data.drinks=Number.isFinite(data.drinks)?Math.max(0,Math.min(5,Math.floor(data.drinks))):0
 if(typeof data.name!=='string')data.name=''
 data.name=data.name.trim().slice(0,12)
 if(!Array.isArray(data.board))data.board=[]
@@ -374,8 +404,14 @@ function repairCost(i){
 function damagedCount(){return levels.filter((_,i)=>motorbike(i)&&i<=data.level&&data.durability[i]<100).length}
 function health(i){return trial?trialHealth:motorbike(i)?data.durability[i]:runHp}
 function healthCaption(i){
+ if(i===0)return ''
  let hp=health(i)
- return '<div class="hp'+(hp<=damage*2?' low':'')+'">'+(i===0?'체력 ':'내구도 ')+hp+'%<span><em style="width:'+hp+'%"></em></span></div>'
+ return '<div class="hp'+(hp<=damage*2?' low':'')+'">내구도 '+hp+'%<span><em style="width:'+hp+'%"></em></span></div>'
+}
+function staminaColor(v){return v<=25?'#ff4d5e':v<=50?'#ffbe3b':'#2de39d'}
+function staminaBarHtml(v,drinks=data.drinks){
+ let pct=Math.max(0,Math.min(100,Math.round(v)))
+ return '<div class="stamina-card"><div class="stamina-card-top"><span>⚡ 하루 체력</span><b>'+pct+'%</b></div><div class="stamina-card-track"><em class="stamina-card-fill" style="width:'+pct+'%;background:'+staminaColor(pct)+'"></em></div><small>휴대용 에너지드링크 '+drinks+' / 5개 · 체력 0% 시 즉시 운행 종료</small></div>'
 }
 let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[],wearHelmet=data.helmet,dangerBonus=0,policeFines=0,copPlan=[],copBurst=0,catThefts=0,catPlan=[],cat=null,nightShift=false,nightCount=0,lastStage=-1
 const loss=24000,fine=20000,riskBonus=500,catLoss=20000,nightBonus=1500,platformFee=500
@@ -441,6 +477,7 @@ function catAlert(){
 }
 function catLungeSfx(){tone(1180,.06);setTimeout(()=>tone(1520,.08),65)}
 function catSteal(){tone(420,.1);setTimeout(()=>tone(310,.14),100);setTimeout(()=>tone(210,.22),210)}
+function drinkSfx(){tone(660,.08);setTimeout(()=>tone(880,.09),80);setTimeout(()=>tone(1180,.14),165)}
 const bgmTracks=['bgm/bgm1.mp3','bgm/bgm2.mp3','bgm/bgm3.mp3','bgm/bgm4.mp3']
 const bgm=new Audio();bgm.loop=true;bgm.volume=.16;bgm.preload='auto'
 let lastBgm=-1
@@ -585,12 +622,42 @@ function dayBlend(){
  let dark=clamp((e-45)/75,0,.82)
  return {i,j,u,dark}
 }
-let passedPit=null,passedCop=null,jumping=0,bump=0,trialHealth=100,runHp=100,startingRide=0,wrecks=[],pitsHit=0,pitsCleared=0,nextPit=0,lastGoalLane=0
+let passedPit=null,passedCop=null,jumping=0,bump=0,trialHealth=100,runHp=100,runStamina=100,trialStamina=100,trialDrinks=1,staminaWarned=false,startingRide=0,wrecks=[],pitsHit=0,pitsCleared=0,nextPit=0,lastGoalLane=0
+function currentStamina(){return mode==='run'||mode==='pause'?(trial?trialStamina:runStamina):data.stamina}
+function currentDrinks(){return trial?trialDrinks:data.drinks}
+function drainStamina(amt){
+ if(settled||amt<=0)return
+ let next=clamp((trial?trialStamina:runStamina)-amt,0,100)
+ if(trial)trialStamina=next
+ else{runStamina=next;data.stamina=Math.round(next)}
+ if(!staminaWarned&&next>0&&next<=25){
+  staminaWarned=true;tone(320,.12)
+  toast(currentDrinks()>0?'🥵 체력 부족! 우측 드링크 버튼으로 충전하세요!':'🥵 하루 체력이 얼마 남지 않았어요!',true)
+ }
+ if(next<=0){
+  if(!trial){data.stamina=0;save()}
+  finish(true,'stamina')
+ }
+}
+function useDrink(){
+ if(mode!=='run'||intro>0||settled)return
+ let cnt=currentDrinks()
+ if(cnt<=0){toast('휴대용 에너지드링크가 없어요!',true);return}
+ let cur=currentStamina()
+ if(cur>=98){toast('⚡ 체력이 이미 가득 차 있어요!');return}
+ let next=clamp(cur+50,0,100)
+ if(trial){trialDrinks--;trialStamina=next}
+ else{data.drinks--;runStamina=next;data.stamina=Math.round(next);save()}
+ if(next>30)staminaWarned=false
+ drinkSfx()
+ toast('⚡ 에너지드링크 원샷! 체력 +50% 회복!')
+ refresh()
+}
 const clockText=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function arc(){let u=clamp(1-(jumping-recovery)/airTime,0,1);return 4*u*(1-u)}
 function jump(){
  if(mode!=='run'||intro>0||stun>0||jumping>0)return
- jumping=airTime+recovery;tone(660,.095);jumpUI()
+ jumping=airTime+recovery;tone(660,.095);drainStamina(1);if(!settled)jumpUI()
 }
 function jumpUI(){
  let hole=rows.find(r=>r.type==='pit'&&!r.done),cop=rows.find(r=>r.type==='cop'&&!r.done),chase=cat&&cat.state==='chase',warn=$('danger'),button=$('jump')
@@ -1606,13 +1673,23 @@ let running=mode==='run'||mode==='pause',lv=levels[selected],nextIdx=nextPurchas
 $('money').textContent=Math.max(0,data.cash+(running&&!trial?pay:0)).toLocaleString('ko-KR')
 if(!running){
 let hb=$('helmetBtn');hb.textContent=data.helmet?'🪖 하이바 ON':'💨 하이바 OFF';hb.setAttribute('aria-pressed',String(data.helmet))
+let hs=$('homeStamina'),stPct=Math.round(data.stamina)
+hs.className=stPct<=25?'low':''
+hs.innerHTML='<span class="st-lbl">⚡ 하루 체력</span><span class="st-track"><em class="st-fill" style="width:'+stPct+'%;background:'+staminaColor(stPct)+'"></em></span><span class="st-val">'+stPct+'%</span><span class="st-cta">'+(data.drinks?'🥤'+data.drinks+' · ':'')+'충전 ▸</span>'
 $('rank').textContent=showBike?'PCX · 무료 시승':'Lv.'+(selected+1)+' '+lv.name+(motorbike(selected)?' · 내구도 '+health(selected)+'%':' · 탈것 보기')
 $('career').innerHTML='<strong>'+(next?data.cash>=nextCost?next.name+(nextWreck?' 수리 가능':' 구매 가능'):next.name+(nextWreck?' 수리까지 ':'까지 ')+won(nextCost-data.cash):'최고 일급 '+won(data.bestDay))+'</strong><p>“'+lv.quote+'”</p><small>기본 '+won(lv.fee)+' / 건 · 누적 '+data.total+'건</small>'
-$('hint').textContent=motorbike(selected)&&health(selected)<=40?'⚠ 내구도 '+health(selected)+'%! 차고 정비소에서 미리 수리하세요!':next&&data.cash>=nextCost?'차고에서 '+next.name+(nextWreck?' 수리 가능!':' 구매 가능!'):'배달 한 건에 '+won(lv.fee+data.box*800+(data.helmet?0:riskBonus))+'부터 · 2분 근무 + 야간 30초!'
-if(!next&&levels.every((_,i)=>owns(i))&&!(motorbike(selected)&&health(selected)<=40))$('hint').textContent='모든 탈것 수집 완료 · 야간배달 & 최고 일급 도전!'
+$('hint').textContent=stPct<=25?'🥵 하루 체력 '+stPct+'%! 상점에서 에너지드링크로 채우세요!':motorbike(selected)&&health(selected)<=40?'⚠ 내구도 '+health(selected)+'%! 상점 정비소에서 미리 수리하세요!':next&&data.cash>=nextCost?'상점에서 '+next.name+(nextWreck?' 수리 가능!':' 구매 가능!'):'배달 한 건에 '+won(lv.fee+data.box*800+(data.helmet?0:riskBonus))+'부터 · 2분 근무 + 야간 30초!'
+if(!next&&levels.every((_,i)=>owns(i))&&stPct>25&&!(motorbike(selected)&&health(selected)<=40))$('hint').textContent='모든 탈것 수집 완료 · 야간배달 & 최고 일급 도전!'
 return}
 $('raceHud').innerHTML='<b>'+rank+'</b> / 4'+(trial?' 시승':'')+'<br><strong>'+Math.round(velocity*([.8,1.5,1.85,2.15,3.2,3.45,3.8,4,4.15,4.35,4.5,4.65,4.85,5.05,5.3][runLevel]))+'</strong> km/h<small>Lv.'+(runLevel+1)+' '+levels[runLevel].name+' · '+(wearHelmet?'🪖':'💨+500')+'</small>'+healthCaption(runLevel)
 jumpUI()
+let stNow=currentStamina(),stPct=Math.ceil(stNow),stFill=$('staminaFill'),stRow=$('staminaRow')
+stFill.style.width=clamp(stNow,0,100)+'%';stFill.style.background=staminaColor(stNow)
+$('staminaPct').textContent=stPct+'%'
+stRow.className=stNow<=25?'stamina-row low':'stamina-row'
+let dBtn=$('drinkBtn'),dCnt=currentDrinks()
+dBtn.hidden=dCnt<=0
+if(dCnt>0){dBtn.textContent='⚡ 드링크 +50% ('+dCnt+')';dBtn.className=stNow<=35?'urgent':''}
 
 $('task').textContent=(loaded?'🟢 배달':'🟡 픽업')+' '+(['왼쪽','중앙','오른쪽'][(rows.find(r=>r.type==='goal')||{l:0}).l+1])+' · '+count+'건'+(nightShift?' · 야간':'')+(rush&&!nightShift?' · 피크타임':'')
 $('clock').className=nightShift?'pill night':'pill'
@@ -1723,8 +1800,8 @@ function leaderboard(entry=null,fromRun=false,remoteRows=null,source=null,scope=
   let buttons
   if(fromRun){
    let nextIdx=nextPurchase(),next=levels[nextIdx],nextCost=next?(nextIdx<=data.level?repairCost(nextIdx):next.cost):0
-   let canShop=(next&&data.cash>=nextCost)||(motorbike(selected)&&health(selected)<100&&data.cash>=repairCost(selected))
-   buttons=[['차고로',shop,false,canShop?'big':''],['다시 배달하기',start,false,canShop?'':'big'],['홈으로',home]]
+   let canShop=(next&&data.cash>=nextCost)||(motorbike(selected)&&health(selected)<100&&data.cash>=repairCost(selected))||(data.stamina<=30&&data.cash>=2000)
+   buttons=[['상점으로',shop,false,canShop?'big':''],['다시 배달하기',start,false,canShop?'':'big'],['홈으로',home]]
   }else{
    buttons=[['홈으로',home,false,'big']]
   }
@@ -1796,11 +1873,44 @@ function replaceRide(i){
  show('shop')
  modal('🔧 '+lv.name+' 폐차 수리','<div class="summary">내구도 100% 복구 (차량가 15%)<strong>'+won(cost)+'</strong>보유 '+won(data.cash)+'</div><small>새로 사지 않고 수리해서 다시 탈 수 있어요!</small>',[['🔧 수리해서 복구하기',()=>repairBike(i,ladder),data.cash<cost,'big'],['목록으로',ladder]])
 }
+function drinkShop(returnTo=shop,flashMsg=''){
+ show('shop')
+ const buyNow=(cost,gain,label)=>{
+  if(data.cash<cost||data.stamina>=100)return
+  data.cash-=cost
+  data.stamina=Math.min(100,data.stamina+gain)
+  save();drinkSfx()
+  drinkShop(returnTo,'⚡ '+label+' 원샷! 하루 체력 '+data.stamina+'% 충전!')
+ }
+ const buyCarry=()=>{
+  if(data.cash<3500||data.drinks>=5)return
+  data.cash-=3500;data.drinks++
+  save();drinkSfx()
+  drinkShop(returnTo,'🎒 휴대용 에너지드링크 구매 완료! (보유 '+data.drinks+'/5개)')
+ }
+ const restFree=()=>{
+  data.stamina=Math.max(data.stamina,40)
+  save();tone(660,.12)
+  drinkShop(returnTo,'😴 잠깐 쪽잠으로 하루 체력 '+data.stamina+'% 회복!')
+ }
+ let body='보유 '+won(data.cash)+(flashMsg?'<div class="drink-flash">'+flashMsg+'</div>':'')+staminaBarHtml(data.stamina,data.drinks)
+ let btns=[
+  ['🧪 비타 드링크 · 2,000원<small>하루 체력 +30% 즉시 회복'+(data.stamina>=100?' (가득 참)':data.cash<2000?' · 잔액 부족':'')+'</small>',()=>buyNow(2000,30,'비타 드링크'),data.stamina>=100||data.cash<2000],
+  ['⚡ 에너지드링크 · 3,500원<small>하루 체력 +60% 즉시 회복'+(data.stamina>=100?' (가득 참)':data.cash<3500?' · 잔액 부족':'')+'</small>',()=>buyNow(3500,60,'에너지드링크'),data.stamina>=100||data.cash<3500,data.stamina<70&&data.cash>=3500?'big':''],
+  ['🔥 메가 에너지드링크 · 5,000원<small>하루 체력 100% 완충'+(data.stamina>=100?' (가득 참)':data.cash<5000?' · 잔액 부족':'')+'</small>',()=>buyNow(5000,100,'메가 에너지드링크'),data.stamina>=100||data.cash<5000,data.stamina<=30&&data.cash>=5000?'big':''],
+  ['🎒 휴대용 에너지드링크 · 3,500원 ('+data.drinks+'/5)<small>배달 중 터치(또는 E키)로 체력 +50% 회복'+(data.drinks>=5?' · 최대 보유':data.cash<3500?' · 잔액 부족':'')+'</small>',buyCarry,data.drinks>=5||data.cash<3500]
+ ]
+ if(data.stamina<40)btns.push(['😴 무료 쪽잠 휴식 (40%까지 회복)<small>잔액이 부족할 때 잠시 쉬고 출발할 수 있어요</small>',restFree])
+ btns.push(returnTo===home?['홈으로',home,false,data.stamina>=70?'big':'']:['상점으로',shop,false,data.stamina>=70?'big':''])
+ if(returnTo!==home)btns.push(['홈으로',home])
+ modal('⚡ 에너지드링크 상점',body,btns)
+}
 function shop(){
 home();show('shop')
 let i=nextPurchase(),n=levels[i],lv=levels[selected],isWreck=n&&i<=data.level
-let body='<span class="badge">Lv.'+(selected+1)+' '+lv.name+'</span><br>보유 '+won(data.cash)+(motorbike(selected)?'<small>내구도 '+health(selected)+'% · 0%가 되면 폐차 (정비소에서 수리 가능)</small>':'')
+let body='<span class="badge">Lv.'+(selected+1)+' '+lv.name+'</span><br>보유 '+won(data.cash)+(motorbike(selected)?'<small>내구도 '+health(selected)+'% · 0%가 되면 폐차 (정비소에서 수리 가능)</small>':'')+staminaBarHtml(data.stamina,data.drinks)
 let actions=[]
+actions.push(['⚡ 에너지드링크 상점 (체력 '+Math.round(data.stamina)+'%'+(data.drinks?' · 휴대 '+data.drinks+'개':'')+')',()=>drinkShop(shop),false,data.stamina<=30?'big':''])
 if(motorbike(selected)&&health(selected)<100){
  let rc=repairCost(selected)
  actions.push(['🔧 '+lv.name+' 수리 ('+health(selected)+'%→100% · '+won(rc)+')',()=>repairBike(selected,shop),data.cash<rc,health(selected)<=40&&data.cash>=rc?'big':''])
@@ -1808,12 +1918,12 @@ if(motorbike(selected)&&health(selected)<100){
 if(n){
 let targetCost=isWreck?repairCost(i):n.cost,gap=Math.max(0,targetCost-data.cash)
 body+='<div class="summary">Lv.'+(i+1)+' · '+n.name+(isWreck?' 폐차 수리 (15%)':'')+'<strong>'+won(targetCost)+'</strong><small>기본 '+won(n.fee)+' / 건 · 속도 +'+Math.round((n.speed/levels[bestRide(i-1)].speed-1)*100)+'%</small><div class="road"><div style="width:'+Math.min(100,100*data.cash/targetCost)+'%"></div></div>'+(gap?won(gap)+' 더 모으기':isWreck?'수리 가능':'구매 가능')+'</div>'
-actions.push([isWreck?'🔧 '+n.name+' 폐차 수리하기':n.name+' 구매하기',()=>isWreck?repairBike(i,shop):purchase(i),gap>0,'big'])
+actions.push([isWreck?'🔧 '+n.name+' 폐차 수리하기':n.name+' 구매하기',()=>isWreck?repairBike(i,shop):purchase(i),gap>0,data.stamina>30?'big':''])
 }else if(levels.every((_,id)=>owns(id)))body+='<p>탈것 '+levels.length+'종 수집 완료!</p>'
 else body+='<p>정비소나 탈것 목록에서 폐차된 오토바이를 수리할 수 있어요.</p>'
 let dmg=damagedCount()
 if(data.level>=4)actions.push(['🔧 오토바이 정비소'+(dmg?' (수리 '+dmg+'대)':''),repairShop])
-modal('내 차고',body,[...actions,['보유 탈것 · 전체 목록',ladder],['장비 강화',gear],['홈으로',home]])}
+modal('내 차고 · 상점',body,[...actions,['보유 탈것 · 전체 목록',ladder],['장비 강화',gear],['홈으로',home]])}
 function gear(){
 show('gear')
 let opts=[['motor','기동력','이동 속도 +8%'],['box','보온 가방','건당 수입 +800원'],['shield','보호 장비','충돌 지연 0.2초 감소']].map(([k,n,d])=>{
@@ -1840,13 +1950,23 @@ function askHelmet(){
 function start(){
 if(showBike)previewRide(false)
 if(!trial&&!data.name){askName(()=>start());return}
+if(!trial&&data.stamina<=0){
+ show('shop')
+ let btns=[]
+ if(data.drinks>0)btns.push(['🎒 휴대용 드링크 마시고 출발 (+50%)',()=>{data.drinks--;data.stamina=50;save();drinkSfx();askHelmet()},false,'big'])
+ btns.push(['⚡ 에너지드링크 상점 가기',()=>drinkShop(home),false,data.drinks>0?'':'big'])
+ btns.push(['😴 무료 쪽잠 쉬기 (40% 회복 후 출발)',()=>{data.stamina=40;save();tone(660,.12);askHelmet()}])
+ btns.push(['돌아가기',home])
+ modal('🥵 하루 체력이 바닥났어요!',staminaBarHtml(0,data.drinks)+'<p>에너지드링크를 마시거나 잠깐 쉬어서 체력을 채워주세요!</p>',btns)
+ return
+}
 askHelmet()
 }
 function launch(useHelmet){
 wearHelmet=!!useHelmet
 if(!trial&&!owns(selected)){selected=bestRide()}
 sideSpeed=follow=drift=zoom=velocity=steering=travel=0;rank=4;finger=null;foes=[3.5,8,13]
-jumping=bump=pitsHit=pitsCleared=0;wrecks=[];passedPit=null;passedCop=null;startingRide=selected;trialHealth=100;runHp=100;nextPit=2.4
+jumping=bump=pitsHit=pitsCleared=0;wrecks=[];passedPit=null;passedCop=null;startingRide=selected;trialHealth=100;runHp=100;runStamina=data.stamina;trialStamina=100;trialDrinks=1;staminaWarned=false;nextPit=2.4
 dangerBonus=0;policeFines=0;copBurst=0;catThefts=0;cat=null;nightShift=false;nightCount=0;lastStage=0
 let totalSpan=roundTime+nightTime
 // Police dog patrol across the 2m+30s shift: ~35% none, ~40% 1, ~20% 2, ~5% 3.
@@ -1901,11 +2021,18 @@ function rollOverPit(airLeft){
   pitsCleared++;tone(990,.09);toast('점프 성공!');return
  }
  pitsHit++;bump=.42;tone(108,.21)
- let hp=Math.max(0,health(runLevel)-damage),stat=runLevel===0?'체력':'내구도'
+ if(runLevel===0){
+  drainStamina(10)
+  if(!settled)toast('포트홀! 하루 체력 −10%',true)
+  return
+ }
+ let hp=Math.max(0,health(runLevel)-damage)
  if(trial)trialHealth=hp
  else if(motorbike(runLevel)){data.durability[runLevel]=hp;save()}
  else runHp=hp
- if(hp){toast('포트홀! '+stat+' −'+damage+'%'+(hp<=damage?'\n한 번 더 부딪히면 운행 종료!':''),true);return}
+ drainStamina(5)
+ if(settled)return
+ if(hp){toast('포트홀! 내구도 −'+damage+'% · 체력 −5%'+(hp<=damage?'\n한 번 더 부딪히면 운행 종료!':''),true);return}
  if(motorbike(runLevel))wrecks.push(levels[runLevel].name)
  finish(true,'wreck')
 }
@@ -1914,8 +2041,9 @@ function finish(abandoned=false,reason=''){
 if(settled)return;settled=true
 let prize=abandoned?0:[0,5000,3000,1000,0][rank],feeCut=count*platformFee
 pay+=prize-feeCut
-if(trial){trial=false;selected=oldRide;rider();show('end');modal(reason==='wreck'?'💥 PCX 폐차 · 시승 종료':reason==='bankrupt'?'💸 수익 0원 이하 · 시승 종료':'PCX 시승 종료','최종 '+rank+'위 · 배달 '+count+'건<p>시승 순수입 '+won(pay)+' <small>(건당 수수료 −'+won(feeCut)+' 반영)</small></p><small>시승은 보유금과 내 오토바이 내구도에 영향을 주지 않아요</small>',[['정식 배달 시작',start,false,'big'],['홈으로',home]]);return}
+if(trial){trial=false;selected=oldRide;rider();show('end');modal(reason==='stamina'?'🥵 체력 방전 · 시승 종료':reason==='wreck'?'💥 PCX 폐차 · 시승 종료':reason==='bankrupt'?'💸 수익 0원 이하 · 시승 종료':'PCX 시승 종료','최종 '+rank+'위 · 배달 '+count+'건<p>시승 순수입 '+won(pay)+' <small>(건당 수수료 −'+won(feeCut)+' 반영)</small></p><small>시승은 보유금·체력·내구도에 영향을 주지 않아요</small>',[['정식 배달 시작',start,false,'big'],['홈으로',home]]);return}
 if(!owns(selected))selected=bestRide()
+data.stamina=Math.round(clamp(runStamina,0,100))
 let nextIdx=nextPurchase(),next=levels[nextIdx],nextWreck=next&&nextIdx<=data.level,nextCost=next?(nextWreck?repairCost(nextIdx):next.cost):0,balance=data.cash+pay
 data.cash=Math.max(0,balance);data.total+=count;data.best=Math.max(data.best,count);data.bestDay=Math.max(data.bestDay,pay);data.days++
 let now=new Date(),dateStr=(now.getMonth()+1)+'/'+now.getDate(),playDate=todayKST()
@@ -1923,10 +2051,11 @@ let entry={id:Date.now()+Math.random(),name:data.name||'익명 기사',pay:Math.
 data.board.push(entry);sortBoard();save();show('end');tone(800,.35)
 let line=(key,n)=>'<div><span>'+key+'</span><b>'+won(n)+'</b></div>'
 let body='<span class="badge">'+data.days+'일차 · '+levels[startingRide].name+' · '+(wearHelmet?'🪖 하이바':'💨 노하이바')+(nightShift?' · 🌙 야간':'')+' · '+count+'건</span><div class="receipt">'+line('기본료 · 가방 보너스',fares)+line(rank+'위 · 레이스 보너스',prize)+line('연속 배달 · 코인',chain+tips)+(nightCount?line('야간 할증 × '+nightCount,nightCount*nightBonus):'')+(!wearHelmet?line('위험수당 (미착용 × '+count+')',dangerBonus):'')+line('비 할증 × '+rain,rain*1000)+line('눈 할증 × '+snow,snow*2000)+'<section style="position:static;display:block" class="debit">'+line('배달 수수료 (500원 × '+count+'건)',-feeCut)+line('오배달 변상 × '+hits,-hits*loss)+(catThefts?line('도둑고양이 음식 배상 × '+catThefts,-catThefts*catLoss):'')+(!wearHelmet||policeFines?line('경찰견 범칙금 × '+policeFines,-policeFines*fine):'')+'</section></div><div class="summary">오늘 순수입<strong>'+won(pay)+'</strong>보유 '+won(data.cash)+'</div>'
+if(reason==='stamina')body+='<small class="low">하루 체력이 0%가 되어 강제 퇴근 처리됐어요 · 상점에서 에너지드링크로 충전하세요!</small>'
 if(reason==='bankrupt')body+='<small class="low">오늘 수익이 0원 이하가 되어 강제 퇴근 처리됐어요</small>'
-if(wrecks.length)body+='<small class="low">'+wrecks.join(', ')+' 폐차 · 차고 정비소에서 수리 가능!</small>'
-else if(reason==='wreck')body+='<small class="low">'+(runLevel===0?'체력':'내구도')+'이 0%가 되어 운행이 종료됐어요</small>'
-body+='<small>포트홀 점프 '+pitsCleared+'회 · 충격 '+pitsHit+'회 · '+(runLevel===0?'체력 ':'내구도 ')+health(runLevel)+'%</small>'
+if(wrecks.length)body+='<small class="low">'+wrecks.join(', ')+' 폐차 · 상점 정비소에서 수리 가능!</small>'
+else if(reason==='wreck')body+='<small class="low">내구도가 0%가 되어 운행이 종료됐어요</small>'
+body+='<small>남은 하루 체력 '+data.stamina+'%'+(runLevel>0?' · 내구도 '+health(runLevel)+'%':'')+' · 포트홀 점프 '+pitsCleared+'회</small>'
 if(balance<0)body+='<small>잔액이 부족해 보유금까지만 차감했어요</small>'
 body+='<small>'+(next?(data.cash>=nextCost?next.name+(nextWreck?' 수리 가능!':' 구매 가능!'):next.name+(nextWreck?' 수리까지 ':'까지 ')+won(nextCost-data.cash)):'최고 일급 '+won(data.bestDay))+'</small>'
 body+='<div class="name-inline"><label for="endName">순위표 이름</label><input id="endName" class="name-input" type="text" maxlength="12" placeholder="이름 입력" autocomplete="off"></div><div id="nameErr" class="name-err"></div>'
@@ -1944,7 +2073,7 @@ const goBoard=async()=>{
  if(res&&Array.isArray(res.rows))leaderboard(res.entry||entry,true,res.rows,'global','all')
  else leaderboard(entry,true,null,'local','all')
 }
-let title=reason==='wreck'?(motorbike(runLevel)?'💥 '+levels[runLevel].name+' 폐차 · 종료':'💥 '+(runLevel===0?'체력':'내구도')+' 0% · 종료'):reason==='bankrupt'?'💸 수익 0원 이하 · 종료':abandoned?'조기 퇴근':'오늘의 정산'
+let title=reason==='stamina'?'🥵 체력 방전 · 종료':reason==='wreck'?(motorbike(runLevel)?'💥 '+levels[runLevel].name+' 폐차 · 종료':'💥 내구도 0% · 종료'):reason==='bankrupt'?'💸 수익 0원 이하 · 종료':abandoned?'조기 퇴근':'오늘의 정산'
 modal(title,body,[['🏆 일급 순위표 보기 ▶',goBoard,false,'big']])
 let endInput=$('endName')
 endInput.value=data.name
@@ -1953,12 +2082,14 @@ function skyAt(elapsed){for(let [a,b,k] of weatherTimes)if(elapsed>=a&&elapsed<b
 function step(dt){
 timer-=dt
 if(timer<=0){
- if(!nightShift&&health(runLevel)>0){
+ if(!nightShift&&currentStamina()>0&&health(runLevel)>0){
   nightShift=true;timer=nightTime;rush=true;lastStage=4;if(finger)finger.since=nightTime
   tone(740,.1);setTimeout(()=>tone(990,.12),110);setTimeout(()=>tone(1320,.2),230)
   toast('🌙 체력 남았다! 야간배달 +30초 연장!\n야간 할증 +1,500원/건!')
  }else return finish()
 }
+drainStamina((nightShift?.85:.55)*dt)
+if(settled)return
 let elapsedNow=shiftElapsed()
 weather=skyAt(elapsedNow)
 if((notice-=dt)<0)$('toast').textContent='';
@@ -2019,8 +2150,9 @@ if(cat){
      if(Math.abs(cat.l-x)<.78&&jumping<=recovery&&loaded){
       loaded=false;catThefts++;pay-=catLoss;combo=0;bump=.45;catSteal()
       cat.state='flee';cat.dir=x>0?-1:1
+      drainStamina(5);if(settled)return
       if(pay<=0){finish(true,'bankrupt');return}
-      toast('🐱 도둑고양이가 음식을 훔쳐갔어요!\n음식값 배상 −20,000원',true)
+      toast('🐱 도둑고양이가 음식을 훔쳐갔어요!\n음식값 배상 −20,000원 · 체력 −5%',true)
      }else{
       cat.state='miss';cat.dir=cat.l>=x?1:-1;tone(960,.1)
       toast('🐱 도둑고양이 따돌림 성공!')
@@ -2056,7 +2188,7 @@ if(r.type==='pit'){
  continue
 }
 if(Math.abs(r.l-x)<(r.type==="cone"?.37:r.type==="coin"?.78:.52)){
-if(r.type=='cone'){drift=jumping=0;stun=1.2-data.shield*.2;combo=0;if(!loaded){tone(175);toast("쿵! 빈 가방 · 변상 없음",true);continue}hits++;loaded=false;pay-=loss;tone(120,.3);if(pay<=0){finish(true,'bankrupt');return}toast('오배달!!\n음식값 변상 −24,000원',true)}
+if(r.type=='cone'){drift=jumping=0;stun=1.2-data.shield*.2;combo=0;drainStamina(6);if(settled)return;if(!loaded){tone(175);toast("쿵! 빈 가방 · 체력 −6%",true);continue}hits++;loaded=false;pay-=loss;tone(120,.3);if(pay<=0){finish(true,'bankrupt');return}toast('오배달!!\n음식값 변상 −24,000원 · 체력 −6%',true)}
 else if(r.type=='coin'){pay+=1000;tips+=1000;tone(1050);toast('🪙 코인 +1,000원')}
 else if(!loaded){loaded=true;tone(740);toast('픽업 완료 · 기본 '+won(levels[runLevel].fee+data.box*800+(wearHelmet?0:riskBonus)+(nightShift?nightBonus:0)))}
 else{loaded=false;count++;combo++;let base=levels[runLevel].fee+data.box*800,extra=Math.min(combo-1,5)*200,risk=wearHelmet?0:riskBonus,nBonus=nightShift?nightBonus:0,price=base+extra+weather*1000+risk+nBonus;fares+=base;chain+=extra;dangerBonus+=risk;if(nightShift)nightCount++;if(weather===1)rain++;if(weather===2)snow++;pay+=price;tone(1200);let sub=[];if(nBonus)sub.push('야간 +1,500원');if(weather)sub.push('기상할증 '+won(weather*1000));if(risk)sub.push('위험수당 '+won(risk));toast('배달 완료 +'+won(price)+(sub.length?'\n'+sub.join(' · ')+' 포함':''))}
@@ -2072,6 +2204,8 @@ $('helmetBtn').onclick=()=>{data.helmet=!data.helmet;save();rider();refresh();to
 $('demo').onclick=()=>{if(!showBike){previewRide(true);return}previewRide(false);oldRide=selected;trial=true;selected=pcxIdx;rider();start()}
 // Jump on press so a second thumb can steer independently. Click also supports assistive input.
 $('jump').onclick=e=>{if(!e||!e.detail||(!window.PointerEvent&&!('ontouchstart' in window)))jump()}
+$('drinkBtn').onclick=e=>{if(!e||!e.detail||(!window.PointerEvent&&!('ontouchstart' in window)))useDrink()}
+$('homeStamina').onclick=()=>drinkShop(home)
 function pointFor(e){
  if(!e.touches)return e
  return Array.from(e.touches).find(p=>p.identifier===finger?.id)
@@ -2080,6 +2214,7 @@ function steer(e){
 if(mode!=='run')return
 if(intro>0){intro=0;return}
 if(e.target===$('jump')){jump();return}
+if(e.target===$('drinkBtn')){useDrink();return}
 if(finger)return
 let p=e.changedTouches?e.changedTouches[0]:e,dir=p.clientX<$('game').getBoundingClientRect().left+W/2?-1:1
 finger={id:e.pointerId??p.identifier,x:p.clientX,initial:x,since:timer,dir,hold:true};move(dir)
@@ -2096,10 +2231,10 @@ let evs=window.PointerEvent?['pointerdown','pointermove','pointerup','pointercan
 evs.forEach((ev,i)=>$('drive').addEventListener(ev,[steer,drag,release,release][i]))
 $('pause').onclick=()=>{
  finger=null;show('pause')
- let rule='포트홀 충격 시 '+(runLevel===0?'체력':'내구도')+' −'+damage+'%<br>0%가 되거나 수익 0원 이하 시 즉시 라운드 종료!'
- modal('잠깐 정차 중','<div class="rules">아침·점심·오후·저녁 각 30초(2분) 근무!<br>체력/내구도가 남으면 🌙 야간배달 +30초 연장 (+1,500원/건)<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>라바콘은 옆으로 피하세요 · 픽업 후 충돌 시 −24,000원<br>🐱 뒤에서 도둑고양이 추격! 뺏기면 −20,000원<br>하이바 미착용 +500원/건 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원<br>정산 시 배달 수수료 건당 −500원 차감</div>',[['계속 달리기',()=>{show('run');resumeBgm()},false,'big'],['그만두고 정산',()=>finish(true)]])}
+ let rule=runLevel===0?'포트홀 충격 시 하루 체력 −10%<br>하루 체력 0% 또는 수익 0원 이하 시 즉시 종료!':'포트홀 충격 시 내구도 −'+damage+'% · 체력 −5%<br>체력·내구도 0% 또는 수익 0원 이하 시 즉시 종료!'
+ modal('잠깐 정차 중','<div class="rules">아침·점심·오후·저녁 각 30초(2분) 근무!<br>⚡ 하루 체력은 주행 중 서서히 줄어들고, 상점 에너지드링크로 채울 수 있어요 (주행 중 E키/버튼 사용)<br>체력이 남으면 🌙 야간배달 +30초 연장 (+1,500원/건)<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>라바콘은 옆으로 피하세요 · 픽업 후 충돌 시 −24,000원<br>🐱 뒤에서 도둑고양이 추격! 뺏기면 −20,000원<br>하이바 미착용 +500원/건 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원<br>정산 시 배달 수수료 건당 −500원 차감</div>',[['계속 달리기',()=>{show('run');resumeBgm()},false,'big'],['그만두고 정산',()=>finish(true)]])}
 $('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'×':'♪';if(quiet)pauseBgm();else if(mode==='run')resumeBgm();tone(650)}
-onkeydown=e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.repeat)return;if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key=='Escape'&&mode=='run')$('pause').click()}
+onkeydown=e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.repeat)return;if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.code==='KeyE'&&mode==='run'){e.preventDefault();useDrink()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key=='Escape'&&mode=='run')$('pause').click()}
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='run')$('pause').click()}
 let last=performance.now()
 function loop(now){let dt=Math.min(.08,(now-last)/1000);last=now;t+=dt;if(mode=='run'){if(intro>0)intro=Math.max(0,intro-dt);else step(dt)}else if(mode=='home')dist+=dt*2;draw();requestAnimationFrame(loop)}
