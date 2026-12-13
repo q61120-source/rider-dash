@@ -1,0 +1,13 @@
+{
+  "name": "rider-dash-ait",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:web": "node --input-type=commonjs -e \"const fs=require('fs'),p=require('path');fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist/bgm',{recursive:true});fs.copyFileSync(p.resolve('..','index.html'),'dist/index.html');for(const f of fs.readdirSync(p.resolve('..','bgm')))fs.copyFileSync(p.resolve('..','bgm',f),p.join('dist','bgm',f));\"",
+    "build": "npm run build:web && ait build"
+  },
+  "dependencies": {
+    "@apps-in-toss/web-framework": "^3.13.0"
+  }
+}
