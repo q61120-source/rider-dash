@@ -2130,13 +2130,55 @@ function foundBranch(returnTo=branchHub){
  inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submit()}}
  setTimeout(()=>inp.focus(),20)
 }
+const branchRenameCost=1000000
+function renameBranch(returnTo){
+ const id=data.ownedBranchId,token=data.branchToken,oldName=data.branchName
+ if(!id||!token||id!==data.branchId)return
+ const back=()=>branchHub('',returnTo)
+ const body='<div class="summary">현재 지사명<strong>'+esc(oldName)+'</strong>변경 비용 '+man(branchRenameCost)+'<small>보유 '+won(data.cash)+' → 변경 후 '+won(data.cash-branchRenameCost)+'</small></div>'+
+  '<div class="name-box"><input id="branchNameInput" class="name-input" type="text" maxlength="14" placeholder="새 지사명 (2~14자)" autocomplete="off" aria-label="새 지사명"><div id="branchErr" class="name-err" role="alert"></div></div><small>소속 라이더와 누적 수익은 그대로 유지돼요.</small>'
+ let busy=false
+ const submit=async()=>{
+  if(busy||!input.isConnected)return
+  const name=input.value.trim()
+  if([...name].length<2||name.length>14){err.textContent='지사명은 2~14자로 입력해 주세요.';return}
+  if(name===oldName){err.textContent='현재 이름과 다른 지사명을 입력해 주세요.';return}
+  if(data.cash<branchRenameCost){err.textContent='보유금이 부족해요.';return}
+  busy=true
+  const controls=$('card').querySelectorAll('input,button')
+  controls.forEach(el=>el.disabled=true)
+  err.textContent='지사명을 변경하고 있어요…'
+  const owner={p_branch_id:id,p_owner_token:token}
+  const result=await apiRpc('rename_branch',{...owner,p_old_name:oldName,p_new_name:name})
+  let changed=result.ok&&result.data===name
+  if(!result.ok&&!result.code){
+   // A response can time out after the database has already committed.
+   const check=await apiRpc('get_my_branch',owner)
+   changed=check.ok&&check.data?.[0]?.name===name
+  }
+  if(changed){
+   data.branchName=name
+   data.cash-=branchRenameCost
+   save();tone(960,.1)
+   branchHub('지사명 변경 완료 · '+name+' (−'+man(branchRenameCost)+')',returnTo)
+   return
+  }
+  busy=false
+  controls.forEach(el=>el.disabled=false)
+  const messages={'23505':'이미 사용 중인 지사명이에요.','42501':'지사장 권한을 다시 확인해 주세요.','22023':'현재 지사명과 새 이름을 확인해 주세요.'}
+  err.textContent=messages[result.code]||'변경을 확인하지 못했어요. 지사 목록을 다시 확인해 주세요.'
+ }
+ modal('지사 이름 변경',body,[[man(branchRenameCost)+' 내고 변경하기',submit,false,'big'],['취소',back]])
+ const input=$('branchNameInput'),err=$('branchErr')
+ input.focus()
+}
 function branchHub(flashMsg='',returnTo=home){
  if(showBike)previewRide(false)
  show('branch')
  let reqId=++branchReqId
  const drawHub=(list,myBranch,loading)=>{
   if(reqId!==branchReqId||mode!=='branch')return
-  let body=(flashMsg?'<div class="drink-flash">'+flashMsg+'</div>':'')
+  let body=(flashMsg?'<div class="drink-flash">'+esc(flashMsg)+'</div>':'')
   if(myBranch){
    data.branchName=myBranch.name;data.branchOwner=myBranch.owner_name;save()
    let un=Number(myBranch.unclaimed_revenue)||0,tot=Number(myBranch.total_revenue)||0
@@ -2171,7 +2213,9 @@ function branchHub(flashMsg='',returnTo=home){
     }else branchHub('정산할 수익이 없거나 잠시 후 다시 시도해 주세요.',returnTo)
    }
    btns.push([un>0?'💰 지사 수익 정산받기 (+'+won(un)+')':'💰 미정산 지사 수익 없음 (0원)',claim,un<=0,un>0?'big':''])
-  }else{
+   const gap=branchRenameCost-data.cash
+   btns.push(['✏️ 지사 이름 변경 · '+man(branchRenameCost)+(gap>0?'<small>'+won(gap)+' 부족</small>':''),()=>renameBranch(returnTo),gap>0])
+  }else if(!data.ownedBranchId){
    let canFound=data.cash>=branchCost
    btns.push(['🏢 지사 설립하기 · '+man(branchCost)+'<small>'+(canFound?'설립 가능! 지사원 배달 건당 +300원 수익':won(branchCost-data.cash)+' 더 모으면 설립 가능')+'</small>',()=>foundBranch(returnTo),!canFound,canFound?'big':''])
   }
@@ -2207,6 +2251,7 @@ function branchHub(flashMsg='',returnTo=home){
   apiRpc('list_branches',{}),
   data.ownedBranchId&&data.branchToken?apiRpc('get_my_branch',{p_branch_id:data.ownedBranchId,p_owner_token:data.branchToken}):Promise.resolve(null)
  ]).then(([listRes,myRes])=>{
+  if(reqId!==branchReqId||mode!=='branch')return
   let list=listRes.ok&&Array.isArray(listRes.data)?listRes.data:[]
   let myBranch=myRes&&myRes.ok&&Array.isArray(myRes.data)?myRes.data[0]||null:null
   if(data.branchId&&list.length){
