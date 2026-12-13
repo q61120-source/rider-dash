@@ -2251,7 +2251,7 @@ function startCatGame(){
   let treat=catTreats[Math.floor(Math.random()*catTreats.length)]
   let decoys=[...orderFoods].sort(()=>Math.random()-.5).slice(0,3)
   let items=[{ico:treat[0],name:treat[1],good:true},...decoys.map(([ico,name])=>({ico,name,good:false}))].sort(()=>Math.random()-.5)
-  catGame={type:'bait',items,limit:2.7,left:2.7,done:false,hold:0,ok:false,msg:'',picked:-1}
+  catGame={type:'bait',items,limit:2,left:2,done:false,hold:0,ok:false,msg:'',picked:-1}
  }
  renderCatGame()
  $('catMini').hidden=false
