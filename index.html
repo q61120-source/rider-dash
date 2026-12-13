@@ -700,16 +700,16 @@ function poly(color,...p){c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i
 function label(s,x,y,n,color=ink){c.font='1000 '+n+'px "Pretendard Variable",Pretendard,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=color;c.fillText(s,x,y)}
 // Source rectangles in the 1448 x 1086 eyewear sheet, in shop order.
 const shades=[
- ['클래식 블랙',200000,24,99,450,225,'#302b37'],
- ['캣아이',250000,497,102,450,225,'#312d37'],
- ['라운드 블랙',300000,968,86,450,225,'#292432'],
- ['골드 파일럿',400000,27,414,450,225,'#f3ae3d'],
- ['허니 브라운',500000,497,416,450,225,'#aa4e21'],
- ['핑크 하트',600000,970,413,450,225,'#ff66ad'],
- ['블루 스포츠',700000,24,748,450,225,'#354aaf'],
- ['퍼플 스타',800000,490,738,450,225,'#a35ae0'],
- ['레인보우',1000000,967,735,450,225,'#ff76b7']
-].map(([name,cost,x,y,w,h,color],index)=>({id:index+1,name,cost,x,y,w,h,color}))
+ ['클래식 블랙',200000,95,24,99,450,225,'#302b37'],
+ ['캣아이',250000,94,497,102,450,225,'#312d37'],
+ ['라운드 블랙',300000,93,968,86,450,225,'#292432'],
+ ['골드 파일럿',400000,92,27,414,450,225,'#f3ae3d'],
+ ['허니 브라운',500000,91,497,416,450,225,'#aa4e21'],
+ ['핑크 하트',600000,90,970,413,450,225,'#ff66ad'],
+ ['블루 스포츠',700000,89,24,748,450,225,'#354aaf'],
+ ['퍼플 스타',800000,87,490,738,450,225,'#a35ae0'],
+ ['레인보우',1000000,85,967,735,450,225,'#ff76b7']
+].map(([name,cost,poopOpacity,x,y,w,h,color],index)=>({id:index+1,name,cost,poopOpacity,x,y,w,h,color}))
 data.ownedShades=shades.filter(s=>Array.isArray(data.ownedShades)&&data.ownedShades.includes(s.id)).map(s=>s.id)
 if(!data.ownedShades.includes(data.shades))data.shades=0
 const shadeSheet=new Image()
@@ -2689,7 +2689,7 @@ function shadeShop(add,body,focus,removed){
  const owned=data.ownedShades.includes(item.id),wearing=data.shades===item.id
  const gap=item.cost-data.cash
  const fit=add('g-fit',`<canvas width="360" height="360" aria-label="${item.name} 착용 미리보기"></canvas>
-  <div><strong>${item.name}</strong><small>${removed?'벗었어요':wearing?'착용 중':'착용 미리보기'} · ${man(item.cost)}</small><small>착용 시 새똥 불투명도<br>100% → 90%</small></div>`)
+  <div><strong>${item.name}</strong><small>${removed?'벗었어요':wearing?'착용 중':'착용 미리보기'} · ${man(item.cost)}</small><small>착용 시 새똥 불투명도<br>100% → ${item.poopOpacity}%</small></div>`)
  fit.refreshFit=()=>{
   const ctx=fit.querySelector('canvas').getContext('2d')
   ctx.clearRect(0,0,360,360)
@@ -3271,7 +3271,7 @@ function clearPoop(byUser=false){
 function spawnPoop(){
  let pw=$('poopWrap'),pc=$('poopCanvas')
  if(!pw||!pc)return
- pc.style.opacity=data.shades?'0.9':'1'
+ pc.style.opacity=String((shades[data.shades-1]?.poopOpacity??100)/100)
  pw.hidden=false;pw.style.opacity='1'
  let rect=pw.getBoundingClientRect()
  let cw=Math.max(180,Math.round(rect.width||W)),ch=Math.max(180,Math.round(rect.height||H*.6))
