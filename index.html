@@ -389,7 +389,7 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
     </g>
   </g>
 </svg>
-</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div></div><div id="homeStage"><button id="helmetBtn" aria-pressed="true">🪖 하이바 ON</button><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button></div><div id="homeDock"><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><img src="art/dog1.webp" alt="시바견">시바견</button><button id="dog3" aria-pressed="false"><img src="art/dog3.webp" alt="실버푸들">실버푸들</button><button id="dog2" aria-pressed="false"><img src="art/dog2.webp" alt="블랙탄">블랙탄</button><button id="dog0" aria-pressed="false"><img src="art/dog0.webp" alt="바둑이">바둑이</button></div><button id="homeStamina" type="button" aria-label="하루 체력 충전"></button><div id="hint">2분 근무 + 체력 남으면 30초 야간배달!</div><div class="home-actions"><button id="shop">상점</button><button id="start" class="big">배달 시작 ▶</button></div></div></section>
+</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div></div><div id="homeStage"><button id="helmetBtn" aria-pressed="true">🪖 하이바 ON</button><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button></div><div id="homeDock"><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><img src="art/dog1.webp?v=2" alt="시바견">시바견</button><button id="dog3" aria-pressed="false"><img src="art/dog3.webp?v=2" alt="실버푸들">실버푸들</button><button id="dog2" aria-pressed="false"><img src="art/dog2.webp?v=2" alt="블랙탄">블랙탄</button><button id="dog0" aria-pressed="false"><img src="art/dog0.webp?v=2" alt="바둑이">바둑이</button></div><button id="homeStamina" type="button" aria-label="하루 체력 충전"></button><div id="hint">2분 근무 + 체력 남으면 30초 야간배달!</div><div class="home-actions"><button id="shop">상점</button><button id="start" class="big">배달 시작 ▶</button></div></div></section>
 <section id="drive" hidden><div id="copFlash"></div><div id="driveTop"><div id="daily"><div class="daily-top"><span id="income"></span><div id="skyInfo"></div></div><div class="stamina-row" id="staminaRow"><span>⚡ 하루 체력</span><div class="stamina-track"><em class="stamina-fill" id="staminaFill"></em></div><span class="stamina-pct" id="staminaPct">100%</span></div><progress id="progress" value="0" max="50000"></progress></div><div id="task"></div></div><canvas width="240" height="240" id="course"></canvas><button id="drinkBtn" type="button" hidden></button><div id="raceHud"></div><div id="danger" hidden></div><footer><button id="left">◀</button><button id="jump" aria-label="점프">↑ 점프</button><button id="right">▶</button></footer></section>
 <div id="poopWrap" hidden><canvas id="poopCanvas"></canvas><div id="poopHint">👆 문질러서 닦아내세요!</div></div><button id="brakeBtn" type="button" hidden></button><div id="toast"></div><section id="catMini" hidden></section><section id="dialog" hidden><article id="card"></article></section>
 </main>
@@ -1019,18 +1019,16 @@ const signedPow=(x,n)=>Math.sign(x)*Math.pow(Math.abs(x),n)
 const satin=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.42,clearcoat:.26,clearcoatRoughness:.32,envMapIntensity:.7})
 function puppy(kind,riding){
 let head=group(),ears=[],gold=kind===0,shiba=kind===1,tan=kind===2,poodle=kind===3
-let coat=new T.Color(gold&&riding?'#e8a365':fur[kind]),cream=new T.Color(milk[kind]),fade=T.MathUtils.smoothstep
+let coat=new T.Color(fur[kind]),cream=new T.Color(milk[kind]),fade=T.MathUtils.smoothstep
 let face=sculpt(head,'pup'+kind+riding,0,0,0,riding?1.158:tan?.943:poodle?.98:1.063,riding?.894:tan?.95:.897,.927,p=>{
 let {x,y,z}=p
 let front=fade(-z,.04,.49)
 x=signedPow(x,riding?.82:.911)*(1-y*(riding?.085:.163));y=signedPow(y,riding?.77:.821)
 let mx=Math.abs(x),nose=Math.exp(-13*x*x-18*(y+.28)**2)
 let c=coat.clone()
-if(gold&&!riding){c.lerp(cream,front*(1-fade(y,-.37,.318)))}else if(gold||shiba){
-let cheek=gold?-.544+.436*Math.exp(-7.25*x*x):-.37+.203*Math.exp(-11*x*x)
-let stripe=gold?1-fade(mx,.067+.25*Math.max(0,.33-y),.12+.28*Math.max(0,.33-y)):0
-if(gold&&!riding)stripe*=1-fade(y,.865,1)
-c.lerp(cream,Math.max(1-fade(y,cheek-.046,cheek+.046),stripe)*front)
+if(gold){c.lerp(cream,front*(1-fade(y,-.37,.318)))}else if(shiba){
+let cheek=-.37+.203*Math.exp(-11*x*x)
+c.lerp(cream,(1-fade(y,cheek-.046,cheek+.046))*front)
 }else if(poodle)c.lerp(cream,nose*.78)
 c.lerp(new T.Color('#f7b2a6'),(tan?.12:.28)*Math.exp(-18*(mx-.52)**2-22*(y+.18)**2)*front)
 let eye=Math.exp(-130*((mx-.354)**2+(y+.077)**2))
@@ -1053,16 +1051,16 @@ let y=p.y;p.x*=1-.454*y;p.z*=1-.41*y
 let inside=fade(-p.z,.55,.69)*fade(y,-.52,-.33)
 p.z+=.17*inside
 return coat.clone().lerp(new T.Color(tan?'#eaa16c':gold?'#ffe3c1':'#ff8e6c'),inside)})}}
-if(tan||shiba||gold&&!riding)dot(milk[kind],side*.316,.212,-.868,.191,.112,.099,side*(tan?.4:.11))
+if(tan||shiba||gold)dot(milk[kind],side*(riding?.34:.316),riding?.145:.212,riding?-.895:-.868,.191,.112,.099,side*(tan?.4:.11))
 let ex=side*(riding?.406:.354),ey=riding?-.126:-.044
-dot(gold&&riding?'#512d24':'#241c1b',ex,ey,-.889,.196,.226,.148)
+dot('#241c1b',ex,ey,-.889,.196,.226,.148)
 dot('#fff3dd',ex+.031,ey+.045,-.951,.025,.026,.012)
 }
 if(tan)dot(milk[kind],0,-.419,-.819,1.217,.639,.513)
-if(poodle||gold&&!riding){
-dot('#ab3c39',0,-.489,-.945,.32,.188,.208);dot('#ff7580',0,-.568,-.961,.256,.318,.204)
-for(let s of [-1,1])dot(milk[kind],s*.134,poodle&&riding?-.311:-.371,-.933,.477,.352,.352,s*.124)}
-if(riding&&!poodle){
+if(poodle||gold){
+dot('#ab3c39',0,riding?-.445:-.489,-.945,.32,.188,.208);dot('#ff7580',0,riding?-.524:-.568,-.961,.256,.318,.204)
+for(let s of [-1,1])dot(milk[kind],s*.134,riding?-.311:-.371,-.933,.477,.352,.352,s*.124)}
+if(riding&&!poodle&&!gold){
 if(!cache.smile)cache.smile=new T.TubeGeometry(new T.CatmullRomCurve3([[-.162,-.331],[-.105,-.362],[0,-.308],[.105,-.362],[.162,-.331]].map(([x,y])=>new V(x,y,-1.065))),22,.021,8,false)
 put(head,cache.smile,'#40231d',0,0,0,1,1,1)}
 sculpt(head,'buttonNose',0,riding?-.203:-.245,-1.083,riding?.101:.158,riding?.069:.122,.104,p=>{p.x*=1+.26*p.y;return new T.Color('#2d1e1f')})
