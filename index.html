@@ -493,7 +493,7 @@ function staminaBarHtml(v,drinks=data.drinks){
  let pct=Math.max(0,Math.min(100,Math.round(v)))
  return '<div class="stamina-card"><div class="stamina-card-top"><span>⚡ 하루 체력</span><b>'+pct+'%</b></div><div class="stamina-card-track"><em class="stamina-card-fill" style="width:'+pct+'%;background:'+staminaColor(pct)+'"></em></div><small>휴대용 에너지드링크 '+drinks+' / 5개 · 체력 0% 시 즉시 운행 종료</small></div>'
 }
-let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[],wearHelmet=data.helmet,dangerBonus=0,policeFines=0,signalFines=0,copPlan=[],copBurst=0,catThefts=0,catPlan=[],cat=null,bananas=[],bananaCd=0,signalPlan=[],birdPlan=[],bird=null,poop=0,poopDirty=0,poopWiping=false,poopPrev=null,lastWipeSfx=0,braking=false,nightShift=false,nightCount=0,lastStage=-1
+let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[],wearHelmet=data.helmet,dangerBonus=0,policeFines=0,signalFines=0,copPlan=[],copBurst=0,catThefts=0,catPlan=[],cats=[],bananas=[],bananaCd=0,signalPlan=[],birdPlan=[],bird=null,poop=0,poopDirty=0,poopWiping=false,poopPrev=null,lastWipeSfx=0,braking=false,nightShift=false,nightCount=0,lastStage=-1,hellMode=false,hellBirdCd=0,hellCatCd=0
 const loss=24000,fine=20000,signalFine=40000,riskBonus=500,catLoss=20000,nightBonus=1500,platformFee=500,branchCost=20000000,branchDiscount=200,branchShare=300,signalWait=1.7
 const unitFee=()=>data.branchId?platformFee-branchDiscount:platformFee
 let showBike=false,intro=0
@@ -767,7 +767,7 @@ function jump(){
  jumping=airTime+recovery;tone(660,.095);drainStamina(runLevel===0?1.5:1);if(!settled)jumpUI()
 }
 function jumpUI(){
- let hole=rows.find(r=>r.type==='pit'&&!r.done),cop=rows.find(r=>r.type==='cop'&&!r.done),sig=rows.find(r=>r.type==='signal'&&!r.done&&!r.green),chase=cat&&cat.state==='chase',warn=$('danger'),button=$('jump'),bk=$('brakeBtn'),bn=$('bananaBtn')
+ let hole=rows.find(r=>r.type==='pit'&&!r.done),cop=rows.find(r=>r.type==='cop'&&!r.done),sig=rows.find(r=>r.type==='signal'&&!r.done&&!r.green),chaseCnt=cats.filter(c=>c.state==='chase').length,chase=chaseCnt>0,warn=$('danger'),button=$('jump'),bk=$('brakeBtn'),bn=$('bananaBtn')
  let target=hole&&Math.abs(hole.l-x)<.55
  let now=target&&!stun&&hole.z-contact<=Math.max(velocity,1)*.74
  let busy=jumping>0||stun>0
@@ -788,7 +788,7 @@ function jumpUI(){
   let cd=bananaCd>0
   bn.disabled=cd
   bn.className=(showBrake?'shift ':'')+(cd?'cool':'')
-  bn.textContent=cd?'🍌 바나나 준비 중...':'🍌 바나나 뿌리기! (B)'
+  bn.textContent=cd?'🍌 바나나 준비 중...':'🍌 바나나 뿌리기!'+(chaseCnt>1?' (🐱×'+chaseCnt+')':' (B)')
  }
  warn.hidden=!hole&&!cop&&!chase&&!sig
  if(sig&&!chase){
@@ -802,7 +802,7 @@ function jumpUI(){
   if(warn.textContent!==msg)warn.textContent=msg
  }else if(chase){
   warn.className='cat'
-  let msg='🐱 도둑고양이 추격 중! 🍌 바나나로 퇴치!'
+  let msg=chaseCnt>1?'🐱×'+chaseCnt+' 도둑고양이 떼 추격 중! 🍌 바나나로 퇴치!':'🐱 도둑고양이 추격 중! 🍌 바나나로 퇴치!'
   if(warn.textContent!==msg)warn.textContent=msg
  }else if(cop){
   warn.className=wearHelmet?'cop':'now'
@@ -1549,65 +1549,69 @@ let sigGrnTex=canvasMap(256,112,c=>{
 let sigSignMat=new T.SpriteMaterial({map:sigRedTex,transparent:true,depthWrite:false,fog:false})
 let sigSign=new T.Sprite(sigSignMat);sigSign.position.set(0,7.55,0);sigSign.scale.set(3.2,1.4,1);signal.add(sigSign)
 let sigCop=copDog.clone();sigCop.visible=false;signal.add(sigCop)
-// Thief cat chasing from behind (grey-and-white chubby cat with bandit mask & red scarf).
-let thiefCat=group(),catBody=group();thiefCat.add(catBody);world.add(thiefCat);thiefCat.visible=false
-shade(thiefCat,2.2,2.2)
-sculpt(catBody,'catBody',0,.78,.02,.96,.76,.88,v=>{
- v.x*=1-.14*v.y
- return new T.Color('#fff6f0').multiplyScalar(1-.22*Math.max(0,v.y)**2)
-})
-for(let s of [-1,1]){
- put(catBody,smooth,'#fff6f0',s*.44,.19,-.44,.44,.32,.48)
- put(catBody,smooth,'#fff6f0',s*.56,.2,.38,.42,.32,.46)
-}
-let catTail=group();catBody.add(catTail);catTail.position.set(.56,.42,.66)
-sculpt(catTail,'catTail',.28,.16,.24,.34,.32,.56,p=>{
- return new T.Color('#fff6f0').lerp(new T.Color('#5f5e68'),T.MathUtils.smoothstep(p.z,-.15,.35))
-})
-put(catBody,hoop(.84,.21),'#e63d2e',0,1.38,-.02,1.06,1.02,1.06,0,Math.PI/2)
-let catScarfFront=put(catBody,rounded,'#e63d2e',-.56,.92,-.76,.36,.74,.16,-.16)
-let catScarfBack=put(catBody,rounded,'#d93122',-.54,1.18,.78,.34,.72,.16,.18,.45)
-let catHead=group();catHead.position.set(0,2.08,-.04);catHead.scale.setScalar(1.08);catBody.add(catHead)
-sculpt(catHead,'catHead',0,0,0,1.22,.9,.96,p=>{
- let {x,y,z}=p,fade=T.MathUtils.smoothstep,front=fade(-z,.02,.48)
- x=signedPow(x,.86)*(1-.22*y);y=signedPow(y,.86)
- let mx=Math.abs(x),hood=fade(y,-.24,-.06)
- let blaze=1-fade(mx,.16+.16*Math.max(0,.35-y),.24+.18*Math.max(0,.35-y))
- let c=new T.Color('#fff6f0').lerp(new T.Color('#6d6c76'),hood*(1-blaze*front))
- c.lerp(new T.Color('#f4b5ad'),.45*Math.exp(-16*(mx-.56)**2-24*(y+.24)**2)*front)
- p.set(x,y,signedPow(z,.86))
- return c.multiplyScalar(1-.16*Math.max(0,-y)**3)
-})
-for(let s of [-1,1]){
- let ear=sculpt(catHead,'catEar',s*.68,.76,-.02,.42,.54,.3,p=>{
-  let t=Math.max(0,p.y);p.x*=1-.66*t;p.z*=1-.42*t
-  let inside=T.MathUtils.smoothstep(-p.z,.48,.66)*T.MathUtils.smoothstep(p.y,-.5,.45)*(1-T.MathUtils.smoothstep(Math.abs(p.x),.28,.55))
-  return new T.Color('#5a5963').lerp(new T.Color('#e98879'),inside)
- })
- ear.rotation.z=-s*.26
-}
-sculpt(catHead,'catMask',0,-.04,-.86,.86,.34,.22,p=>{
- p.y*=.78+.28*Math.exp(-5*(Math.abs(p.x)-.52)**2)
- p.z-=.18*Math.cos(p.x*1.4)
- return new T.Color('#362c2b')
-})
-for(let s of [-1,1]){
- put(catHead,smooth,'#f4be82',s*.39,-.06,-.99,.32,.22,.11,-s*.24)
- put(catHead,smooth,'#161111',s*.35,-.07,-1.04,.2,.19,.08)
- put(catHead,smooth,'#fff6ec',s*.39,-.02,-1.08,.04,.04,.02)
-}
-put(catHead,smooth,'#f29388',0,-.22,-1.02,.15,.09,.08)
-if(!cache.catFrown)cache.catFrown=new T.TubeGeometry(new T.CatmullRomCurve3([[-.09,-.33],[0,-.28],[.09,-.33]].map(([x,y])=>new V(x,y,-1.02))),14,.019,8,false)
-put(catHead,cache.catFrown,'#c26a62',0,0,0,1,1,1)
-let catLoot=group();catBody.add(catLoot);catLoot.position.set(.82,1.15,-.55);catLoot.visible=false
-put(catLoot,rounded,'#ffb62b',0,0,0,.78,.72,.64)
-put(catLoot,rounded,'#fff5d6',0,.42,0,.52,.18,.18)
+// Thief cat pool (up to 3 chasing simultaneously in 400k+ hard mode!).
 let catSignIcon=canvasMap(256,112,c=>{
  c.fillStyle='#35212a';c.strokeStyle='#ff5442';c.lineWidth=10;c.beginPath();c.roundRect(12,12,232,88,24);c.fill();c.stroke()
  c.font='1000 42px "Pretendard Variable",Pretendard,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#ffe8de';c.fillText('🐱 도둑고양이',128,58)
 })
-let catSign=new T.Sprite(new T.SpriteMaterial({map:catSignIcon,transparent:true,depthWrite:false,fog:false}))
-catSign.position.set(0,3.65,0);catSign.scale.set(2.9,1.28,1);thiefCat.add(catSign)
+if(!cache.catFrown)cache.catFrown=new T.TubeGeometry(new T.CatmullRomCurve3([[-.09,-.33],[0,-.28],[.09,-.33]].map(([x,y])=>new V(x,y,-1.02))),14,.019,8,false)
+function makeThiefCat(){
+ let g=group(),body=group();g.add(body);world.add(g);g.visible=false
+ shade(g,2.2,2.2)
+ sculpt(body,'catBody',0,.78,.02,.96,.76,.88,v=>{
+  v.x*=1-.14*v.y
+  return new T.Color('#fff6f0').multiplyScalar(1-.22*Math.max(0,v.y)**2)
+ })
+ for(let s of [-1,1]){
+  put(body,smooth,'#fff6f0',s*.44,.19,-.44,.44,.32,.48)
+  put(body,smooth,'#fff6f0',s*.56,.2,.38,.42,.32,.46)
+ }
+ let tail=group();body.add(tail);tail.position.set(.56,.42,.66)
+ sculpt(tail,'catTail',.28,.16,.24,.34,.32,.56,p=>{
+  return new T.Color('#fff6f0').lerp(new T.Color('#5f5e68'),T.MathUtils.smoothstep(p.z,-.15,.35))
+ })
+ put(body,hoop(.84,.21),'#e63d2e',0,1.38,-.02,1.06,1.02,1.06,0,Math.PI/2)
+ put(body,rounded,'#e63d2e',-.56,.92,-.76,.36,.74,.16,-.16)
+ let scarfBack=put(body,rounded,'#d93122',-.54,1.18,.78,.34,.72,.16,.18,.45)
+ let head=group();head.position.set(0,2.08,-.04);head.scale.setScalar(1.08);body.add(head)
+ sculpt(head,'catHead',0,0,0,1.22,.9,.96,p=>{
+  let {x,y,z}=p,fade=T.MathUtils.smoothstep,front=fade(-z,.02,.48)
+  x=signedPow(x,.86)*(1-.22*y);y=signedPow(y,.86)
+  let mx=Math.abs(x),hood=fade(y,-.24,-.06)
+  let blaze=1-fade(mx,.16+.16*Math.max(0,.35-y),.24+.18*Math.max(0,.35-y))
+  let c=new T.Color('#fff6f0').lerp(new T.Color('#6d6c76'),hood*(1-blaze*front))
+  c.lerp(new T.Color('#f4b5ad'),.45*Math.exp(-16*(mx-.56)**2-24*(y+.24)**2)*front)
+  p.set(x,y,signedPow(z,.86))
+  return c.multiplyScalar(1-.16*Math.max(0,-y)**3)
+ })
+ for(let s of [-1,1]){
+  let ear=sculpt(head,'catEar',s*.68,.76,-.02,.42,.54,.3,p=>{
+   let t=Math.max(0,p.y);p.x*=1-.66*t;p.z*=1-.42*t
+   let inside=T.MathUtils.smoothstep(-p.z,.48,.66)*T.MathUtils.smoothstep(p.y,-.5,.45)*(1-T.MathUtils.smoothstep(Math.abs(p.x),.28,.55))
+   return new T.Color('#5a5963').lerp(new T.Color('#e98879'),inside)
+  })
+  ear.rotation.z=-s*.26
+ }
+ sculpt(head,'catMask',0,-.04,-.86,.86,.34,.22,p=>{
+  p.y*=.78+.28*Math.exp(-5*(Math.abs(p.x)-.52)**2)
+  p.z-=.18*Math.cos(p.x*1.4)
+  return new T.Color('#362c2b')
+ })
+ for(let s of [-1,1]){
+  put(head,smooth,'#f4be82',s*.39,-.06,-.99,.32,.22,.11,-s*.24)
+  put(head,smooth,'#161111',s*.35,-.07,-1.04,.2,.19,.08)
+  put(head,smooth,'#fff6ec',s*.39,-.02,-1.08,.04,.04,.02)
+ }
+ put(head,smooth,'#f29388',0,-.22,-1.02,.15,.09,.08)
+ put(head,cache.catFrown,'#c26a62',0,0,0,1,1,1)
+ let loot=group();body.add(loot);loot.position.set(.82,1.15,-.55);loot.visible=false
+ put(loot,rounded,'#ffb62b',0,0,0,.78,.72,.64)
+ put(loot,rounded,'#fff5d6',0,.42,0,.52,.18,.18)
+ let sign=new T.Sprite(new T.SpriteMaterial({map:catSignIcon,transparent:true,depthWrite:false,fog:false}))
+ sign.position.set(0,3.65,0);sign.scale.set(2.9,1.28,1);g.add(sign)
+ return {g,body,tail,scarfBack,loot,sign}
+}
+let catPool=[makeThiefCat(),makeThiefCat(),makeThiefCat()]
 let bananaPool=Array.from({length:4},()=>{
  let g=group(),body=group();g.add(body);world.add(g);g.visible=false
  shade(g,1.45,1.45)
@@ -1676,30 +1680,33 @@ if(key==='signal'){
 }
 if(key==='pick'||key==='drop')g.children[1].position.y=2.08+.12*Math.sin(t*5)}
 if(cop.visible){let blink=Math.floor(t*9)%2;redMat.color.setHex(blink?0xff2d4e:0x551020);blueMat.color.setHex(blink?0x112a66:0x36a2ff);copHead.rotation.z=.05*Math.sin(t*4)}
-thiefCat.visible=!!cat&&intro<=.2
-if(thiefCat.visible){
- let cFr=frame(d+cat.z*.95)
- thiefCat.position.copy(cFr.at(cat.l*3.15))
- thiefCat.scale.setScalar(.62)
- if(cat.state==='slip'){
-  thiefCat.rotation.y=cFr.yaw+cat.slipT*15*cat.dir
-  catBody.position.y=Math.abs(Math.sin(cat.slipT*7.5))*1.55
-  catBody.rotation.x=-Math.min(1.3,cat.slipT*4.5)
-  catBody.rotation.z=Math.sin(cat.slipT*14)*1.1
-  catLoot.visible=false;catSign.visible=false
+catPool.forEach((cp,i)=>{
+ let ct=cats[i]
+ cp.g.visible=!!ct&&intro<=.2
+ if(!cp.g.visible)return
+ let cFr=frame(d+ct.z*.95)
+ cp.g.position.copy(cFr.at(ct.l*3.15))
+ cp.g.scale.setScalar(.62)
+ let ph=t*17+i*2.1
+ if(ct.state==='slip'){
+  cp.g.rotation.y=cFr.yaw+ct.slipT*15*ct.dir
+  cp.body.position.y=Math.abs(Math.sin(ct.slipT*7.5))*1.55
+  cp.body.rotation.x=-Math.min(1.3,ct.slipT*4.5)
+  cp.body.rotation.z=Math.sin(ct.slipT*14)*1.1
+  cp.loot.visible=false;cp.sign.visible=false
  }else{
-  let turnOut=cat.state==='chase'?0:(cat.dir>0?-1.35:1.35)
-  thiefCat.rotation.y=cFr.yaw+turnOut+(cat.state==='chase'?(x-cat.l)*.22:0)
-  catBody.position.y=Math.abs(Math.sin(t*17))*.48
-  catBody.rotation.x=.16*Math.sin(t*17)
-  catBody.rotation.z=0
-  catLoot.visible=cat.state==='flee'
-  catSign.visible=cat.state==='chase'
-  catSign.position.y=3.55+.14*Math.sin(t*8)
+  let turnOut=ct.state==='chase'?0:(ct.dir>0?-1.35:1.35)
+  cp.g.rotation.y=cFr.yaw+turnOut+(ct.state==='chase'?(x-ct.l)*.22:0)
+  cp.body.position.y=Math.abs(Math.sin(ph))*.48
+  cp.body.rotation.x=.16*Math.sin(ph)
+  cp.body.rotation.z=0
+  cp.loot.visible=ct.state==='flee'
+  cp.sign.visible=ct.state==='chase'
+  cp.sign.position.y=3.55+.14*Math.sin(t*8+i)
  }
- catTail.rotation.z=.45*Math.sin(t*13)
- catScarfBack.rotation.x=.42+.28*Math.sin(t*17)
-}
+ cp.tail.rotation.z=.45*Math.sin(t*13+i)
+ cp.scarfBack.rotation.x=.42+.28*Math.sin(ph)
+})
 bananaPool.forEach((bp,i)=>{
  let b=bananas[i]
  bp.g.visible=!!b&&intro<=.2
@@ -1916,7 +1923,7 @@ c=$('front').getContext('2d');c.clearRect(0,0,W,H)
 let home=mode=='home',w=home?Math.min(.56*W,.35*H):Math.min(.29*W,.18*H),h=w*1.25
 c.save();c.translate(W/2+x*W*.24,(home?.81:.793)*H-h*.5+Math.sin(t*10)*1.6-arc()*H*.135+Math.sin(bump*43)*bump*9);c.rotate(home?.045*Math.sin(t*2):(lane-x)*.18);if(stun>0)c.globalAlpha=.58+.3*Math.sin(t*35);c.drawImage(!motorbike(runLevel)&&!stun&&Math.floor(dist*1.3)%2?art.stride:art.rear,-w/2,-h/2,w,h);c.restore()
 if(!home&&bananas.length){c.save();c.textAlign='center';c.textBaseline='middle';for(let b of bananas){let k=clamp((b.z+6)/5,0,1),bs=Math.max(18,w*(.35+.28*k));c.font=bs+'px sans-serif';c.fillText('🍌',W/2+b.l*W*.24,(.93-.1*k)*H)}c.restore()}
-if(!home&&cat&&art.cat){let k=clamp((cat.z+6)/5,0,1),cw=w*(.75+.45*k),ch=cw*1.08;c.save();c.translate(W/2+cat.l*W*.24,(.93-.1*k)*H-Math.abs(Math.sin(t*15))*12);if(cat.state==='slip')c.rotate(cat.slipT*12*cat.dir);c.drawImage(art.cat,-cw/2,-ch/2,cw,ch);c.restore()}
+if(!home&&cats.length&&art.cat){for(let ct of cats){let k=clamp((ct.z+6)/5,0,1),cw=w*(.75+.45*k),ch=cw*1.08;c.save();c.translate(W/2+ct.l*W*.24,(.93-.1*k)*H-Math.abs(Math.sin(t*15))*12);if(ct.state==='slip')c.rotate(ct.slipT*12*ct.dir);c.drawImage(art.cat,-cw/2,-ch/2,cw,ch);c.restore()}}
 }
 if(weather&&mode==='run'){
 c.fillStyle=weather===1?'#142a583d':'#bbdfff28';c.fillRect(0,0,W,H)
@@ -1962,7 +1969,7 @@ dBtn.hidden=dCnt<=0
 if(dCnt>0){dBtn.textContent='⚡ 드링크 +50% ('+dCnt+')';dBtn.className=stNow<=35?'urgent':''}
 
 let cap=maxCarry(runLevel),dropNow=isDropNow(),gDir=['왼쪽','중앙','오른쪽'][(rows.find(r=>r.type==='goal')||{l:0}).l+1]
-$('task').textContent=(dropNow?(loaded>1?'🟢 '+loaded+'건 묶음배달':'🟢 배달'):'🟡 픽업')+' '+gDir+(cap>1?' · 📦'+loaded+'/'+cap:'')+' · '+count+'건'+(nightShift?' · 야간':'')+(rush&&!nightShift?' · 피크타임':'')
+$('task').textContent=(dropNow?(loaded>1?'🟢 '+loaded+'건 묶음배달':'🟢 배달'):'🟡 픽업')+' '+gDir+(cap>1?' · 📦'+loaded+'/'+cap:'')+' · '+count+'건'+(hellMode?' · 🔥하드':'')+(nightShift?' · 야간':'')+(rush&&!nightShift&&!hellMode?' · 피크타임':'')
 $('clock').className=nightShift?'pill night':'pill'
 $('clock').textContent=(nightShift?'🌙 ':'')+clockText(timer)
 $('income').innerHTML='일급 <b>'+won(pay)+'</b>'
@@ -1970,7 +1977,7 @@ $('skyInfo').textContent=dayNames[dayStage()]+' · '+['맑음','☔비 +1천','�
 $('progress').max=next?nextCost:Math.max(1,data.bestDay,100000);$('progress').value=Math.max(0,next?data.cash+pay:pay)
 }
 function show(m){
-mode=m;if(m==='pause')pauseBgm();else if(m!=='run'){stopBgm();if($('copFlash'))$('copFlash').className=''}$('world').hidden=m==='home'&&!tour;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('boardBtn').hidden=$('branchBtn').hidden=m!='home';$('dialog').hidden=['home','run'].includes(m);if($('poopWrap'))$('poopWrap').hidden=m!=='run'||poop<=0;if($('brakeBtn'))$('brakeBtn').hidden=m!=='run'||!rows.some(r=>r.type==='signal'&&!r.done&&!r.green);if($('bananaBtn'))$('bananaBtn').hidden=m!=='run'||!(cat&&cat.state==='chase');if(m!=='run')braking=false;$('toast').textContent='';refresh()}
+mode=m;if(m==='pause')pauseBgm();else if(m!=='run'){stopBgm();if($('copFlash'))$('copFlash').className=''}$('world').hidden=m==='home'&&!tour;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('boardBtn').hidden=$('branchBtn').hidden=m!='home';$('dialog').hidden=['home','run'].includes(m);if($('poopWrap'))$('poopWrap').hidden=m!=='run'||poop<=0;if($('brakeBtn'))$('brakeBtn').hidden=m!=='run'||!rows.some(r=>r.type==='signal'&&!r.done&&!r.green);if($('bananaBtn'))$('bananaBtn').hidden=m!=='run'||!cats.some(c=>c.state==='chase');if(m!=='run')braking=false;$('toast').textContent='';refresh()}
 function modal(title,body,buttons){
 let el=$('card');el.innerHTML='<h2>'+title+'</h2>'+body
 for(let [title,fn,off,style] of buttons){let bt=document.createElement('button');bt.innerHTML=title;bt.onclick=fn;bt.disabled=!!off;bt.className=style||'';el.append(bt)}
@@ -2253,7 +2260,7 @@ function leaderboard(entry=null,fromRun=false,remoteRows=null,source=null,scope=
   else drawBoard(localBoardRows(boardScope),'local',false)
  })
 }
-function home(){if(showBike)previewRide(false);lane=x=0;stun=jumping=bump=0;cat=null;bananas=[];bananaCd=0;bird=null;braking=false;clearPoop(false);if($('bananaBtn'))$('bananaBtn').hidden=true;if(!owns(selected))selected=bestRide();show('home')}
+function home(){if(showBike)previewRide(false);lane=x=0;stun=jumping=bump=0;cats=[];bananas=[];bananaCd=0;bird=null;braking=false;hellMode=false;clearPoop(false);if($('bananaBtn'))$('bananaBtn').hidden=true;if(!owns(selected))selected=bestRide();show('home')}
 function equip(i){if(!owns(i))return;selected=i;rider();home()}
 function purchase(i){
  let lv=levels[i]
@@ -2420,7 +2427,7 @@ wearHelmet=!!useHelmet
 if(!trial&&!owns(selected)){selected=bestRide()}
 sideSpeed=follow=drift=zoom=velocity=steering=travel=0;rank=4;finger=null;foes=[3.5,8,13]
 jumping=bump=pitsHit=pitsCleared=0;wrecks=[];passedPit=null;passedCop=null;passedSignal=null;startingRide=selected;trialHealth=100;runHp=100;runStamina=data.stamina;trialStamina=100;trialDrinks=1;staminaWarned=false;nextPit=2.4
-dangerBonus=0;policeFines=0;signalFines=0;copBurst=0;catThefts=0;cat=null;bananas=[];bananaCd=0;bird=null;braking=false;clearPoop(false);if($('bananaBtn'))$('bananaBtn').hidden=true;nightShift=false;nightCount=0;lastStage=0
+dangerBonus=0;policeFines=0;signalFines=0;copBurst=0;catThefts=0;cats=[];bananas=[];bananaCd=0;bird=null;braking=false;hellMode=false;hellBirdCd=0;hellCatCd=0;clearPoop(false);if($('bananaBtn'))$('bananaBtn').hidden=true;nightShift=false;nightCount=0;lastStage=0
 let totalSpan=roundTime+nightTime
 // Police dog patrol across the 2m+30s shift: ~35% none, ~40% 1, ~20% 2, ~5% 3.
 let roll=Math.random(),copCnt=roll<.35?0:roll<.75?1:roll<.95?2:3
@@ -2446,14 +2453,14 @@ if(withCoin&&coinZ>contact+3){
  let coinLane=Math.abs(l-lastGoalLane)===2?0:(Math.random()<.6?l:clamp(l+(l===0?(Math.random()<.5?-1:1):-l),-1,1))
  rows.push({z:coinZ,l:coinLane,type:'coin'})
 }
-if(Math.random()<Math.min(.82,.16+p*.52+(rush?.14:0)))rows.push({z,l:other[1],type:'cone'});
+if(Math.random()<Math.min(.92,.16+p*.52+(rush?.14:0)+(hellMode?.14:0)))rows.push({z,l:other[1],type:'cone'});
 lastGoalLane=l
 }
 // Each pothole gets its own stretch between delivery gates. Never stack it with a cone.
 function cruise(){
  const elapsed=clamp(shiftElapsed(),0,roundTime+nightTime)
  const fast=clamp(elapsed/50,0,1),late=clamp((elapsed-50)/100,0,1)
- return levels[runLevel].speed*(1+.08*data.motor)*(1.15+.65*fast+.42*fast*fast+.28*late)
+ return levels[runLevel].speed*(1+.08*data.motor)*(1.15+.65*fast+.42*fast*fast+.28*late)*(hellMode?1.24:1)
 }
 function nextGate(){
  let elapsed=shiftElapsed(),p=clamp(elapsed/50,0,1),speed=cruise(),hazardStretch=false
@@ -2560,7 +2567,7 @@ function showAd(onContinue,nextLabel='🏆 일급 순위표 보기 ▶'){
 }
 function finish(abandoned=false,reason=''){
 if(settled)return;settled=true
-bananas=[];bananaCd=0;bird=null;braking=false;clearPoop(false);if($('brakeBtn'))$('brakeBtn').hidden=true;if($('bananaBtn'))$('bananaBtn').hidden=true
+cats=[];bananas=[];bananaCd=0;bird=null;braking=false;hellMode=false;clearPoop(false);if($('brakeBtn'))$('brakeBtn').hidden=true;if($('bananaBtn'))$('bananaBtn').hidden=true
 let quitEarly=abandoned&&!reason
 let feeUnit=unitFee(),prize=abandoned?0:[0,5000,3000,1000,0][rank],feeCut=count*feeUnit
 if(quitEarly){
@@ -2680,8 +2687,15 @@ if(poop>0){
  if(poop<=0){clearPoop(false)}
  else if(pw){pw.style.opacity=poop<1?String(clamp(poop,0,1)):'1'}
 }
-if(!bird&&poop<=0&&birdPlan.length&&elapsedNow>=birdPlan[0]&&timer>5){
- birdPlan.shift()
+if(!hellMode&&pay>=400000){
+ hellMode=true;hellBirdCd=4.2;hellCatCd=1.8
+ siren(false);setTimeout(()=>tone(1260,.14),160)
+ toast('🔥 수익 40만 원 돌파! 하드모드 돌입!\n속도 UP · 새똥 폭격 · 도둑고양이 떼 출몰!',true)
+}
+if(hellMode){hellBirdCd=Math.max(0,hellBirdCd-dt);hellCatCd=Math.max(0,hellCatCd-dt)}
+if(!bird&&poop<=0&&timer>4&&((birdPlan.length&&elapsedNow>=birdPlan[0])||(hellMode&&hellBirdCd<=0))){
+ if(birdPlan.length&&elapsedNow>=birdPlan[0])birdPlan.shift()
+ if(hellMode)hellBirdCd=6.5+Math.random()*4.5
  bird={t:0,dir:Math.random()<.5?1:-1,dropped:false}
  tone(1420,.06);setTimeout(()=>tone(1680,.07),75)
 }
@@ -2702,31 +2716,56 @@ if(passedPit){passedPit.z-=d;if(passedPit.z<contact-4)passedPit=null}
 if(passedCop){passedCop.z-=d;if(passedCop.z<contact-5)passedCop=null}
 if(passedSignal){passedSignal.z-=d;if(passedSignal.z<contact-6)passedSignal=null}
 bananaCd=Math.max(0,bananaCd-dt)
-if(!cat&&catPlan.length&&elapsedNow>=catPlan[0]&&loaded&&timer>4&&!rows.some(r=>(r.type==='cop'&&r.z<contact+14)||(r.type==='signal'&&!r.green))){
- catPlan.shift()
- cat={z:-4.8,l:clamp(x,-1.2,1.2),state:'chase',t:0,slipT:0,dir:Math.random()<.5?-1:1}
- catAlert()
- toast('🐱 도둑고양이 추격 시작!\n🍌 바나나껍질을 뿌려 퇴치하세요!',true)
+let busyRoad=rows.some(r=>(r.type==='cop'&&r.z<contact+14)||(r.type==='signal'&&!r.green))
+let chasingNow=cats.filter(c=>c.state==='chase').length
+if(!chasingNow&&loaded&&timer>4&&!busyRoad){
+ let normalTrig=!hellMode&&catPlan.length&&elapsedNow>=catPlan[0]
+ let hellTrig=hellMode&&hellCatCd<=0
+ if(normalTrig||hellTrig){
+  if(normalTrig)catPlan.shift()
+  if(hellMode){
+   hellCatCd=7.5+Math.random()*4.5
+   let packCnt=Math.random()<.45?3:2
+   let lanes=[-1,0,1].sort(()=>Math.random()-.5)
+   let offsets=packCnt===3?[-.55,0,.55]:[-.45,.45]
+   for(let k=0;k<packCnt;k++){
+    if(cats.length>=3)break
+    cats.push({z:-4.5-k*.85,l:clamp(lanes[k],-1.2,1.2),offset:offsets[k],spd:.82+k*.07,state:'chase',t:0,slipT:0,dir:Math.random()<.5?-1:1})
+   }
+   catAlert()
+   toast('🔥🐱×'+packCnt+' 도둑고양이 떼 습격!!\n🍌 바나나껍질을 연타해서 모두 퇴치하세요!',true)
+  }else{
+   cats.push({z:-4.8,l:clamp(x,-1.2,1.2),offset:0,spd:.78,state:'chase',t:0,slipT:0,dir:Math.random()<.5?-1:1})
+   catAlert()
+   toast('🐱 도둑고양이 추격 시작!\n🍌 바나나껍질을 뿌려 퇴치하세요!',true)
+  }
+ }
 }
 for(let b of bananas){
  b.age+=dt;b.z-=dt*6.5;b.spin+=dt*4
- if(cat&&cat.state==='chase'&&!b.used&&Math.abs(b.z-cat.z)<1.05&&Math.abs(b.l-cat.l)<.85){
-  b.used=true
-  cat.state='slip';cat.slipT=0;cat.dir=cat.l>=0?1:-1
-  tips+=1500;pay+=1500
-  bananaSlipSfx()
-  toast('🍌 미끄덩!! 도둑고양이 퇴치! (+1,500원)')
+ for(let ct of cats){
+  if(ct.state==='chase'&&!b.used&&Math.abs(b.z-ct.z)<1.08&&Math.abs(b.l-ct.l)<.88){
+   b.used=true
+   ct.state='slip';ct.slipT=0;ct.dir=ct.l>=0?1:-1
+   tips+=1500;pay+=1500
+   bananaSlipSfx()
+   let rem=cats.filter(c=>c.state==='chase').length
+   toast('🍌 미끄덩!! 도둑고양이 퇴치! (+1,500원)'+(rem?'\n🐱 남은 고양이 '+rem+'마리!':''))
+   break
+  }
  }
 }
 bananas=bananas.filter(b=>!b.used&&b.z>-8.5)
-if(cat){
- cat.t+=dt
- if(cat.state==='chase'){
-  cat.l+=clamp(x-cat.l,-2,2)*dt*3.4
-  cat.z+=dt*.78
-  if(cat.z>=-.88){
-   if(Math.abs(cat.l-x)<.78){
-    cat.state='flee';cat.dir=x>0?-1:1;combo=0;bump=.45;catSteal()
+for(let ct of cats){
+ ct.t+=dt
+ if(ct.state==='chase'){
+  let spread=ct.z<-2.2?(ct.offset||0):0
+  let targetL=clamp(x+spread,-1.28,1.28)
+  ct.l+=clamp(targetL-ct.l,-2,2)*dt*3.4
+  ct.z+=dt*(ct.spd||.78)
+  if(ct.z>=-.88){
+   if(Math.abs(ct.l-x)<.78){
+    ct.state='flee';ct.dir=x>0?-1:1;combo=0;bump=.45;catSteal()
     if(loaded>0){
      loaded=Math.max(0,loaded-1);catThefts++;pay-=catLoss
      drainStamina(5);if(settled)return
@@ -2737,21 +2776,22 @@ if(cat){
      toast('😿 도둑고양이 할퀴기! 빈 가방 · 체력 −5%',true)
     }
    }else{
-    cat.z=-2.1;catLungeSfx()
+    ct.z=-2.1;catLungeSfx()
     toast('🐱 도둑고양이가 계속 쫓아와요! 🍌 바나나 뿌리기!',true)
    }
   }
- }else if(cat.state==='slip'){
-  cat.slipT+=dt
-  cat.l+=cat.dir*dt*4.4
-  cat.z-=dt*3.6
-  if(Math.abs(cat.l)>3.6||cat.z<-8.5||cat.slipT>1.4)cat=null
+ }else if(ct.state==='slip'){
+  ct.slipT+=dt
+  ct.l+=ct.dir*dt*4.4
+  ct.z-=dt*3.6
+  if(Math.abs(ct.l)>3.6||ct.z<-8.5||ct.slipT>1.4)ct.gone=true
  }else{
-  cat.l+=cat.dir*dt*3.4
-  cat.z-=dt*1.8
-  if(Math.abs(cat.l)>3||cat.z<-7.5)cat=null
+  ct.l+=ct.dir*dt*3.4
+  ct.z-=dt*1.8
+  if(Math.abs(ct.l)>3||ct.z<-7.5)ct.gone=true
  }
 }
+cats=cats.filter(c=>!c.gone)
 foes=foes.map((v,i)=>v+dt*speed*1.83*(.866+i*.053+.035*Math.cos(t+i)))
 rank=1+foes.filter(v=>v>travel).length
 for(let r of rows){
@@ -2798,8 +2838,8 @@ rows=rows.filter(r=>!r.done);if(!rows.some(r=>r.type=='goal'))nextGate();
 refresh();}
 function move(s){if(mode=='run')lane=clamp(Math.round(lane)+s,-1,1)}
 function dropBanana(){
- if(mode!=='run'||intro>0||settled||bananaCd>0||!cat||cat.state!=='chase')return
- bananaCd=.55
+ if(mode!=='run'||intro>0||settled||bananaCd>0||!cats.some(c=>c.state==='chase'))return
+ bananaCd=hellMode?.35:.55
  bananas.push({l:clamp(x,-1.25,1.25),z:-.65,age:0,spin:Math.random()*6,used:false})
  if(bananas.length>4)bananas.shift()
  bananaTossSfx()
@@ -2932,7 +2972,7 @@ evs.forEach((ev,i)=>$('drive').addEventListener(ev,[steer,drag,release,release][
 $('pause').onclick=()=>{
  finger=null;show('pause')
  let rule=runLevel===0?'포트홀 충격 시 하루 체력 −10%<br>하루 체력 0% 또는 수익 0원 이하 시 즉시 종료!':'포트홀 충격 시 내구도 −'+damage+'% · 체력 −5%<br>체력·내구도 0% 또는 수익 0원 이하 시 즉시 종료!'
- modal('잠깐 정차 중','<div class="rules">아침·점심·오후·저녁 각 30초(2분) 근무!<br>⚡ 하루 체력은 주행 중 서서히 줄어들고, 상점 에너지드링크로 채울 수 있어요 (주행 중 E키/버튼 사용)<br>체력이 남으면 🌙 야간배달 +30초 연장 (+1,500원/건)<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>📦 도보·자전거는 단건배달(1개) · 오토바이는 배달통 업그레이드로 최대 5개 적재 & 묶음배달!<br>🚦 빨간불 신호등: 🛑 정지(↓키) 1.7초 대기 시 +1,000원 / 무시하고 돌파 시 랜덤 경찰견 −40,000원!<br>🐦 새똥이 시야를 가리면 손가락으로 문질러 닦으세요!<br>라바콘은 옆으로 피하세요 · 픽업 후 충돌 시 −24,000원<br>🐱 도둑고양이가 뒤에서 계속 추격! 🍌 바나나 뿌리기(B키)로 퇴치 +1,500원 / 잡히면 음식 뺏김 −20,000원<br>하이바 미착용 +500원/건 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원<br>정산 시 배달 수수료 건당 −500원 (🏢 지사 가입 시 200원 할인 → −300원 · 지사장 +300원 적립)<br><span class="low">🚨 중간에 나가면 불성실딸배 경고 + 오늘 일급 전액 몰수!</span></div>',[['계속 달리기',()=>{show('run');resumeBgm()},false,'big'],['근무 포기하고 나가기 (일급 0원)',()=>finish(true),false,'low']])}
+ modal('잠깐 정차 중','<div class="rules">아침·점심·오후·저녁 각 30초(2분) 근무!<br>⚡ 하루 체력은 주행 중 서서히 줄어들고, 상점 에너지드링크로 채울 수 있어요 (주행 중 E키/버튼 사용)<br>체력이 남으면 🌙 야간배달 +30초 연장 (+1,500원/건)<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>📦 도보·자전거는 단건배달(1개) · 오토바이는 배달통 업그레이드로 최대 5개 적재 & 묶음배달!<br>🚦 빨간불 신호등: 🛑 정지(↓키) 1.7초 대기 시 +1,000원 / 무시하고 돌파 시 랜덤 경찰견 −40,000원!<br>🐦 새똥이 시야를 가리면 손가락으로 문질러 닦으세요!<br>라바콘은 옆으로 피하세요 · 픽업 후 충돌 시 −24,000원<br>🐱 도둑고양이가 뒤에서 계속 추격! 🍌 바나나 뿌리기(B키)로 퇴치 +1,500원 / 잡히면 음식 뺏김 −20,000원<br>🔥 수익 40만 원 돌파 시 하드모드! 속도 급상승 · 새똥 폭격 · 도둑고양이 2~3마리 떼 출몰!<br>하이바 미착용 +500원/건 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원<br>정산 시 배달 수수료 건당 −500원 (🏢 지사 가입 시 200원 할인 → −300원 · 지사장 +300원 적립)<br><span class="low">🚨 중간에 나가면 불성실딸배 경고 + 오늘 일급 전액 몰수!</span></div>',[['계속 달리기',()=>{show('run');resumeBgm()},false,'big'],['근무 포기하고 나가기 (일급 0원)',()=>finish(true),false,'low']])}
 $('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('branchBtn').onclick=()=>branchHub('',home);$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{if(isMuted()){quiet=false;ringerMuted=false}else quiet=true;$('sound').textContent=isMuted()?'×':'♪';if(isMuted())pauseBgm();else if(mode==='run')resumeBgm();tone(650)}
 onkeydown=e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.repeat)return;if(e.key=='Escape'&&mode=='run'){$('pause').click();return}if((e.code==='KeyB'||e.code==='KeyX'||e.key==='Shift')&&mode==='run'){e.preventDefault();dropBanana();return}if((e.key==='ArrowDown'||e.code==='KeyS')&&mode==='run'){e.preventDefault();setBrake(true);return}if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.code==='KeyE'&&mode==='run'){e.preventDefault();useDrink()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1)}
 onkeyup=e=>{if(e.key==='ArrowDown'||e.code==='KeyS')setBrake(false)}
