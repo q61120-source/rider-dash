@@ -395,26 +395,27 @@ const levels=[
 ['전기자전거',900000,10.6,2600,'오르막도 출근길도 가뿐하게'],
 ['시티 100',1800000,11.4,3100,'드디어 시동 걸었다!'],
 ['슈퍼커브 110',2700000,12.1,3600,'연비 끝판왕 배달 레전드'],
-['PCX 125',4500000,12.8,4200,'이제 제법 기사님 같다'],
-['NMAX 155',5200000,13.5,4800,'피크타임은 내 시간'],
-['ADV 160',6000000,14.1,5400,'포트홀도 거뜬한 서스펜션'],
+['PCX 125',4500000,12.8,4100,'이제 제법 기사님 같다'],
+['NMAX 125',4700000,13.2,4500,'부드러운 코너링의 정석'],
+['ADV 125',5000000,13.6,4900,'포트홀도 거뜬한 서스펜션'],
+['NMAX 155',5500000,14.2,5400,'피크타임은 내 시간'],
 ['XMAX 300',7500000,14.8,6100,'옆 동네 콜까지 접수'],
 ['포르자 350',8200000,15.4,6800,'단골집이 한 블록 가득'],
 ['ADV 350',9500000,16,7500,'비포장 골목까지 완전 정복'],
 ['TMAX 560',16000000,16.7,8400,'전주 골목은 눈 감고도 그려'],
 ['포르자 750',21000000,17.3,9300,'듀얼 클러치로 번개 배달'],
 ['골드윙',40000000,18,10500,'배달 한 건도 퍼스트 클래스']
-].map(([name,cost,speed,fee,quote],i)=>({name,cost,speed,fee,quote,color:['#e85136','#e95242','#3b82f6','#25bcaa','#ba3934','#e7a43b','#f9f4df','#457adc','#d95b43','#25c7b8','#687086','#4b6b5c','#ae77e4','#344966','#ffbb35'][i]}))
+].map(([name,cost,speed,fee,quote],i)=>({name,cost,speed,fee,quote,color:['#e85136','#e95242','#3b82f6','#25bcaa','#ba3934','#e7a43b','#f9f4df','#457adc','#d95b43','#2b6cb0','#25c7b8','#687086','#4b6b5c','#ae77e4','#344966','#ffbb35'][i]}))
 // The unlocked tier survives a wreck. Only the motorbike that hit zero leaves the garage.
 const motorbike=i=>i>=4, pcxIdx=6, damage=10
-if(data.tierVer!==2){
- const oldMap=[0,1,3,4,6,7,9,10,12,14]
+if(data.tierVer!==3){
+ const oldMap=data.tierVer===2?[0,1,2,3,4,5,6,7,9,10,11,12,13,14,15]:[0,1,3,4,6,9,10,11,13,15]
  let oldDur=Array.isArray(data.durability)?data.durability:[]
  data.level=oldMap[Math.min(oldMap.length-1,Math.max(0,Math.floor(data.level||0)))]
  let nextDur=levels.map((_,i)=>i<=data.level&&motorbike(i)?100:0)
  oldMap.forEach((ni,oi)=>{if(oi<oldDur.length&&motorbike(ni)&&ni<=data.level&&Number.isInteger(oldDur[oi]))nextDur[ni]=oldDur[oi]})
  data.durability=nextDur
- data.tierVer=2
+ data.tierVer=3
  try{localStorage.riderV2=JSON.stringify(data)}catch{}
 }
 data.level=Math.min(levels.length-1,Math.floor(data.level));
@@ -1712,7 +1713,7 @@ $('career').innerHTML='<strong>'+(next?data.cash>=nextCost?next.name+(nextWreck?
 $('hint').textContent=stPct<=25?'🥵 하루 체력 '+stPct+'%! 상점에서 에너지드링크로 채우세요!':motorbike(selected)&&health(selected)<=40?'⚠ 내구도 '+health(selected)+'%! 상점 정비소에서 미리 수리하세요!':next&&data.cash>=nextCost?'상점에서 '+next.name+(nextWreck?' 수리 가능!':' 구매 가능!'):'배달 한 건에 '+won(lv.fee+data.box*800+(data.helmet?0:riskBonus))+'부터 · 2분 근무 + 야간 30초!'
 if(!next&&levels.every((_,i)=>owns(i))&&stPct>25&&!(motorbike(selected)&&health(selected)<=40))$('hint').textContent='모든 탈것 수집 완료 · 야간배달 & 최고 일급 도전!'
 return}
-$('raceHud').innerHTML='<b>'+rank+'</b> / 4'+(trial?' 시승':'')+'<br><strong>'+Math.round(velocity*([.8,1.5,1.85,2.15,3.2,3.45,3.8,4,4.15,4.35,4.5,4.65,4.85,5.05,5.3][runLevel]))+'</strong> km/h<small>Lv.'+(runLevel+1)+' '+levels[runLevel].name+' · '+(wearHelmet?'🪖':'💨+500')+'</small>'+healthCaption(runLevel)
+$('raceHud').innerHTML='<b>'+rank+'</b> / 4'+(trial?' 시승':'')+'<br><strong>'+Math.round(velocity*([.8,1.5,1.85,2.15,3.2,3.45,3.8,3.95,4.08,4.22,4.4,4.55,4.7,4.9,5.1,5.3][runLevel]))+'</strong> km/h<small>Lv.'+(runLevel+1)+' '+levels[runLevel].name+' · '+(wearHelmet?'🪖':'💨+500')+'</small>'+healthCaption(runLevel)
 jumpUI()
 let stNow=currentStamina(),stPct=Math.ceil(stNow),stFill=$('staminaFill'),stRow=$('staminaRow')
 stFill.style.width=clamp(stNow,0,100)+'%';stFill.style.background=staminaColor(stNow)
@@ -1751,7 +1752,7 @@ function askName(onDone,heading='라이더 이름 입력',cta='배달 시작 ▶
 }
 const SB_URL='https://gwguunzviqhkklnrsgfo.supabase.co/rest/v1/leaderboard'
 const SB_KEY='sb_publishable_qUhj5c25CSZkNHXkW7D1rw_cf3ONlgN'
-let boardScope='all',boardReqId=0
+let boardScope='today',boardReqId=0
 function todayKST(){
  try{
   let p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date())
@@ -1759,17 +1760,28 @@ function todayKST(){
   return m.year+'-'+m.month+'-'+m.day
  }catch{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 }
+function monthRangeKST(){
+ let [y,m]=todayKST().split('-').map(Number)
+ let ny=m===12?y+1:y,nm=m===12?1:m+1
+ return {
+  start:y+'-'+String(m).padStart(2,'0')+'-01',
+  next:ny+'-'+String(nm).padStart(2,'0')+'-01',
+  prefix:y+'-'+String(m).padStart(2,'0')+'-',
+  label:m+'월'
+ }
+}
 function shortDate(r){
  if(r.play_date&&/^\d{4}-\d{2}-\d{2}$/.test(r.play_date)){let [,m,d]=r.play_date.split('-');return Number(m)+'/'+Number(d)}
  return r.date||''
 }
-async function apiBoard(method='GET',payload=null,scope='all'){
+async function apiBoard(method='GET',payload=null,scope='today'){
  const ctrl=new AbortController(),tId=setTimeout(()=>ctrl.abort(),6000)
  const headers={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}
  try{
   const fetchTop=async sc=>{
    let q='?select=id,name,pay,count,ride,day,play_date&order=pay.desc,count.desc,created_at.desc&limit=50'
    if(sc==='today')q+='&play_date=eq.'+encodeURIComponent(todayKST())
+   else if(sc==='month'){let mr=monthRangeKST();q+='&play_date=gte.'+encodeURIComponent(mr.start)+'&play_date=lt.'+encodeURIComponent(mr.next)}
    const r=await fetch(SB_URL+q,{headers,signal:ctrl.signal})
    if(!r.ok)return null
    const rows=await r.json().catch(()=>null)
@@ -1785,7 +1797,7 @@ async function apiBoard(method='GET',payload=null,scope='all'){
    if(!res.ok)return null
    const inserted=await res.json().catch(()=>null)
    const entry=Array.isArray(inserted)?inserted[0]:inserted
-   const rows=await fetchTop(payload.scope||'all')
+   const rows=await fetchTop(payload.scope||'today')
    return rows?{ok:true,entry,rows}:null
   }
   const rows=await fetchTop(scope)
@@ -1794,19 +1806,19 @@ async function apiBoard(method='GET',payload=null,scope='all'){
 }
 function localBoardRows(scope){
  sortBoard()
- if(scope!=='today')return data.board
- let td=todayKST()
- return data.board.filter(r=>r.play_date===td)
+ if(scope==='today'){let td=todayKST();return data.board.filter(r=>r.play_date===td)}
+ let pf=monthRangeKST().prefix
+ return data.board.filter(r=>r.play_date&&r.play_date.startsWith(pf))
 }
 function leaderboard(entry=null,fromRun=false,remoteRows=null,source=null,scope=boardScope){
  if(showBike)previewRide(false)
- boardScope=scope==='today'?'today':'all'
+ boardScope=scope==='month'?'month':'today'
  let targetMode=fromRun?'end':'board'
  show(targetMode)
- let reqId=++boardReqId
+ let reqId=++boardReqId,mr=monthRangeKST()
  const drawBoard=(list,src,loading=false)=>{
   if(reqId!==boardReqId||mode!==targetMode)return
-  let body='<div class="board-tabs"><button id="tabAll" aria-pressed="'+(boardScope==='all')+'">전체 일급</button><button id="tabToday" aria-pressed="'+(boardScope==='today')+'">오늘 일급</button></div>'
+  let body='<div class="board-tabs"><button id="tabToday" aria-pressed="'+(boardScope==='today')+'">오늘 랭킹</button><button id="tabMonth" aria-pressed="'+(boardScope==='month')+'">월간 랭킹 ('+mr.label+')</button></div>'
   if(fromRun&&entry){
    let rankIdx=list.findIndex(r=>String(r.id)===String(entry.id))
    let rankText=loading?'순위 계산 중...':rankIdx>=0?(rankIdx===0?'🎉 1위 달성!':'이번 기록 '+(rankIdx+1)+'위'):'순위권 밖 (상위 50위)'
@@ -1814,12 +1826,12 @@ function leaderboard(entry=null,fromRun=false,remoteRows=null,source=null,scope=
   }else{
    body+='<div class="name-bar"><span>내 이름: <b>'+esc(data.name||'미등록')+'</b></span><button id="editNameBtn">'+(data.name?'변경':'입력')+'</button></div>'
   }
-  let srcLabel=loading?'🔄 전체 유저 순위 불러오는 중...':src==='global'?'🌐 전체 유저 실시간 순위':'📱 오프라인 · 이 기기 기록'
+  let srcLabel=loading?'🔄 전체 유저 순위 불러오는 중...':src==='global'?'🌐 전체 유저 실시간 '+(boardScope==='today'?'오늘':'월간')+' 랭킹':'📱 오프라인 · 이 기기 기록'
   body+='<div class="board-source">'+srcLabel+'</div>'
   if(loading&&!list.length){
    body+='<div class="board-empty">순위표를 불러오고 있어요...</div>'
   }else if(!list.length){
-   body+='<div class="board-empty">'+(boardScope==='today'?'오늘 등록된 일급 기록이 아직 없어요.':'아직 등록된 일급 기록이 없어요.')+'<br>배달을 완료하면 일급 순위표에 올라가요!</div>'
+   body+='<div class="board-empty">'+(boardScope==='today'?'오늘 등록된 일급 기록이 아직 없어요.':mr.label+'에 등록된 일급 기록이 아직 없어요.')+'<br>배달을 완료하면 랭킹에 올라가요!</div>'
   }else{
    body+='<div class="board" id="boardList">'+list.map((r,i)=>{
     let isMe=entry&&String(r.id)===String(entry.id)
@@ -1836,12 +1848,12 @@ function leaderboard(entry=null,fromRun=false,remoteRows=null,source=null,scope=
   }else{
    buttons=[['홈으로',home,false,'big']]
   }
-  modal('🏆 일급 순위표',body,buttons)
+  modal('🏆 일급 랭킹',body,buttons)
   let editBtn=$('editNameBtn')
   if(editBtn)editBtn.onclick=()=>askName(()=>leaderboard(null,false,null,null,boardScope),'라이더 이름 변경','저장하기',()=>leaderboard(null,false,null,null,boardScope))
-  let tabAll=$('tabAll'),tabToday=$('tabToday'),nextSrc=src==='local'?'local':null
-  if(tabAll)tabAll.onclick=()=>{if(boardScope!=='all')leaderboard(entry,fromRun,null,nextSrc,'all')}
+  let tabToday=$('tabToday'),tabMonth=$('tabMonth'),nextSrc=src==='local'?'local':null
   if(tabToday)tabToday.onclick=()=>{if(boardScope!=='today')leaderboard(entry,fromRun,null,nextSrc,'today')}
+  if(tabMonth)tabMonth.onclick=()=>{if(boardScope!=='month')leaderboard(entry,fromRun,null,nextSrc,'month')}
   let myRow=$('myRankRow')
   if(myRow)myRow.scrollIntoView({block:'center',behavior:'instant'})
  }
@@ -2117,9 +2129,9 @@ const goBoard=async()=>{
  let btn=$('card').querySelector('button.big')
  if(btn){btn.disabled=true;btn.textContent='순위 등록 중...'}
  tone(880,.12)
- let res=await apiBoard('POST',{name:val,pay:entry.pay,count:entry.count,ride:entry.ride,day:entry.day,scope:'all'})
- if(res&&Array.isArray(res.rows))leaderboard(res.entry||entry,true,res.rows,'global','all')
- else leaderboard(entry,true,null,'local','all')
+ let res=await apiBoard('POST',{name:val,pay:entry.pay,count:entry.count,ride:entry.ride,day:entry.day,scope:'today'})
+ if(res&&Array.isArray(res.rows))leaderboard(res.entry||entry,true,res.rows,'global','today')
+ else leaderboard(entry,true,null,'local','today')
 }
 let title=reason==='stamina'?'🥵 체력 방전 · 종료':reason==='wreck'?(motorbike(runLevel)?'💥 '+levels[runLevel].name+' 폐차 · 종료':'💥 내구도 0% · 종료'):reason==='bankrupt'?'💸 수익 0원 이하 · 종료':abandoned?'조기 퇴근':'오늘의 정산'
 modal(title,body,[['🏆 일급 순위표 보기 ▶',goBoard,false,'big']])
