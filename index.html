@@ -230,36 +230,11 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
 .board-pay.debit{color:#e0314b}
 .board-empty{background:#f5f6fa;border-radius:16px;padding:20px 14px;margin:8px 0;color:var(--muted);line-height:1.5;font-size:min(3.4vw,1.7vh)}
 
-/* Thief Cat Minigame Modal */
-#catMini{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(16,12,30,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:14px}
-.cm-box{width:92%;max-width:380px;background:#fff;color:var(--ink);border:1.5px solid rgba(255,255,255,.85);border-radius:28px;padding:16px 15px 16px;text-align:center;box-shadow:var(--shadow-lg)}
-.cm-box.win{box-shadow:0 0 0 3px #12cfa0,var(--shadow-lg)}
-.cm-box.fail{box-shadow:0 0 0 3px #ff4757,var(--shadow-lg);animation:cmShake .32s ease}
-@keyframes cmShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}55%{transform:translateX(8px)}80%{transform:translateX(-4px)}}
-.cm-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px}
-.cm-pic{position:static;width:64px;height:64px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 6px rgba(36,20,30,.18))}
-.cm-title{text-align:left}
-.cm-title strong{display:block;font-size:min(4.8vw,2.4vh);color:#e0314b;font-weight:900;line-height:1.15}
-.cm-title small{margin:3px 0 0;color:var(--muted);font-size:min(3.1vw,1.55vh);font-weight:700}
-.cm-bar{height:9px;border-radius:99px;background:#eceef5;overflow:hidden;margin:8px 0 10px}
-.cm-fill{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff4757,#ff9f43);transition:width .05s linear}
-.cm-dots{display:flex;justify-content:center;gap:8px;margin-bottom:8px;font-size:min(4vw,2vh)}
-.cm-stage{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:center;background:#f5f6fa;border-radius:16px;padding:10px 8px;margin-bottom:10px}
-.cm-slot{padding:9px 4px;border-radius:12px;font-size:min(3.3vw,1.65vh);font-weight:800;color:#8e8aa3;background:#fff;border:1.5px dashed #d8dce8}
-.cm-slot.hot{background:linear-gradient(135deg,#ff5268,#e02843);color:#fff;border:none;box-shadow:0 5px 14px rgba(224,40,67,.35);animation:cmPop .22s ease}
-@keyframes cmPop{0%{transform:scale(.84)}65%{transform:scale(1.07)}100%{transform:scale(1)}}
-.cm-dirs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.cm-dirs button{padding:14px 4px;font-size:min(4.1vw,2.05vh);font-weight:900;background:linear-gradient(135deg,#ffe259,#ffb830);color:#2d1f06;border:none;border-radius:16px;box-shadow:0 5px 14px rgba(255,184,48,.3)}
-.cm-dirs button.hit{background:linear-gradient(135deg,#2ef0b5,#0ec48f);color:#082d22}
-.cm-prompt{background:#231f3d;color:#fff5c8;border-radius:12px;padding:7px 10px;margin-bottom:9px;font-size:min(3.35vw,1.68vh);font-weight:800}
-.cm-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.cm-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 6px;border-radius:16px;background:#f7f8fb;border:1.5px solid #e7e9f2;box-shadow:none;font-size:min(3.7vw,1.85vh);font-weight:850}
-.cm-grid button span{font-size:min(9vw,4.4vh);line-height:1.05}
-.cm-grid button.good{background:#e2fbf2;border-color:#12cfa0;color:#086b50}
-.cm-grid button.bad{background:#ffe6ea;border-color:#ff4757;color:#a8192b}
-.cm-res{margin-top:10px;padding:9px 11px;border-radius:14px;font-size:min(3.5vw,1.75vh);font-weight:850}
-.cm-res.ok{background:#e4fbf3;color:#0a7d5c}
-.cm-res.ng{background:#ffebee;color:#c92238}
+/* Banana Peel Throw Button */
+#bananaBtn{position:absolute;left:50%;bottom:calc(var(--safe-b) + var(--ctrl-h) + 52px);transform:translateX(-50%);z-index:4;min-width:52%;padding:12px 18px;border-radius:20px;background:linear-gradient(135deg,#ffe84d,#ffbe1a);color:#2d1a04;border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 24px rgba(255,180,20,.45),0 0 0 3px rgba(255,232,77,.35);font-size:min(4.2vw,2.1vh);font-weight:950;text-align:center;white-space:nowrap;animation:bananaPop .65s ease-in-out infinite}
+#bananaBtn.shift{bottom:calc(var(--safe-b) + var(--ctrl-h) + 112px)}
+#bananaBtn.cool{opacity:.62;animation:none;box-shadow:0 4px 12px rgba(24,18,40,.18)}
+@keyframes bananaPop{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
 
 #boot-note{position:absolute;inset:40% 6% auto;background:#fff;color:var(--ink);padding:18px;border-radius:20px;text-align:center;z-index:10;font-size:14px;line-height:1.6;box-shadow:var(--shadow-lg)}
 
@@ -391,7 +366,7 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
 </svg>
 </h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div></div><div id="homeStage"><button id="helmetBtn" aria-pressed="true">🪖 하이바 ON</button><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button></div><div id="homeDock"><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><img src="art/dog1.webp?v=2" alt="시바견">시바견</button><button id="dog3" aria-pressed="false"><img src="art/dog3.webp?v=2" alt="실버푸들">실버푸들</button><button id="dog2" aria-pressed="false"><img src="art/dog2.webp?v=2" alt="블랙탄">블랙탄</button><button id="dog0" aria-pressed="false"><img src="art/dog0.webp?v=2" alt="바둑이">바둑이</button></div><button id="homeStamina" type="button" aria-label="하루 체력 충전"></button><div id="hint">2분 근무 + 체력 남으면 30초 야간배달!</div><div class="home-actions"><button id="shop">상점</button><button id="start" class="big">배달 시작 ▶</button></div></div></section>
 <section id="drive" hidden><div id="copFlash"></div><div id="driveTop"><div id="daily"><div class="daily-top"><span id="income"></span><div id="skyInfo"></div></div><div class="stamina-row" id="staminaRow"><span>⚡ 하루 체력</span><div class="stamina-track"><em class="stamina-fill" id="staminaFill"></em></div><span class="stamina-pct" id="staminaPct">100%</span></div><progress id="progress" value="0" max="50000"></progress></div><div id="task"></div></div><canvas width="240" height="240" id="course"></canvas><button id="drinkBtn" type="button" hidden></button><div id="raceHud"></div><div id="danger" hidden></div><footer><button id="left">◀</button><button id="jump" aria-label="점프">↑ 점프</button><button id="right">▶</button></footer></section>
-<div id="poopWrap" hidden><canvas id="poopCanvas"></canvas><div id="poopHint">👆 문질러서 닦아내세요!</div></div><button id="brakeBtn" type="button" hidden></button><div id="toast"></div><section id="catMini" hidden></section><section id="dialog" hidden><article id="card"></article></section>
+<div id="poopWrap" hidden><canvas id="poopCanvas"></canvas><div id="poopHint">👆 문질러서 닦아내세요!</div></div><button id="brakeBtn" type="button" hidden></button><button id="bananaBtn" type="button" hidden></button><div id="toast"></div><section id="dialog" hidden><article id="card"></article></section>
 </main>
 <script>
 if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){let q=Array.isArray(r)?r:[r,r,r,r];q=[0,1,2,3].map(i=>Math.max(0,Math.min(q[i]||0,w/2,h/2)));this.moveTo(x+q[0],y);this.lineTo(x+w-q[1],y);this.quadraticCurveTo(x+w,y,x+w,y+q[1]);this.lineTo(x+w,y+h-q[2]);this.quadraticCurveTo(x+w,y+h,x+w-q[2],y+h);this.lineTo(x+q[3],y+h);this.quadraticCurveTo(x,y+h,x,y+h-q[3]);this.lineTo(x,y+q[0]);this.quadraticCurveTo(x,y,x+q[0],y);this.closePath();return this}}
@@ -478,7 +453,7 @@ function staminaBarHtml(v,drinks=data.drinks){
  let pct=Math.max(0,Math.min(100,Math.round(v)))
  return '<div class="stamina-card"><div class="stamina-card-top"><span>⚡ 하루 체력</span><b>'+pct+'%</b></div><div class="stamina-card-track"><em class="stamina-card-fill" style="width:'+pct+'%;background:'+staminaColor(pct)+'"></em></div><small>휴대용 에너지드링크 '+drinks+' / 5개 · 체력 0% 시 즉시 운행 종료</small></div>'
 }
-let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[],wearHelmet=data.helmet,dangerBonus=0,policeFines=0,signalFines=0,copPlan=[],copBurst=0,catThefts=0,catPlan=[],cat=null,catGame=null,lastCatType='',signalPlan=[],birdPlan=[],bird=null,poop=0,poopDirty=0,poopWiping=false,poopPrev=null,lastWipeSfx=0,braking=false,nightShift=false,nightCount=0,lastStage=-1
+let weather=0,firstSky=1,rain=0,snow=0,tips=0,fares=0,chain=0,weatherTimes=[],wearHelmet=data.helmet,dangerBonus=0,policeFines=0,signalFines=0,copPlan=[],copBurst=0,catThefts=0,catPlan=[],cat=null,bananas=[],bananaCd=0,signalPlan=[],birdPlan=[],bird=null,poop=0,poopDirty=0,poopWiping=false,poopPrev=null,lastWipeSfx=0,braking=false,nightShift=false,nightCount=0,lastStage=-1
 const loss=24000,fine=20000,signalFine=40000,riskBonus=500,catLoss=20000,nightBonus=1500,platformFee=500,signalWait=1.7
 let showBike=false,intro=0
 const puppies=['바둑이','시바견','블랙탄','실버푸들']
@@ -543,6 +518,19 @@ function catAlert(){
 }
 function catLungeSfx(){tone(1180,.06);setTimeout(()=>tone(1520,.08),65)}
 function catSteal(){tone(420,.1);setTimeout(()=>tone(310,.14),100);setTimeout(()=>tone(210,.22),210)}
+function bananaTossSfx(){tone(540,.06);setTimeout(()=>tone(820,.07),45)}
+function bananaSlipSfx(){
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;if(isMuted()||!Audio)return
+  if(!ac)ac=new Audio();ac.resume().catch(()=>{})
+  let now=ac.currentTime,o=ac.createOscillator(),g=ac.createGain()
+  o.type='sine';o.frequency.setValueAtTime(1180,now);o.frequency.exponentialRampToValueAtTime(320,now+.16);o.frequency.exponentialRampToValueAtTime(940,now+.28)
+  o.connect(g);g.connect(ac.destination)
+  g.gain.setValueAtTime(.24,now);g.gain.exponentialRampToValueAtTime(.001,now+.3)
+  o.start(now);o.stop(now+.31)
+ }catch{}
+ setTimeout(()=>tone(1080,.08),150);setTimeout(()=>tone(1440,.14),240)
+}
 function drinkSfx(){tone(660,.08);setTimeout(()=>tone(880,.09),80);setTimeout(()=>tone(1180,.14),165)}
 function poopSfx(){
  try{
@@ -738,7 +726,7 @@ function jump(){
  jumping=airTime+recovery;tone(660,.095);drainStamina(runLevel===0?1.5:1);if(!settled)jumpUI()
 }
 function jumpUI(){
- let hole=rows.find(r=>r.type==='pit'&&!r.done),cop=rows.find(r=>r.type==='cop'&&!r.done),sig=rows.find(r=>r.type==='signal'&&!r.done&&!r.green),chase=cat&&cat.state==='chase'&&!catGame,warn=$('danger'),button=$('jump'),bk=$('brakeBtn')
+ let hole=rows.find(r=>r.type==='pit'&&!r.done),cop=rows.find(r=>r.type==='cop'&&!r.done),sig=rows.find(r=>r.type==='signal'&&!r.done&&!r.green),chase=cat&&cat.state==='chase',warn=$('danger'),button=$('jump'),bk=$('brakeBtn'),bn=$('bananaBtn')
  let target=hole&&Math.abs(hole.l-x)<.55
  let now=target&&!stun&&hole.z-contact<=Math.max(velocity,1)*.74
  let busy=jumping>0||stun>0
@@ -746,13 +734,21 @@ function jumpUI(){
  if(button.jumpState!==state){button.setAttribute('data-state',state);button.jumpState=state}
  let label=jumping>recovery?'점프 중':busy?'준비 중':now?'↑ 지금 점프!':'↑ 점프'
  if(button.textContent!==label)button.textContent=label
- let showBrake=mode==='run'&&intro<=0&&!catGame&&!!sig
+ let showBrake=mode==='run'&&intro<=0&&!!sig
  bk.hidden=!showBrake
  if(showBrake){
   let rem=Math.max(0,signalWait-(sig.wait||0)),pct=clamp((sig.wait||0)/signalWait,0,1)*100
   bk.className=braking?'hold':''
   bk.innerHTML=(braking?'🛑 신호 대기 중... '+rem.toFixed(1)+'초':'🛑 정지 누르기 (↓)')+'<span class="bk-bar" style="width:'+pct+'%"></span>'
  }else if(braking){braking=false}
+ let showBanana=mode==='run'&&intro<=0&&!!chase
+ bn.hidden=!showBanana
+ if(showBanana){
+  let cd=bananaCd>0
+  bn.disabled=cd
+  bn.className=(showBrake?'shift ':'')+(cd?'cool':'')
+  bn.textContent=cd?'🍌 바나나 준비 중...':'🍌 바나나 뿌리기! (B)'
+ }
  warn.hidden=!hole&&!cop&&!chase&&!sig
  if(sig&&!chase){
   warn.className='sig'
@@ -765,7 +761,7 @@ function jumpUI(){
   if(warn.textContent!==msg)warn.textContent=msg
  }else if(chase){
   warn.className='cat'
-  let msg='🐱 도둑고양이 습격! 미니게임 준비!'
+  let msg='🐱 도둑고양이 추격 중! 🍌 바나나로 퇴치!'
   if(warn.textContent!==msg)warn.textContent=msg
  }else if(cop){
   warn.className=wearHelmet?'cop':'now'
@@ -1571,6 +1567,19 @@ let catSignIcon=canvasMap(256,112,c=>{
 })
 let catSign=new T.Sprite(new T.SpriteMaterial({map:catSignIcon,transparent:true,depthWrite:false,fog:false}))
 catSign.position.set(0,3.65,0);catSign.scale.set(2.9,1.28,1);thiefCat.add(catSign)
+let bananaPool=Array.from({length:4},()=>{
+ let g=group(),body=group();g.add(body);world.add(g);g.visible=false
+ shade(g,1.45,1.45)
+ for(let k=0;k<3;k++){
+  let petal=group();petal.rotation.y=k*Math.PI*2/3
+  put(petal,rounded,'#ffe135',0,.24,.46,.36,.13,.88,0,.42)
+  put(petal,rounded,'#f2b705',0,.11,.84,.28,.1,.34,0,.05)
+  body.add(petal)
+ }
+ put(body,smooth,'#fff6c4',0,.34,0,.44,.34,.44)
+ put(body,tube,'#5c3a1e',0,.56,0,.12,.26,.12)
+ return {g,body}
+})
 const minimap=$('course'),brush=minimap.getContext('2d')
 let mMinX=1e9,mMaxX=-1e9,mMinZ=1e9,mMaxZ=-1e9
 route.forEach(({o})=>{if(o.x<mMinX)mMinX=o.x;if(o.x>mMaxX)mMaxX=o.x;if(o.z<mMinZ)mMinZ=o.z;if(o.z>mMaxZ)mMaxZ=o.z})
@@ -1631,17 +1640,35 @@ if(thiefCat.visible){
  let cFr=frame(d+cat.z*.95)
  thiefCat.position.copy(cFr.at(cat.l*3.15))
  thiefCat.scale.setScalar(.62)
- let turnOut=cat.state==='chase'?0:(cat.dir>0?-1.35:1.35)
- thiefCat.rotation.y=cFr.yaw+turnOut+(cat.state==='chase'?(x-cat.l)*.22:0)
- let hop=cat.lunged&&cat.state==='chase'?Math.sin(clamp((cat.z+1.65)/.73,0,1)*Math.PI)*1.55:Math.abs(Math.sin(t*17))*.48
- catBody.position.y=hop
- catBody.rotation.x=cat.lunged&&cat.state==='chase'?-.32:.16*Math.sin(t*17)
+ if(cat.state==='slip'){
+  thiefCat.rotation.y=cFr.yaw+cat.slipT*15*cat.dir
+  catBody.position.y=Math.abs(Math.sin(cat.slipT*7.5))*1.55
+  catBody.rotation.x=-Math.min(1.3,cat.slipT*4.5)
+  catBody.rotation.z=Math.sin(cat.slipT*14)*1.1
+  catLoot.visible=false;catSign.visible=false
+ }else{
+  let turnOut=cat.state==='chase'?0:(cat.dir>0?-1.35:1.35)
+  thiefCat.rotation.y=cFr.yaw+turnOut+(cat.state==='chase'?(x-cat.l)*.22:0)
+  catBody.position.y=Math.abs(Math.sin(t*17))*.48
+  catBody.rotation.x=.16*Math.sin(t*17)
+  catBody.rotation.z=0
+  catLoot.visible=cat.state==='flee'
+  catSign.visible=cat.state==='chase'
+  catSign.position.y=3.55+.14*Math.sin(t*8)
+ }
  catTail.rotation.z=.45*Math.sin(t*13)
  catScarfBack.rotation.x=.42+.28*Math.sin(t*17)
- catLoot.visible=cat.state==='flee'
- catSign.visible=cat.state==='chase'
- catSign.position.y=3.55+.14*Math.sin(t*8)
 }
+bananaPool.forEach((bp,i)=>{
+ let b=bananas[i]
+ bp.g.visible=!!b&&intro<=.2
+ if(bp.g.visible){
+  let bFr=frame(d+b.z*.95)
+  bp.g.position.copy(bFr.at(b.l*3.15))
+  bp.g.rotation.y=bFr.yaw+b.spin
+  bp.body.position.y=Math.sin(clamp(b.age/.22,0,1)*Math.PI)*.95
+ }
+})
 let ratio=W/H,camD=Math.max(8.6,4.67/ratio),q=T.MathUtils.smoothstep(intro,.01,1.18)
 let turn=f.r.dot(frame(d+9).v)
 let cur=clamp(turn*2.7,-1,1)
@@ -1847,7 +1874,8 @@ if(gl){for(let i=used;i<pool.length;i++)pool[i].visible=false;gl.render(scene,ca
 c=$('front').getContext('2d');c.clearRect(0,0,W,H)
 let home=mode=='home',w=home?Math.min(.56*W,.35*H):Math.min(.29*W,.18*H),h=w*1.25
 c.save();c.translate(W/2+x*W*.24,(home?.81:.793)*H-h*.5+Math.sin(t*10)*1.6-arc()*H*.135+Math.sin(bump*43)*bump*9);c.rotate(home?.045*Math.sin(t*2):(lane-x)*.18);if(stun>0)c.globalAlpha=.58+.3*Math.sin(t*35);c.drawImage(!motorbike(runLevel)&&!stun&&Math.floor(dist*1.3)%2?art.stride:art.rear,-w/2,-h/2,w,h);c.restore()
-if(!home&&cat&&art.cat){let k=clamp((cat.z+6)/5,0,1),cw=w*(.75+.45*k),ch=cw*1.08;c.drawImage(art.cat,W/2+cat.l*W*.24-cw/2,(.93-.1*k)*H-ch*.5-Math.abs(Math.sin(t*15))*12,cw,ch)}
+if(!home&&bananas.length){c.save();c.textAlign='center';c.textBaseline='middle';for(let b of bananas){let k=clamp((b.z+6)/5,0,1),bs=Math.max(18,w*(.35+.28*k));c.font=bs+'px sans-serif';c.fillText('🍌',W/2+b.l*W*.24,(.93-.1*k)*H)}c.restore()}
+if(!home&&cat&&art.cat){let k=clamp((cat.z+6)/5,0,1),cw=w*(.75+.45*k),ch=cw*1.08;c.save();c.translate(W/2+cat.l*W*.24,(.93-.1*k)*H-Math.abs(Math.sin(t*15))*12);if(cat.state==='slip')c.rotate(cat.slipT*12*cat.dir);c.drawImage(art.cat,-cw/2,-ch/2,cw,ch);c.restore()}
 }
 if(weather&&mode==='run'){
 c.fillStyle=weather===1?'#142a583d':'#bbdfff28';c.fillRect(0,0,W,H)
@@ -1901,7 +1929,7 @@ $('skyInfo').textContent=dayNames[dayStage()]+' · '+['맑음','☔비 +1천','�
 $('progress').max=next?nextCost:Math.max(1,data.bestDay,100000);$('progress').value=Math.max(0,next?data.cash+pay:pay)
 }
 function show(m){
-mode=m;if(m==='pause')pauseBgm();else if(m!=='run'){stopBgm();if($('copFlash'))$('copFlash').className=''}$('world').hidden=m==='home'&&!tour;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('boardBtn').hidden=m!='home';$('dialog').hidden=['home','run'].includes(m);if($('catMini'))$('catMini').hidden=m!=='run'||!catGame;if($('poopWrap'))$('poopWrap').hidden=m!=='run'||poop<=0;if($('brakeBtn'))$('brakeBtn').hidden=m!=='run'||!rows.some(r=>r.type==='signal'&&!r.done&&!r.green);if(m!=='run')braking=false;$('toast').textContent='';refresh()}
+mode=m;if(m==='pause')pauseBgm();else if(m!=='run'){stopBgm();if($('copFlash'))$('copFlash').className=''}$('world').hidden=m==='home'&&!tour;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('boardBtn').hidden=m!='home';$('dialog').hidden=['home','run'].includes(m);if($('poopWrap'))$('poopWrap').hidden=m!=='run'||poop<=0;if($('brakeBtn'))$('brakeBtn').hidden=m!=='run'||!rows.some(r=>r.type==='signal'&&!r.done&&!r.green);if($('bananaBtn'))$('bananaBtn').hidden=m!=='run'||!(cat&&cat.state==='chase');if(m!=='run')braking=false;$('toast').textContent='';refresh()}
 function modal(title,body,buttons){
 let el=$('card');el.innerHTML='<h2>'+title+'</h2>'+body
 for(let [title,fn,off,style] of buttons){let bt=document.createElement('button');bt.innerHTML=title;bt.onclick=fn;bt.disabled=!!off;bt.className=style||'';el.append(bt)}
@@ -2041,7 +2069,7 @@ function leaderboard(entry=null,fromRun=false,remoteRows=null,source=null,scope=
   else drawBoard(localBoardRows(boardScope),'local',false)
  })
 }
-function home(){if(showBike)previewRide(false);lane=x=0;stun=jumping=bump=0;cat=null;catGame=null;bird=null;braking=false;clearPoop(false);if($('catMini'))$('catMini').hidden=true;if(!owns(selected))selected=bestRide();show('home')}
+function home(){if(showBike)previewRide(false);lane=x=0;stun=jumping=bump=0;cat=null;bananas=[];bananaCd=0;bird=null;braking=false;clearPoop(false);if($('bananaBtn'))$('bananaBtn').hidden=true;if(!owns(selected))selected=bestRide();show('home')}
 function equip(i){if(!owns(i))return;selected=i;rider();home()}
 function purchase(i){
  let lv=levels[i]
@@ -2207,7 +2235,7 @@ wearHelmet=!!useHelmet
 if(!trial&&!owns(selected)){selected=bestRide()}
 sideSpeed=follow=drift=zoom=velocity=steering=travel=0;rank=4;finger=null;foes=[3.5,8,13]
 jumping=bump=pitsHit=pitsCleared=0;wrecks=[];passedPit=null;passedCop=null;passedSignal=null;startingRide=selected;trialHealth=100;runHp=100;runStamina=data.stamina;trialStamina=100;trialDrinks=1;staminaWarned=false;nextPit=2.4
-dangerBonus=0;policeFines=0;signalFines=0;copBurst=0;catThefts=0;cat=null;catGame=null;bird=null;braking=false;clearPoop(false);if($('catMini'))$('catMini').hidden=true;nightShift=false;nightCount=0;lastStage=0
+dangerBonus=0;policeFines=0;signalFines=0;copBurst=0;catThefts=0;cat=null;bananas=[];bananaCd=0;bird=null;braking=false;clearPoop(false);if($('bananaBtn'))$('bananaBtn').hidden=true;nightShift=false;nightCount=0;lastStage=0
 let totalSpan=roundTime+nightTime
 // Police dog patrol across the 2m+30s shift: ~35% none, ~40% 1, ~20% 2, ~5% 3.
 let roll=Math.random(),copCnt=roll<.35?0:roll<.75?1:roll<.95?2:3
@@ -2292,7 +2320,7 @@ function rollOverPit(airLeft){
 function toast(s,bad=false){if(s.startsWith("🪙")&&notice>0)return;if(!bad&&notice>0&&$('toast').className==='bad')return;$('toast').className=bad?'bad':'';$('toast').textContent=s;notice=bad?1.5:.86}
 function finish(abandoned=false,reason=''){
 if(settled)return;settled=true
-catGame=null;bird=null;braking=false;clearPoop(false);if($('catMini'))$('catMini').hidden=true;if($('brakeBtn'))$('brakeBtn').hidden=true
+bananas=[];bananaCd=0;bird=null;braking=false;clearPoop(false);if($('brakeBtn'))$('brakeBtn').hidden=true;if($('bananaBtn'))$('bananaBtn').hidden=true
 let quitEarly=abandoned&&!reason
 let prize=abandoned?0:[0,5000,3000,1000,0][rank],feeCut=count*platformFee
 if(quitEarly){
@@ -2406,7 +2434,7 @@ if(poop>0){
  if(poop<=0){clearPoop(false)}
  else if(pw){pw.style.opacity=poop<1?String(clamp(poop,0,1)):'1'}
 }
-if(!bird&&poop<=0&&!catGame&&birdPlan.length&&elapsedNow>=birdPlan[0]&&timer>5){
+if(!bird&&poop<=0&&birdPlan.length&&elapsedNow>=birdPlan[0]&&timer>5){
  birdPlan.shift()
  bird={t:0,dir:Math.random()<.5?1:-1,dropped:false}
  tone(1420,.06);setTimeout(()=>tone(1680,.07),75)
@@ -2427,29 +2455,55 @@ let d=dt*velocity;dist+=d;travel+=d*1.83
 if(passedPit){passedPit.z-=d;if(passedPit.z<contact-4)passedPit=null}
 if(passedCop){passedCop.z-=d;if(passedCop.z<contact-5)passedCop=null}
 if(passedSignal){passedSignal.z-=d;if(passedSignal.z<contact-6)passedSignal=null}
-if(!cat&&!catGame&&catPlan.length&&elapsedNow>=catPlan[0]&&loaded&&timer>3&&!rows.some(r=>(r.type==='cop'&&r.z<contact+14)||(r.type==='signal'&&!r.green))){
+bananaCd=Math.max(0,bananaCd-dt)
+if(!cat&&catPlan.length&&elapsedNow>=catPlan[0]&&loaded&&timer>4&&!rows.some(r=>(r.type==='cop'&&r.z<contact+14)||(r.type==='signal'&&!r.green))){
  catPlan.shift()
- cat={z:-4.2,l:clamp(x,-1.2,1.2),state:'chase',lunged:false,t:0,dir:Math.random()<.5?-1:1}
+ cat={z:-4.8,l:clamp(x,-1.2,1.2),state:'chase',t:0,slipT:0,dir:Math.random()<.5?-1:1}
  catAlert()
- toast('🐱 도둑고양이 습격! 배달통을 지켜라!',true)
+ toast('🐱 도둑고양이 추격 시작!\n🍌 바나나껍질을 뿌려 퇴치하세요!',true)
 }
+for(let b of bananas){
+ b.age+=dt;b.z-=dt*6.5;b.spin+=dt*4
+ if(cat&&cat.state==='chase'&&!b.used&&Math.abs(b.z-cat.z)<1.05&&Math.abs(b.l-cat.l)<.85){
+  b.used=true
+  cat.state='slip';cat.slipT=0;cat.dir=cat.l>=0?1:-1
+  tips+=1500;pay+=1500
+  bananaSlipSfx()
+  toast('🍌 미끄덩!! 도둑고양이 퇴치! (+1,500원)')
+ }
+}
+bananas=bananas.filter(b=>!b.used&&b.z>-8.5)
 if(cat){
  cat.t+=dt
  if(cat.state==='chase'){
-  if(!loaded){
-   cat.state='miss';cat.dir=cat.l<0?-1:1
-  }else{
-   cat.l+=clamp(x-cat.l,-1.6,1.6)*dt*5
-   cat.z+=dt*3.1
-   if(cat.z>=-1.55){
-    cat.lunged=true;cat.l=clamp(x,-1.2,1.2);catLungeSfx()
-    startCatGame();return
+  cat.l+=clamp(x-cat.l,-2,2)*dt*3.4
+  cat.z+=dt*.78
+  if(cat.z>=-.88){
+   if(Math.abs(cat.l-x)<.78){
+    cat.state='flee';cat.dir=x>0?-1:1;combo=0;bump=.45;catSteal()
+    if(loaded>0){
+     loaded=Math.max(0,loaded-1);catThefts++;pay-=catLoss
+     drainStamina(5);if(settled)return
+     if(pay<=0){finish(true,'bankrupt');return}
+     toast('😿 도둑고양이에게 잡혔다!\n음식 뺏김 −20,000원 · 체력 −5%'+(loaded?' · 남은 '+loaded+'개':''),true)
+    }else{
+     drainStamina(5);if(settled)return
+     toast('😿 도둑고양이 할퀴기! 빈 가방 · 체력 −5%',true)
+    }
+   }else{
+    cat.z=-2.1;catLungeSfx()
+    toast('🐱 도둑고양이가 계속 쫓아와요! 🍌 바나나 뿌리기!',true)
    }
   }
+ }else if(cat.state==='slip'){
+  cat.slipT+=dt
+  cat.l+=cat.dir*dt*4.4
+  cat.z-=dt*3.6
+  if(Math.abs(cat.l)>3.6||cat.z<-8.5||cat.slipT>1.4)cat=null
  }else{
   cat.l+=cat.dir*dt*3.4
-  cat.z+=(cat.state==='flee'?-1.8:2.6)*dt
-  if(Math.abs(cat.l)>2.6||cat.z<-7||cat.z>6)cat=null
+  cat.z-=dt*1.8
+  if(Math.abs(cat.l)>3||cat.z<-7.5)cat=null
  }
 }
 foes=foes.map((v,i)=>v+dt*speed*1.83*(.866+i*.053+.035*Math.cos(t+i)))
@@ -2496,128 +2550,14 @@ else{let n=loaded;loaded=0;count+=n;combo++;let base=(levels[runLevel].fee+data.
 }}
 rows=rows.filter(r=>!r.done);if(!rows.some(r=>r.type=='goal'))nextGate();
 refresh();}
-function move(s){if(mode=='run'&&!catGame)lane=clamp(Math.round(lane)+s,-1,1)}
-const catTreats=[['🐟','고등어'],['🥫','츄르'],['🐠','멸치'],['🦐','건새우']]
-const orderFoods=[['🍗','치킨'],['🍕','피자'],['🍔','버거'],['🍜','짜장면'],['🥟','만두'],['🍛','카레'],['🌭','핫도그'],['🍱','도시락']]
-function startCatGame(){
- finger=null;braking=false;clearPoop(false)
- let type=lastCatType?(Math.random()<.65?(lastCatType==='punch'?'bait':'punch'):lastCatType):(Math.random()<.5?'punch':'bait')
- lastCatType=type
- if(type==='punch'){
-  let seq=[],prev=-1
-  for(let k=0;k<3;k++){
-   let pool=[0,1,2].filter(v=>v!==prev)
-   let pick=pool[Math.floor(Math.random()*pool.length)]
-   seq.push(pick);prev=pick
-  }
-  catGame={type:'punch',seq,stage:0,limit:1.45,left:1.45,done:false,hold:0,ok:false,msg:'',picked:-1}
- }else{
-  let treat=catTreats[Math.floor(Math.random()*catTreats.length)]
-  let decoys=[...orderFoods].sort(()=>Math.random()-.5).slice(0,3)
-  let items=[{ico:treat[0],name:treat[1],good:true},...decoys.map(([ico,name])=>({ico,name,good:false}))].sort(()=>Math.random()-.5)
-  catGame={type:'bait',items,limit:2,left:2,done:false,hold:0,ok:false,msg:'',picked:-1}
- }
- renderCatGame()
- $('catMini').hidden=false
+function move(s){if(mode=='run')lane=clamp(Math.round(lane)+s,-1,1)}
+function dropBanana(){
+ if(mode!=='run'||intro>0||settled||bananaCd>0||!cat||cat.state!=='chase')return
+ bananaCd=.55
+ bananas.push({l:clamp(x,-1.25,1.25),z:-.65,age:0,spin:Math.random()*6,used:false})
+ if(bananas.length>4)bananas.shift()
+ bananaTossSfx()
  jumpUI()
-}
-function renderCatGame(){
- if(!catGame)return
- let g=catGame,el=$('catMini'),pct=clamp(g.left/g.limit,0,1)*100
- let cls='cm-box'+(g.done?(g.ok?' win':' fail'):'')
- let title=g.type==='punch'?'냥펀치 막기!':'간식 골라 던지기!'
- let sub=g.type==='punch'?'도둑고양이가 뻗는 방향을 3번 쳐내세요!':'고객 음식 말고 고양이 간식만 던지세요!'
- let inner='<div class="'+cls+'"><div class="cm-head"><img class="cm-pic" src="art/cat.webp" alt="도둑고양이"><div class="cm-title"><strong>🐱 '+title+'</strong><small>'+sub+'</small></div></div><div class="cm-bar"><em class="cm-fill" id="cmTimerFill" style="width:'+pct+'%"></em></div>'
- if(g.type==='punch'){
-  let tgt=g.done?-1:g.seq[g.stage]
-  let names=['◀ 왼쪽','▲ 위쪽','▶ 오른쪽']
-  inner+='<div class="cm-dots">'+g.seq.map((_,i)=>i<g.stage?'✅':i===g.stage&&!g.done?'🔥':'⚪').join(' ')+'</div>'
-  inner+='<div class="cm-stage">'+[0,1,2].map(d=>'<div class="cm-slot'+(tgt===d?' hot':'')+'">'+(tgt===d?'🐾 막아!<br>'+names[d]:names[d])+'</div>').join('')+'</div>'
-  inner+='<div class="cm-dirs">'+names.map((n,d)=>'<button type="button" data-dir="'+d+'"'+(g.done?' disabled':'')+(g.done&&g.ok?' class="hit"':'')+'>'+n+'</button>').join('')+'</div>'
- }else{
-  inner+='<div class="cm-prompt">🐟 생선·츄르·멸치·새우만 터치! (고객 음식 금지!)</div>'
-  inner+='<div class="cm-grid">'+g.items.map((it,i)=>{
-   let bcls=''
-   if(g.done){if(it.good)bcls=' class="good"';else if(i===g.picked)bcls=' class="bad"'}
-   return '<button type="button" data-idx="'+i+'"'+bcls+(g.done?' disabled':'')+'><span>'+it.ico+'</span>'+it.name+'</button>'
-  }).join('')+'</div>'
- }
- if(g.done)inner+='<div class="cm-res '+(g.ok?'ok':'ng')+'">'+g.msg+'</div>'
- inner+='</div>'
- el.innerHTML=inner
- if(!g.done){
-  if(g.type==='punch'){
-   el.querySelectorAll('[data-dir]').forEach(bt=>{
-    const act=e=>{e.preventDefault();e.stopPropagation();hitCatPunch(Number(bt.dataset.dir))}
-    bt.addEventListener(window.PointerEvent?'pointerdown':'touchstart',act)
-    bt.onclick=e=>{if(!e||!e.detail||(!window.PointerEvent&&!('ontouchstart' in window)))hitCatPunch(Number(bt.dataset.dir))}
-   })
-  }else{
-   el.querySelectorAll('[data-idx]').forEach(bt=>{
-    const act=e=>{e.preventDefault();e.stopPropagation();pickCatBait(Number(bt.dataset.idx))}
-    bt.addEventListener(window.PointerEvent?'pointerdown':'touchstart',act)
-    bt.onclick=e=>{if(!e||!e.detail||(!window.PointerEvent&&!('ontouchstart' in window)))pickCatBait(Number(bt.dataset.idx))}
-   })
-  }
- }
-}
-function hitCatPunch(dir){
- if(!catGame||catGame.done||catGame.type!=='punch')return
- if(dir===catGame.seq[catGame.stage]){
-  catGame.stage++
-  tone(820+catGame.stage*200,.09)
-  if(catGame.stage>=catGame.seq.length){
-   resolveCatGame(true,'👊 냥펀치 3연속 방어 성공! (+1,500원)')
-  }else{
-   catGame.limit=Math.max(1.12,1.45-catGame.stage*.15)
-   catGame.left=catGame.limit
-   renderCatGame()
-  }
- }else{
-  resolveCatGame(false,'😿 방향 실수! 음식 뺏김 −20,000원')
- }
-}
-function pickCatBait(idx){
- if(!catGame||catGame.done||catGame.type!=='bait')return
- let item=catGame.items[idx]
- if(!item)return
- catGame.picked=idx
- if(item.good)resolveCatGame(true,item.ico+' '+item.name+' 투척 성공! 고양이 퇴장 (+1,500원)')
- else resolveCatGame(false,'😱 고객님 '+item.name+'을(를) 던져버렸다!! −20,000원')
-}
-function resolveCatGame(win,msg){
- if(!catGame||catGame.done)return
- catGame.done=true;catGame.ok=win;catGame.msg=msg;catGame.hold=win?.62:.82
- if(win){
-  tips+=1500;pay+=1500
-  if(cat){cat.state='miss';cat.dir=x>=0?-1:1}
-  tone(880,.08);setTimeout(()=>tone(1180,.09),80);setTimeout(()=>tone(1480,.14),170)
- }else{
-  loaded=Math.max(0,loaded-1);catThefts++;pay-=catLoss;combo=0;bump=.45;catSteal()
-  if(cat){cat.state='flee';cat.dir=x>0?-1:1}
-  drainStamina(5)
-  if(settled)return
-  if(pay<=0){catGame=null;$('catMini').hidden=true;finish(true,'bankrupt');return}
- }
- renderCatGame()
- refresh()
-}
-function tickCatGame(dt){
- if(!catGame)return
- if(catGame.done){
-  catGame.hold-=dt
-  if(catGame.hold<=0){
-   let ok=catGame.ok,msg=catGame.msg
-   catGame=null;$('catMini').hidden=true
-   toast('🐱 '+msg,!ok)
-   refresh()
-  }
-  return
- }
- catGame.left-=dt
- let fill=$('cmTimerFill')
- if(fill)fill.style.width=clamp(catGame.left/catGame.limit,0,1)*100+'%'
- if(catGame.left<=0)resolveCatGame(false,'⏰ 시간 초과! 도둑고양이에게 뺏겼다 −20,000원')
 }
 
 let poopInitial=1,wipeChecks=0
@@ -2698,7 +2638,7 @@ if(window.PointerEvent){poopEl.addEventListener('pointerdown',poopStart);poopEl.
 else{poopEl.addEventListener('touchstart',poopStart);poopEl.addEventListener('touchmove',poopMove);poopEl.addEventListener('touchend',poopEnd);poopEl.addEventListener('touchcancel',poopEnd)}
 let brakeEl=$('brakeBtn')
 const setBrake=on=>{
- if(on&&mode==='run'&&!catGame&&rows.some(r=>r.type==='signal'&&!r.done&&!r.green)){
+ if(on&&mode==='run'&&rows.some(r=>r.type==='signal'&&!r.done&&!r.green)){
   if(!braking)brakeSfx()
   braking=true;jumpUI()
  }else{braking=false;if(mode==='run')jumpUI()}
@@ -2707,6 +2647,11 @@ const bkDown=e=>{e.preventDefault();e.stopPropagation();setBrake(true)}
 const bkUp=e=>{e.preventDefault();e.stopPropagation();setBrake(false)}
 if(window.PointerEvent){brakeEl.addEventListener('pointerdown',bkDown);brakeEl.addEventListener('pointerup',bkUp);brakeEl.addEventListener('pointercancel',bkUp);brakeEl.addEventListener('pointerleave',bkUp)}
 else{brakeEl.addEventListener('touchstart',bkDown);brakeEl.addEventListener('touchend',bkUp);brakeEl.addEventListener('touchcancel',bkUp)}
+let bananaEl=$('bananaBtn')
+const bnDown=e=>{e.preventDefault();e.stopPropagation();dropBanana()}
+if(window.PointerEvent)bananaEl.addEventListener('pointerdown',bnDown)
+else bananaEl.addEventListener('touchstart',bnDown)
+bananaEl.onclick=e=>{if(!e||!e.detail||(!window.PointerEvent&&!('ontouchstart' in window)))dropBanana()}
 function previewRide(value){showBike=value;$('helmetBtn').style.top=value?'calc(16% + 40px)':'';refresh();$('demo').textContent=value?'무료 시승 ▶':'PCX 미리보기';$('backRide').hidden=!value;$('hint').textContent=value?'PCX 시승은 보유금에 영향을 주지 않아요':'강아지를 골라 배달을 시작하세요'}
 $('backRide').onclick=()=>previewRide(false)
 $('helmetBtn').onclick=()=>{data.helmet=!data.helmet;save();rider();refresh();tone(data.helmet?780:520,.08)}
@@ -2741,13 +2686,13 @@ evs.forEach((ev,i)=>$('drive').addEventListener(ev,[steer,drag,release,release][
 $('pause').onclick=()=>{
  finger=null;show('pause')
  let rule=runLevel===0?'포트홀 충격 시 하루 체력 −10%<br>하루 체력 0% 또는 수익 0원 이하 시 즉시 종료!':'포트홀 충격 시 내구도 −'+damage+'% · 체력 −5%<br>체력·내구도 0% 또는 수익 0원 이하 시 즉시 종료!'
- modal('잠깐 정차 중','<div class="rules">아침·점심·오후·저녁 각 30초(2분) 근무!<br>⚡ 하루 체력은 주행 중 서서히 줄어들고, 상점 에너지드링크로 채울 수 있어요 (주행 중 E키/버튼 사용)<br>체력이 남으면 🌙 야간배달 +30초 연장 (+1,500원/건)<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>📦 도보·자전거는 단건배달(1개) · 오토바이는 배달통 업그레이드로 최대 5개 적재 & 묶음배달!<br>🚦 빨간불 신호등: 🛑 정지(↓키) 1.7초 대기 시 +1,000원 / 무시하고 돌파 시 랜덤 경찰견 −40,000원!<br>🐦 새똥이 시야를 가리면 손가락으로 문질러 닦으세요!<br>라바콘은 옆으로 피하세요 · 픽업 후 충돌 시 −24,000원<br>🐱 도둑고양이 습격! 냥펀치 막기·간식 던지기 성공 +1,500원 / 실패 −20,000원<br>하이바 미착용 +500원/건 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원<br>정산 시 배달 수수료 건당 −500원 차감<br><span class="low">🚨 중간에 나가면 불성실딸배 경고 + 오늘 일급 전액 몰수!</span></div>',[['계속 달리기',()=>{show('run');resumeBgm()},false,'big'],['근무 포기하고 나가기 (일급 0원)',()=>finish(true),false,'low']])}
+ modal('잠깐 정차 중','<div class="rules">아침·점심·오후·저녁 각 30초(2분) 근무!<br>⚡ 하루 체력은 주행 중 서서히 줄어들고, 상점 에너지드링크로 채울 수 있어요 (주행 중 E키/버튼 사용)<br>체력이 남으면 🌙 야간배달 +30초 연장 (+1,500원/건)<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>📦 도보·자전거는 단건배달(1개) · 오토바이는 배달통 업그레이드로 최대 5개 적재 & 묶음배달!<br>🚦 빨간불 신호등: 🛑 정지(↓키) 1.7초 대기 시 +1,000원 / 무시하고 돌파 시 랜덤 경찰견 −40,000원!<br>🐦 새똥이 시야를 가리면 손가락으로 문질러 닦으세요!<br>라바콘은 옆으로 피하세요 · 픽업 후 충돌 시 −24,000원<br>🐱 도둑고양이가 뒤에서 계속 추격! 🍌 바나나 뿌리기(B키)로 퇴치 +1,500원 / 잡히면 음식 뺏김 −20,000원<br>하이바 미착용 +500원/건 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원<br>정산 시 배달 수수료 건당 −500원 차감<br><span class="low">🚨 중간에 나가면 불성실딸배 경고 + 오늘 일급 전액 몰수!</span></div>',[['계속 달리기',()=>{show('run');resumeBgm()},false,'big'],['근무 포기하고 나가기 (일급 0원)',()=>finish(true),false,'low']])}
 $('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{if(isMuted()){quiet=false;ringerMuted=false}else quiet=true;$('sound').textContent=isMuted()?'×':'♪';if(isMuted())pauseBgm();else if(mode==='run')resumeBgm();tone(650)}
-onkeydown=e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.repeat)return;if(e.key=='Escape'&&mode=='run'){$('pause').click();return}if(mode==='run'&&catGame){if(!catGame.done){if(catGame.type==='punch'){if(e.key==='ArrowLeft'||e.code==='KeyA'){e.preventDefault();hitCatPunch(0)}else if(e.key==='ArrowUp'||e.code==='Space'||e.code==='KeyW'){e.preventDefault();hitCatPunch(1)}else if(e.key==='ArrowRight'||e.code==='KeyD'){e.preventDefault();hitCatPunch(2)}}else{let idx=['Digit1','Digit2','Digit3','Digit4'].indexOf(e.code);if(idx>=0){e.preventDefault();pickCatBait(idx)}}}return}if((e.key==='ArrowDown'||e.code==='KeyS')&&mode==='run'){e.preventDefault();setBrake(true);return}if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.code==='KeyE'&&mode==='run'){e.preventDefault();useDrink()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1)}
+onkeydown=e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.repeat)return;if(e.key=='Escape'&&mode=='run'){$('pause').click();return}if((e.code==='KeyB'||e.code==='KeyX'||e.key==='Shift')&&mode==='run'){e.preventDefault();dropBanana();return}if((e.key==='ArrowDown'||e.code==='KeyS')&&mode==='run'){e.preventDefault();setBrake(true);return}if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.code==='KeyE'&&mode==='run'){e.preventDefault();useDrink()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1)}
 onkeyup=e=>{if(e.key==='ArrowDown'||e.code==='KeyS')setBrake(false)}
 document.onvisibilitychange=()=>{if(document.hidden){pauseBgm();if(ac&&ac.state==='running')ac.suspend().catch(()=>{});if(mode=='run')$('pause').click()}else if(!isMuted()&&ac&&ac.state==='suspended'){ac.resume().catch(()=>{})}}
 let last=performance.now()
-function loop(now){let dt=Math.min(.08,(now-last)/1000);last=now;t+=dt;if(mode=='run'){if(intro>0)intro=Math.max(0,intro-dt);else if(catGame)tickCatGame(dt);else step(dt)}else if(mode=='home')dist+=dt*2;draw();requestAnimationFrame(loop)}
+function loop(now){let dt=Math.min(.08,(now-last)/1000);last=now;t+=dt;if(mode=='run'){if(intro>0)intro=Math.max(0,intro-dt);else step(dt)}else if(mode=='home')dist+=dt*2;draw();requestAnimationFrame(loop)}
 for(let i=0;i<4;i++)$('dog'+i).onclick=()=>{chooseDog(i);tone(540+80*i)}
 chooseDog(data.dog,false)
 onresize=resize;if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);resize();home();$('boot-note').hidden=true;init();requestAnimationFrame(loop)
