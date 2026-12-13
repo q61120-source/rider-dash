@@ -178,6 +178,9 @@ button,#rank,article,.summary{border-radius:18px}
 .stamina-card-fill{display:block;height:100%;border-radius:inherit;transition:width .25s}
 .stamina-card small{color:#cfe4ff;margin:5px 0 0;font-size:min(3.1vw,1.55vh)}
 .drink-flash{background:#dffef2;color:#0e6b53;border:2px solid #26c497;border-radius:12px;padding:6px 10px;margin:6px 0;font-size:min(3.4vw,1.7vh);font-weight:850}
+.warn-banner{background:#ffe4e6;border:3px solid #d92d44;border-radius:16px;padding:10px 12px;margin:8px 0 10px;color:#8f1526}
+.warn-banner strong{display:block;font-size:min(4.4vw,2.25vh);color:#b71c2e}
+.warn-banner small{color:#78202d;font-weight:800;margin:4px 0 0}
 #drive #raceHud{border:2px solid #271733;border-radius:15px;box-shadow:0 3px 0 #2c1d46;background:#fffafaed;color:#331934;line-height:1.1;font-weight:1000;font-size:min(3.3vw,1.64vh);text-align:center;bottom:16.5%}
 #raceHud b{color:#ed2950;font:italic 1000 min(7vw,3.7vh) Arial}
 #raceHud strong{font:italic 1000 min(5vw,2.45vh) Arial;color:#402b5f}
@@ -2039,7 +2042,23 @@ function rollOverPit(airLeft){
 function toast(s,bad=false){if(s.startsWith("🪙")&&notice>0)return;if(!bad&&notice>0&&$('toast').className==='bad')return;$('toast').className=bad?'bad':'';$('toast').textContent=s;notice=bad?1.5:.86}
 function finish(abandoned=false,reason=''){
 if(settled)return;settled=true
+let quitEarly=abandoned&&!reason
 let prize=abandoned?0:[0,5000,3000,1000,0][rank],feeCut=count*platformFee
+if(quitEarly){
+ let lostPay=Math.max(0,pay-feeCut)
+ if(trial){
+  trial=false;selected=oldRide;rider();show('end')
+  tone(220,.14);setTimeout(()=>tone(145,.32),150)
+  modal('🚨 불성실딸배 경고!','<div class="warn-banner"><strong>시승 중 무단 이탈!</strong><small>정식 배달에서 중간에 나가면 그날 일급이 전액 몰수돼요!</small></div><div class="summary">몰수 예정 일급<strong class="debit">0원</strong>(시승 기록 '+won(lostPay)+' 무효)</div>',[['정식 배달 시작',start,false,'big'],['홈으로',home]])
+  return
+ }
+ if(!owns(selected))selected=bestRide()
+ data.stamina=Math.round(clamp(runStamina,0,100))
+ save();show('end')
+ tone(220,.14);setTimeout(()=>tone(145,.32),150)
+ modal('🚨 불성실딸배 경고!','<div class="warn-banner"><strong>중간 이탈 · 오늘 일급 전액 몰수 (0원)</strong><small>근무를 끝까지 마치지 않고 나가면 일급을 받을 수 없어요!</small></div><div class="summary">몰수된 일급<strong class="debit">'+(lostPay?'−'+won(lostPay):'0원')+'</strong>지급 일급 0원 · 보유 '+won(data.cash)+'</div><small>배달 '+count+'건 무효 처리 · 순위표 미등록 · 남은 하루 체력 '+data.stamina+'%</small>',[['다시 성실하게 배달하기',start,false,'big'],['홈으로',home]])
+ return
+}
 pay+=prize-feeCut
 if(trial){trial=false;selected=oldRide;rider();show('end');modal(reason==='stamina'?'🥵 체력 방전 · 시승 종료':reason==='wreck'?'💥 PCX 폐차 · 시승 종료':reason==='bankrupt'?'💸 수익 0원 이하 · 시승 종료':'PCX 시승 종료','최종 '+rank+'위 · 배달 '+count+'건<p>시승 순수입 '+won(pay)+' <small>(건당 수수료 −'+won(feeCut)+' 반영)</small></p><small>시승은 보유금·체력·내구도에 영향을 주지 않아요</small>',[['정식 배달 시작',start,false,'big'],['홈으로',home]]);return}
 if(!owns(selected))selected=bestRide()
@@ -2232,7 +2251,7 @@ evs.forEach((ev,i)=>$('drive').addEventListener(ev,[steer,drag,release,release][
 $('pause').onclick=()=>{
  finger=null;show('pause')
  let rule=runLevel===0?'포트홀 충격 시 하루 체력 −10%<br>하루 체력 0% 또는 수익 0원 이하 시 즉시 종료!':'포트홀 충격 시 내구도 −'+damage+'% · 체력 −5%<br>체력·내구도 0% 또는 수익 0원 이하 시 즉시 종료!'
- modal('잠깐 정차 중','<div class="rules">아침·점심·오후·저녁 각 30초(2분) 근무!<br>⚡ 하루 체력은 주행 중 서서히 줄어들고, 상점 에너지드링크로 채울 수 있어요 (주행 중 E키/버튼 사용)<br>체력이 남으면 🌙 야간배달 +30초 연장 (+1,500원/건)<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>라바콘은 옆으로 피하세요 · 픽업 후 충돌 시 −24,000원<br>🐱 뒤에서 도둑고양이 추격! 뺏기면 −20,000원<br>하이바 미착용 +500원/건 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원<br>정산 시 배달 수수료 건당 −500원 차감</div>',[['계속 달리기',()=>{show('run');resumeBgm()},false,'big'],['그만두고 정산',()=>finish(true)]])}
+ modal('잠깐 정차 중','<div class="rules">아침·점심·오후·저녁 각 30초(2분) 근무!<br>⚡ 하루 체력은 주행 중 서서히 줄어들고, 상점 에너지드링크로 채울 수 있어요 (주행 중 E키/버튼 사용)<br>체력이 남으면 🌙 야간배달 +30초 연장 (+1,500원/건)<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>라바콘은 옆으로 피하세요 · 픽업 후 충돌 시 −24,000원<br>🐱 뒤에서 도둑고양이 추격! 뺏기면 −20,000원<br>하이바 미착용 +500원/건 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원<br>정산 시 배달 수수료 건당 −500원 차감<br><span class="low">🚨 중간에 나가면 불성실딸배 경고 + 오늘 일급 전액 몰수!</span></div>',[['계속 달리기',()=>{show('run');resumeBgm()},false,'big'],['근무 포기하고 나가기 (일급 0원)',()=>finish(true),false,'low']])}
 $('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'×':'♪';if(quiet)pauseBgm();else if(mode==='run')resumeBgm();tone(650)}
 onkeydown=e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.repeat)return;if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.code==='KeyE'&&mode==='run'){e.preventDefault();useDrink()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key=='Escape'&&mode=='run')$('pause').click()}
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='run')$('pause').click()}
