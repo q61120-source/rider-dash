@@ -192,6 +192,19 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
 .warn-banner{background:#fff0f2;border:1.5px solid rgba(224,49,75,.3);border-radius:16px;padding:11px 13px;margin:8px 0 10px;color:#991b2b}
 .warn-banner strong{display:block;font-size:min(4.2vw,2.1vh);color:#d61f3a}
 .warn-banner small{color:#8a2c3a;font-weight:700;margin:4px 0 0}
+.review-card{border-radius:18px;padding:11px 13px;margin:6px 0 10px;text-align:center;border:1.5px solid rgba(29,27,46,.08)}
+.review-card .rv-tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:min(3vw,1.5vh);font-weight:900;margin-bottom:5px}
+.review-card strong{display:block;font-size:min(4.1vw,2.05vh);line-height:1.38;font-weight:900;word-break:keep-all}
+.review-card.bad{background:#fff1f3;border-color:rgba(224,49,75,.28);color:#9e1a2e}
+.review-card.bad .rv-tag{background:#ffe0e6;color:#d61f3a}
+.review-card.meh{background:#fff8eb;border-color:rgba(235,152,28,.3);color:#784b0c}
+.review-card.meh .rv-tag{background:#ffebc2;color:#b86800}
+.review-card.good{background:#e9fbf4;border-color:rgba(16,196,151,.3);color:#0b614b}
+.review-card.good .rv-tag{background:#c6f6e5;color:#087a5c}
+.review-card.pro{background:linear-gradient(135deg,#fff5e6,#ffe6cc);border-color:rgba(255,112,48,.38);color:#8f320c}
+.review-card.pro .rv-tag{background:linear-gradient(135deg,#ff8b3d,#ff5833);color:#fff}
+.review-card.legend{background:linear-gradient(135deg,#251d47,#3d2b70);border-color:rgba(255,214,82,.55);color:#fff8dc;box-shadow:0 8px 20px rgba(42,28,88,.24)}
+.review-card.legend .rv-tag{background:linear-gradient(135deg,#ffe259,#ffae22);color:#2b1803}
 
 /* Helmet Choice Cards */
 .helmet-opts{display:grid;gap:8px;margin:10px 0 6px;text-align:left}
@@ -2318,6 +2331,38 @@ function rollOverPit(airLeft){
  finish(true,'wreck')
 }
 function toast(s,bad=false){if(s.startsWith("🪙")&&notice>0)return;if(!bad&&notice>0&&$('toast').className==='bad')return;$('toast').className=bad?'bad':'';$('toast').textContent=s;notice=bad?1.5:.86}
+function shiftReview(netPay){
+ const pick=arr=>arr[Math.floor(Math.random()*arr.length)]
+ let dmg=hits+catThefts,fines=policeFines+signalFines
+ let tier,mood,pool
+ if(netPay<=0){
+  tier='💀 적자 출근';mood='bad'
+  pool=['너무 못해서 리스비도 못내겠어요','이래서 먹고 살겠어요?','음식 물어주느라 남는것도 없겠어요','오늘 돈 벌러 나온 거 맞죠? 내 돈 쓰고 퇴근했네요']
+  if(dmg>=2)pool=['음식 물어주느라 남는것도 없겠어요','너무 못해서 리스비도 못내겠어요']
+  else if(fines>=1&&!dmg)pool=['범칙금 내러 출근했나요? 경찰서 단골 되겠어요','이래서 먹고 살겠어요?']
+ }else if(netPay<30000){
+  tier='🥲 기름값도 간당간당';mood='bad'
+  pool=['너무 못해서 리스비도 못내겠어요','이래서 먹고 살겠어요?','먹고살려면 12시간은 일하셔야겠네요','편의점 도시락 사먹으면 오늘 일급 끝이네요']
+  if(dmg>=1)pool.push('음식 물어주느라 남는것도 없겠어요','음식 물어주느라 남는것도 없겠어요')
+ }else if(netPay<60000){
+  tier='😅 소소한 용돈벌이';mood='meh'
+  pool=['먹고살려면 12시간은 일하셔야겠네요','이 정도면 기름값이랑 밥값 겨우 건졌네요','점심 피크타임엔 좀 더 밟아보셔야겠어요!']
+  if(dmg>=1)pool.push('음식 물어주느라 남는것도 없겠어요')
+ }else if(netPay<120000){
+  tier='🛵 제법 타는 라이더';mood='good'
+  pool=['오, 이제 슬슬 골목길 감 잡으셨는데요?','오늘 저녁은 국밥에 수육 추가해도 되겠어요!','단골 가게 사장님들이 얼굴 기억하기 시작했어요','리스비 내고도 꽤 남는 알찬 하루였어요!']
+ }else if(netPay<220000){
+  tier='🔥 동네 에이스 라이더';mood='pro'
+  pool=['당신을 프로 딸배로 인정합니다','점장님이 반했어요! 커피를 얻어먹으세요','배차 알림이 쉴 틈 없이 울리는 인기 기사님!','이 페이스면 이달의 우수 라이더 따놓은 당상이에요']
+ }else if(netPay<350000){
+  tier='👑 소문난 프로 딸배';mood='pro'
+  pool=['당신은 지역에 소문난 프로 딸배!','옆동네 콜까지 모두 접수했어요','점장님이 반했어요! 커피를 얻어먹으세요','당신을 프로 딸배로 인정합니다']
+ }else{
+  tier='⚡ 전설의 배달킹';mood='legend'
+  pool=['옆동네 콜까지 모두 접수했어요','당신은 지역에 소문난 프로 딸배!','전 지역 배달앱 서버가 기사님 때문에 과부하 걸렸어요!','이 정도면 지사장님 스카우트 연락 오겠어요!']
+ }
+ return '<div class="review-card '+mood+'"><span class="rv-tag">'+tier+'</span><strong>“'+pick(pool)+'”</strong></div>'
+}
 function finish(abandoned=false,reason=''){
 if(settled)return;settled=true
 bananas=[];bananaCd=0;bird=null;braking=false;clearPoop(false);if($('brakeBtn'))$('brakeBtn').hidden=true;if($('bananaBtn'))$('bananaBtn').hidden=true
@@ -2339,7 +2384,7 @@ if(quitEarly){
  return
 }
 pay+=prize-feeCut
-if(trial){trial=false;selected=oldRide;rider();show('end');modal(reason==='stamina'?'🥵 체력 방전 · 시승 종료':reason==='wreck'?'💥 PCX 폐차 · 시승 종료':reason==='bankrupt'?'💸 수익 0원 이하 · 시승 종료':'PCX 시승 종료','최종 '+rank+'위 · 배달 '+count+'건<p>시승 순수입 '+won(pay)+' <small>(건당 수수료 −'+won(feeCut)+' 반영)</small></p><small>시승은 보유금·체력·내구도에 영향을 주지 않아요</small>',[['정식 배달 시작',start,false,'big'],['홈으로',home]]);return}
+if(trial){let rev=shiftReview(pay);trial=false;selected=oldRide;rider();show('end');modal(reason==='stamina'?'🥵 체력 방전 · 시승 종료':reason==='wreck'?'💥 PCX 폐차 · 시승 종료':reason==='bankrupt'?'💸 수익 0원 이하 · 시승 종료':'PCX 시승 종료',rev+'최종 '+rank+'위 · 배달 '+count+'건<p>시승 순수입 '+won(pay)+' <small>(건당 수수료 −'+won(feeCut)+' 반영)</small></p><small>시승은 보유금·체력·내구도에 영향을 주지 않아요</small>',[['정식 배달 시작',start,false,'big'],['홈으로',home]]);return}
 if(!owns(selected))selected=bestRide()
 data.stamina=Math.round(clamp(runStamina,0,100))
 let nextIdx=nextPurchase(),next=levels[nextIdx],nextWreck=next&&nextIdx<=data.level,nextCost=next?(nextWreck?repairCost(nextIdx):next.cost):0,balance=data.cash+pay
@@ -2348,7 +2393,7 @@ let now=new Date(),dateStr=(now.getMonth()+1)+'/'+now.getDate(),playDate=todayKS
 let entry={id:Date.now()+Math.random(),name:data.name||'익명 기사',pay:Math.round(pay),count,ride:levels[startingRide].name,day:data.days,date:dateStr,play_date:playDate}
 data.board.push(entry);sortBoard();save();show('end');tone(800,.35)
 let line=(key,n)=>'<div><span>'+key+'</span><b>'+won(n)+'</b></div>'
-let body='<span class="badge">'+data.days+'일차 · '+levels[startingRide].name+' · '+(wearHelmet?'🪖 하이바':'💨 노하이바')+(nightShift?' · 🌙 야간':'')+' · '+count+'건</span><div class="receipt">'+line('기본료 · 가방 보너스',fares)+line(rank+'위 · 레이스 보너스',prize)+line('연속 배달 · 코인',chain+tips)+(nightCount?line('야간 할증 × '+nightCount,nightCount*nightBonus):'')+(!wearHelmet?line('위험수당 (미착용 × '+count+')',dangerBonus):'')+line('비 할증 × '+rain,rain*1000)+line('눈 할증 × '+snow,snow*2000)+'<section style="position:static;display:block" class="debit">'+line('배달 수수료 (500원 × '+count+'건)',-feeCut)+line('오배달 변상 × '+hits,-hits*loss)+(catThefts?line('도둑고양이 음식 배상 × '+catThefts,-catThefts*catLoss):'')+(!wearHelmet||policeFines?line('경찰견 범칙금 × '+policeFines,-policeFines*fine):'')+(signalFines?line('신호위반 범칙금 × '+signalFines,-signalFines*signalFine):'')+'</section></div><div class="summary">오늘 순수입<strong>'+won(pay)+'</strong>보유 '+won(data.cash)+'</div>'
+let body='<span class="badge">'+data.days+'일차 · '+levels[startingRide].name+' · '+(wearHelmet?'🪖 하이바':'💨 노하이바')+(nightShift?' · 🌙 야간':'')+' · '+count+'건</span>'+shiftReview(pay)+'<div class="receipt">'+line('기본료 · 가방 보너스',fares)+line(rank+'위 · 레이스 보너스',prize)+line('연속 배달 · 코인',chain+tips)+(nightCount?line('야간 할증 × '+nightCount,nightCount*nightBonus):'')+(!wearHelmet?line('위험수당 (미착용 × '+count+')',dangerBonus):'')+line('비 할증 × '+rain,rain*1000)+line('눈 할증 × '+snow,snow*2000)+'<section style="position:static;display:block" class="debit">'+line('배달 수수료 (500원 × '+count+'건)',-feeCut)+line('오배달 변상 × '+hits,-hits*loss)+(catThefts?line('도둑고양이 음식 배상 × '+catThefts,-catThefts*catLoss):'')+(!wearHelmet||policeFines?line('경찰견 범칙금 × '+policeFines,-policeFines*fine):'')+(signalFines?line('신호위반 범칙금 × '+signalFines,-signalFines*signalFine):'')+'</section></div><div class="summary">오늘 순수입<strong>'+won(pay)+'</strong>보유 '+won(data.cash)+'</div>'
 if(reason==='stamina')body+='<small class="low">하루 체력이 0%가 되어 강제 퇴근 처리됐어요 · 상점에서 에너지드링크로 충전하세요!</small>'
 if(reason==='bankrupt')body+='<small class="low">오늘 수익이 0원 이하가 되어 강제 퇴근 처리됐어요</small>'
 if(wrecks.length)body+='<small class="low">'+wrecks.join(', ')+' 폐차 · 상점 정비소에서 수리 가능!</small>'
