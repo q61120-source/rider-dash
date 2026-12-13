@@ -205,6 +205,15 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
 .review-card.pro .rv-tag{background:linear-gradient(135deg,#ff8b3d,#ff5833);color:#fff}
 .review-card.legend{background:linear-gradient(135deg,#251d47,#3d2b70);border-color:rgba(255,214,82,.55);color:#fff8dc;box-shadow:0 8px 20px rgba(42,28,88,.24)}
 .review-card.legend .rv-tag{background:linear-gradient(135deg,#ffe259,#ffae22);color:#2b1803}
+.ad-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#eef1f8;color:#6f6b85;font-size:min(2.85vw,1.42vh);font-weight:850;letter-spacing:.4px;margin-bottom:8px}
+.ad-card{background:linear-gradient(145deg,#102542,#1b3b6f 58%,#0e7490);color:#fff;border-radius:22px;padding:22px 16px 18px;margin:4px 0 12px;text-align:center;box-shadow:0 12px 26px rgba(16,37,66,.26);border:1.5px solid rgba(255,255,255,.22)}
+.ad-icon{font-size:min(11vw,5.4vh);line-height:1;margin-bottom:8px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.22))}
+.ad-sub{font-size:min(3.9vw,1.95vh);font-weight:800;color:#cfe8ff;margin-bottom:3px}
+.ad-brand{font-size:min(6.4vw,3.15vh);font-weight:950;letter-spacing:-.6px;color:#fff;margin-bottom:14px;text-shadow:0 3px 12px rgba(0,0,0,.22)}
+.ad-brand span{color:#ffe45e}
+.ad-cta{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:13px 16px;border-radius:16px;background:linear-gradient(135deg,#2ef0b5,#0ec48f);color:#06291e;font-size:min(4.2vw,2.1vh);font-weight:950;text-decoration:none;box-shadow:0 8px 18px rgba(14,196,143,.38);transition:transform .12s}
+.ad-cta:active{transform:scale(.97)}
+.ad-url{display:block;margin-top:8px;font-size:min(2.9vw,1.45vh);color:rgba(218,238,255,.78);font-weight:700}
 
 /* Helmet Choice Cards */
 .helmet-opts{display:grid;gap:8px;margin:10px 0 6px;text-align:left}
@@ -2363,6 +2372,29 @@ function shiftReview(netPay){
  }
  return '<div class="review-card '+mood+'"><span class="rv-tag">'+tier+'</span><strong>“'+pick(pool)+'”</strong></div>'
 }
+let adTimer=null
+function showAd(onContinue,nextLabel='🏆 일급 순위표 보기 ▶'){
+ if(adTimer){clearInterval(adTimer);adTimer=null}
+ show('ad')
+ let body='<span class="ad-pill">AD · 스폰서</span><div class="ad-card"><div class="ad-icon">🛡️</div><div class="ad-sub">전주 배달대행은 역시</div><div class="ad-brand"><span>세이프딜리버리</span></div><a class="ad-cta" href="https://safedelivery.kr/inquiry.php" target="_blank" rel="noopener noreferrer">🛵 라이더 지원하기 ↗</a><span class="ad-url">safedelivery.kr/inquiry.php</span></div>'
+ let left=2,done=false
+ const go=()=>{
+  if(done)return;done=true
+  if(adTimer){clearInterval(adTimer);adTimer=null}
+  onContinue()
+ }
+ modal('잠깐! 광고 보고 갈게요',body,[['2초 후 넘기기...',go,true,'big']])
+ let nextBtn=$('card').querySelector('button.big')
+ adTimer=setInterval(()=>{
+  left--
+  if(left<=0){
+   clearInterval(adTimer);adTimer=null
+   if(nextBtn&&mode==='ad'){nextBtn.disabled=false;nextBtn.textContent=nextLabel}
+  }else if(nextBtn&&mode==='ad'){
+   nextBtn.textContent=left+'초 후 넘기기...'
+  }
+ },1000)
+}
 function finish(abandoned=false,reason=''){
 if(settled)return;settled=true
 bananas=[];bananaCd=0;bird=null;braking=false;clearPoop(false);if($('brakeBtn'))$('brakeBtn').hidden=true;if($('bananaBtn'))$('bananaBtn').hidden=true
@@ -2384,7 +2416,7 @@ if(quitEarly){
  return
 }
 pay+=prize-feeCut
-if(trial){let rev=shiftReview(pay);trial=false;selected=oldRide;rider();show('end');modal(reason==='stamina'?'🥵 체력 방전 · 시승 종료':reason==='wreck'?'💥 PCX 폐차 · 시승 종료':reason==='bankrupt'?'💸 수익 0원 이하 · 시승 종료':'PCX 시승 종료',rev+'최종 '+rank+'위 · 배달 '+count+'건<p>시승 순수입 '+won(pay)+' <small>(건당 수수료 −'+won(feeCut)+' 반영)</small></p><small>시승은 보유금·체력·내구도에 영향을 주지 않아요</small>',[['정식 배달 시작',start,false,'big'],['홈으로',home]]);return}
+if(trial){let rev=shiftReview(pay);trial=false;selected=oldRide;rider();show('end');modal(reason==='stamina'?'🥵 체력 방전 · 시승 종료':reason==='wreck'?'💥 PCX 폐차 · 시승 종료':reason==='bankrupt'?'💸 수익 0원 이하 · 시승 종료':'PCX 시승 종료',rev+'최종 '+rank+'위 · 배달 '+count+'건<p>시승 순수입 '+won(pay)+' <small>(건당 수수료 −'+won(feeCut)+' 반영)</small></p><small>시승은 보유금·체력·내구도에 영향을 주지 않아요</small>',[['정식 배달 시작',()=>showAd(start,'정식 배달 시작 ▶'),false,'big'],['홈으로',()=>showAd(home,'홈으로 ▶')]]);return}
 if(!owns(selected))selected=bestRide()
 data.stamina=Math.round(clamp(runStamina,0,100))
 let nextIdx=nextPurchase(),next=levels[nextIdx],nextWreck=next&&nextIdx<=data.level,nextCost=next?(nextWreck?repairCost(nextIdx):next.cost):0,balance=data.cash+pay
@@ -2403,18 +2435,21 @@ if(balance<0)body+='<small>잔액이 부족해 보유금까지만 차감했어�
 body+='<small>'+(next?(data.cash>=nextCost?next.name+(nextWreck?' 수리 가능!':' 구매 가능!'):next.name+(nextWreck?' 수리까지 ':'까지 ')+won(nextCost-data.cash)):'최고 일급 '+won(data.bestDay))+'</small>'
 body+='<div class="name-inline"><label for="endName">순위표 이름</label><input id="endName" class="name-input" type="text" maxlength="12" placeholder="이름 입력" autocomplete="off"></div><div id="nameErr" class="name-err"></div>'
 let submitting=false
-const goBoard=async()=>{
+const goBoard=()=>{
  if(submitting)return
  let input=$('endName'),err=$('nameErr'),val=input.value.trim().slice(0,12)
  if(!val){err.textContent='이름을 입력해 주세요!';input.focus();tone(220,.08);return}
  submitting=true
  data.name=val;entry.name=val;sortBoard();save()
- let btn=$('card').querySelector('button.big')
- if(btn){btn.disabled=true;btn.textContent='순위 등록 중...'}
  tone(880,.12)
- let res=await apiBoard('POST',{name:val,pay:entry.pay,count:entry.count,ride:entry.ride,day:entry.day,scope:'today'})
- if(res&&Array.isArray(res.rows))leaderboard(res.entry||entry,true,res.rows,'global','today')
- else leaderboard(entry,true,null,'local','today')
+ let postReq=apiBoard('POST',{name:val,pay:entry.pay,count:entry.count,ride:entry.ride,day:entry.day,scope:'today'})
+ showAd(async()=>{
+  let btn=$('card').querySelector('button.big')
+  if(btn){btn.disabled=true;btn.textContent='순위 불러오는 중...'}
+  let res=await postReq
+  if(res&&Array.isArray(res.rows))leaderboard(res.entry||entry,true,res.rows,'global','today')
+  else leaderboard(entry,true,null,'local','today')
+ },'🏆 일급 순위표 보기 ▶')
 }
 let title=reason==='stamina'?'🥵 체력 방전 · 종료':reason==='wreck'?(motorbike(runLevel)?'💥 '+levels[runLevel].name+' 폐차 · 종료':'💥 내구도 0% · 종료'):reason==='bankrupt'?'💸 수익 0원 이하 · 종료':abandoned?'조기 퇴근':'오늘의 정산'
 modal(title,body,[['🏆 일급 순위표 보기 ▶',goBoard,false,'big']])
