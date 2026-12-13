@@ -389,22 +389,22 @@ data.board=data.board.filter(r=>r&&typeof r.name==='string'&&Number.isFinite(r.p
  play_date:typeof r.play_date==='string'?r.play_date:''
 }))
 const levels=[
-['도보',0,8,1500,'네 발로 첫 배달 출발!'],
-['중고 자전거',150000,9,1800,'좀 낡았어도 잘 굴러가요!'],
-['로드 자전거',450000,9.8,2200,'기어 올리면 골목길 1등'],
-['전기자전거',900000,10.6,2600,'오르막도 출근길도 가뿐하게'],
-['시티 100',1800000,11.4,3100,'드디어 시동 걸었다!'],
-['슈퍼커브 110',2700000,12.1,3600,'연비 끝판왕 배달 레전드'],
-['PCX 125',4500000,12.8,4100,'이제 제법 기사님 같다'],
-['NMAX 125',4700000,13.2,4500,'부드러운 코너링의 정석'],
-['ADV 125',5000000,13.6,4900,'포트홀도 거뜬한 서스펜션'],
-['NMAX 155',5500000,14.2,5400,'피크타임은 내 시간'],
-['XMAX 300',7500000,14.8,6100,'옆 동네 콜까지 접수'],
-['포르자 350',8200000,15.4,6800,'단골집이 한 블록 가득'],
-['ADV 350',9500000,16,7500,'비포장 골목까지 완전 정복'],
-['TMAX 560',16000000,16.7,8400,'전주 골목은 눈 감고도 그려'],
-['포르자 750',21000000,17.3,9300,'듀얼 클러치로 번개 배달'],
-['골드윙',40000000,18,10500,'배달 한 건도 퍼스트 클래스']
+['도보',0,9.4,1500,'네 발로 첫 배달 출발!'],
+['중고 자전거',150000,9.4,1800,'좀 낡았어도 잘 굴러가요!'],
+['로드 자전거',450000,9.4,2200,'기어 올리면 골목길 1등'],
+['전기자전거',900000,9.4,2600,'오르막도 출근길도 가뿐하게'],
+['시티 100',1800000,9.4,3100,'드디어 시동 걸었다!'],
+['슈퍼커브 110',2700000,9.4,3600,'연비 끝판왕 배달 레전드'],
+['PCX 125',4500000,9.4,4100,'이제 제법 기사님 같다'],
+['NMAX 125',4700000,9.4,4500,'부드러운 코너링의 정석'],
+['ADV 125',5000000,9.4,4900,'포트홀도 거뜬한 서스펜션'],
+['NMAX 155',5500000,9.4,5400,'피크타임은 내 시간'],
+['XMAX 300',7500000,9.4,6100,'옆 동네 콜까지 접수'],
+['포르자 350',8200000,9.4,6800,'단골집이 한 블록 가득'],
+['ADV 350',9500000,9.4,7500,'비포장 골목까지 완전 정복'],
+['TMAX 560',16000000,9.4,8400,'전주 골목은 눈 감고도 그려'],
+['포르자 750',21000000,9.4,9300,'듀얼 클러치로 번개 배달'],
+['골드윙',40000000,9.4,10500,'배달 한 건도 퍼스트 클래스']
 ].map(([name,cost,speed,fee,quote],i)=>({name,cost,speed,fee,quote,color:['#e85136','#e95242','#3b82f6','#25bcaa','#ba3934','#e7a43b','#f9f4df','#457adc','#d95b43','#2b6cb0','#25c7b8','#687086','#4b6b5c','#ae77e4','#344966','#ffbb35'][i]}))
 // The unlocked tier survives a wreck. Only the motorbike that hit zero leaves the garage.
 const motorbike=i=>i>=4, pcxIdx=6, damage=10
@@ -1959,8 +1959,8 @@ if(motorbike(selected)&&health(selected)<100){
  actions.push(['🔧 '+lv.name+' 수리 ('+health(selected)+'%→100% · '+won(rc)+')',()=>repairBike(selected,shop),data.cash<rc,health(selected)<=40&&data.cash>=rc?'big':''])
 }
 if(n){
-let targetCost=isWreck?repairCost(i):n.cost,gap=Math.max(0,targetCost-data.cash)
-body+='<div class="summary">Lv.'+(i+1)+' · '+n.name+(isWreck?' 폐차 수리 (15%)':'')+'<strong>'+won(targetCost)+'</strong><small>기본 '+won(n.fee)+' / 건 · 속도 +'+Math.round((n.speed/levels[bestRide(i-1)].speed-1)*100)+'%</small><div class="road"><div style="width:'+Math.min(100,100*data.cash/targetCost)+'%"></div></div>'+(gap?won(gap)+' 더 모으기':isWreck?'수리 가능':'구매 가능')+'</div>'
+let targetCost=isWreck?repairCost(i):n.cost,gap=Math.max(0,targetCost-data.cash),feeDiff=n.fee-levels[bestRide(i-1)].fee
+body+='<div class="summary">Lv.'+(i+1)+' · '+n.name+(isWreck?' 폐차 수리 (15%)':'')+'<strong>'+won(targetCost)+'</strong><small>기본 '+won(n.fee)+' / 건'+(feeDiff>0?' (+'+won(feeDiff)+')':'')+(motorbike(i)&&!motorbike(bestRide(i-1))?' · 체력 소모 ↓':'')+'</small><div class="road"><div style="width:'+Math.min(100,100*data.cash/targetCost)+'%"></div></div>'+(gap?won(gap)+' 더 모으기':isWreck?'수리 가능':'구매 가능')+'</div>'
 actions.push([isWreck?'🔧 '+n.name+' 폐차 수리하기':n.name+' 구매하기',()=>isWreck?repairBike(i,shop):purchase(i),gap>0,data.stamina>30?'big':''])
 }else if(levels.every((_,id)=>owns(id)))body+='<p>탈것 '+levels.length+'종 수집 완료!</p>'
 else body+='<p>정비소나 탈것 목록에서 폐차된 오토바이를 수리할 수 있어요.</p>'
@@ -2030,7 +2030,7 @@ if(withCoin&&coinZ>contact+3){
  let coinLane=Math.abs(l-lastGoalLane)===2?0:(Math.random()<.6?l:clamp(l+(l===0?(Math.random()<.5?-1:1):-l),-1,1))
  rows.push({z:coinZ,l:coinLane,type:'coin'})
 }
-if(Math.random()<Math.min(.82,.08+runLevel*.045+p*.36+(rush?.12:0)))rows.push({z,l:other[1],type:'cone'});
+if(Math.random()<Math.min(.82,.16+p*.52+(rush?.14:0)))rows.push({z,l:other[1],type:'cone'});
 lastGoalLane=l
 }
 // Each pothole gets its own stretch between delivery gates. Never stack it with a cone.
@@ -2041,7 +2041,7 @@ function cruise(){
 }
 function nextGate(){
  let elapsed=shiftElapsed(),p=clamp(elapsed/50,0,1),speed=cruise(),hazardStretch=false
- let gap=Math.max(Math.min(17.2,12.2+runLevel*.46),speed*(1.02-.3*p))
+ let gap=Math.max(13.2,speed*(1.02-.3*p))
  if(copPlan.length&&elapsed>=copPlan[0]&&timer>2.4){
   copPlan.shift();hazardStretch=true
   let ahead=speed*1.75
