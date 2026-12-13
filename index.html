@@ -332,11 +332,11 @@ const levels=[
 ['시티 100',1800000,11.7,4000,'드디어 시동 걸었다!'],
 ['PCX',4500000,12.8,4500,'이제 제법 기사님 같다'],
 ['NMAX 155',5200000,13.6,4900,'피크타임은 내 시간'],
-['포르자 350',7500000,14.4,5400,'옆 동네 콜까지 접수'],
-['XMAX 300',8200000,15.2,5900,'단골집이 한 블록 가득'],
+['XMAX 300',7500000,14.4,5400,'옆 동네 콜까지 접수'],
+['포르자 350',8000000,15.2,5900,'단골집이 한 블록 가득'],
 ['TMAX 560',16000000,16,6500,'전주 골목은 눈 감고도 그려'],
 ['골드윙',40000000,17,7200,'배달 한 건도 퍼스트 클래스']
-].map(([name,cost,speed,fee,quote],i)=>({name,cost,speed,fee,quote,color:['#e85136','#e95242','#25bcaa','#ba3934','#f9f4df','#457adc','#687086','#25c7b8','#ae77e4','#ffbb35'][i]}))
+].map(([name,cost,speed,fee,quote],i)=>({name,cost,speed,fee,quote,color:['#e85136','#e95242','#25bcaa','#ba3934','#f9f4df','#457adc','#25c7b8','#687086','#ae77e4','#ffbb35'][i]}))
 data.level=Math.min(levels.length-1,Math.floor(data.level));
 // The unlocked tier survives a wreck. Only the motorbike that hit zero leaves the garage.
 const motorbike=i=>i>=3, damage=20
