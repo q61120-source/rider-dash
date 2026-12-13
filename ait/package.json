@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:web": "node --input-type=commonjs -e \"const fs=require('fs'),p=require('path');fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist/bgm',{recursive:true});fs.copyFileSync(p.resolve('..','index.html'),'dist/index.html');for(const f of fs.readdirSync(p.resolve('..','bgm')))fs.copyFileSync(p.resolve('..','bgm',f),p.join('dist','bgm',f));\"",
+    "build:web": "node --input-type=commonjs -e \"const fs=require('fs'),p=require('path');fs.rmSync('dist',{recursive:true,force:true});for(const d of ['bgm','art']){fs.mkdirSync(p.join('dist',d),{recursive:true});for(const f of fs.readdirSync(p.resolve('..',d)))fs.copyFileSync(p.resolve('..',d,f),p.join('dist',d,f));}fs.copyFileSync(p.resolve('..','index.html'),'dist/index.html');\"",
     "build": "npm run build:web && ait build"
   },
   "dependencies": {
