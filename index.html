@@ -660,7 +660,7 @@ const clockText=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+Strin
 function arc(){let u=clamp(1-(jumping-recovery)/airTime,0,1);return 4*u*(1-u)}
 function jump(){
  if(mode!=='run'||intro>0||stun>0||jumping>0)return
- jumping=airTime+recovery;tone(660,.095);drainStamina(1);if(!settled)jumpUI()
+ jumping=airTime+recovery;tone(660,.095);drainStamina(runLevel===0?1.5:1);if(!settled)jumpUI()
 }
 function jumpUI(){
  let hole=rows.find(r=>r.type==='pit'&&!r.done),cop=rows.find(r=>r.type==='cop'&&!r.done),chase=cat&&cat.state==='chase',warn=$('danger'),button=$('jump')
@@ -1892,18 +1892,18 @@ function drinkShop(returnTo=shop,flashMsg=''){
   drinkShop(returnTo,'🎒 휴대용 에너지드링크 구매 완료! (보유 '+data.drinks+'/5개)')
  }
  const restFree=()=>{
-  data.stamina=Math.max(data.stamina,40)
+  data.stamina=Math.max(data.stamina,25)
   save();tone(660,.12)
-  drinkShop(returnTo,'😴 잠깐 쪽잠으로 하루 체력 '+data.stamina+'% 회복!')
+  drinkShop(returnTo,'😴 빈털터리 무료 쪽잠으로 하루 체력 '+data.stamina+'% 회복!')
  }
- let body='보유 '+won(data.cash)+(flashMsg?'<div class="drink-flash">'+flashMsg+'</div>':'')+staminaBarHtml(data.stamina,data.drinks)
+ let body='보유 '+won(data.cash)+(flashMsg?'<div class="drink-flash">'+flashMsg+'</div>':'')+staminaBarHtml(data.stamina,data.drinks)+'<small>도보는 체력 소모가 매우 커요 · 탈것을 업그레이드하면 체력 소모가 줄어들어요!</small>'
  let btns=[
   ['🧪 비타 드링크 · 2,000원<small>하루 체력 +30% 즉시 회복'+(data.stamina>=100?' (가득 참)':data.cash<2000?' · 잔액 부족':'')+'</small>',()=>buyNow(2000,30,'비타 드링크'),data.stamina>=100||data.cash<2000],
   ['⚡ 에너지드링크 · 3,500원<small>하루 체력 +60% 즉시 회복'+(data.stamina>=100?' (가득 참)':data.cash<3500?' · 잔액 부족':'')+'</small>',()=>buyNow(3500,60,'에너지드링크'),data.stamina>=100||data.cash<3500,data.stamina<70&&data.cash>=3500?'big':''],
   ['🔥 메가 에너지드링크 · 5,000원<small>하루 체력 100% 완충'+(data.stamina>=100?' (가득 참)':data.cash<5000?' · 잔액 부족':'')+'</small>',()=>buyNow(5000,100,'메가 에너지드링크'),data.stamina>=100||data.cash<5000,data.stamina<=30&&data.cash>=5000?'big':''],
   ['🎒 휴대용 에너지드링크 · 3,500원 ('+data.drinks+'/5)<small>배달 중 터치(또는 E키)로 체력 +50% 회복'+(data.drinks>=5?' · 최대 보유':data.cash<3500?' · 잔액 부족':'')+'</small>',buyCarry,data.drinks>=5||data.cash<3500]
  ]
- if(data.stamina<40)btns.push(['😴 무료 쪽잠 휴식 (40%까지 회복)<small>잔액이 부족할 때 잠시 쉬고 출발할 수 있어요</small>',restFree])
+ if(data.stamina<=0&&data.cash<2000&&data.drinks===0)btns.push(['😴 빈털터리 무료 쪽잠 (25% 회복)<small>드링크 살 돈이 없을 때만 비상 회복 가능</small>',restFree])
  btns.push(returnTo===home?['홈으로',home,false,data.stamina>=70?'big':'']:['상점으로',shop,false,data.stamina>=70?'big':''])
  if(returnTo!==home)btns.push(['홈으로',home])
  modal('⚡ 에너지드링크 상점',body,btns)
@@ -1958,9 +1958,9 @@ if(!trial&&data.stamina<=0){
  let btns=[]
  if(data.drinks>0)btns.push(['🎒 휴대용 드링크 마시고 출발 (+50%)',()=>{data.drinks--;data.stamina=50;save();drinkSfx();askHelmet()},false,'big'])
  btns.push(['⚡ 에너지드링크 상점 가기',()=>drinkShop(home),false,data.drinks>0?'':'big'])
- btns.push(['😴 무료 쪽잠 쉬기 (40% 회복 후 출발)',()=>{data.stamina=40;save();tone(660,.12);askHelmet()}])
+ if(data.cash<2000&&data.drinks===0)btns.push(['😴 빈털터리 무료 쪽잠 (25% 회복 후 출발)',()=>{data.stamina=25;save();tone(660,.12);askHelmet()}])
  btns.push(['돌아가기',home])
- modal('🥵 하루 체력이 바닥났어요!',staminaBarHtml(0,data.drinks)+'<p>에너지드링크를 마시거나 잠깐 쉬어서 체력을 채워주세요!</p>',btns)
+ modal('🥵 하루 체력이 바닥났어요!',staminaBarHtml(0,data.drinks)+'<p>상점에서 에너지드링크를 사 마셔야 다시 배달할 수 있어요!</p>',btns)
  return
 }
 askHelmet()
@@ -2107,7 +2107,8 @@ if(timer<=0){
   toast('🌙 체력 남았다! 야간배달 +30초 연장!\n야간 할증 +1,500원/건!')
  }else return finish()
 }
-drainStamina((nightShift?.85:.55)*dt)
+let drainRate=runLevel===0?(nightShift?1.25:.84):!motorbike(runLevel)?(nightShift?.9:.6):(nightShift?.75:.46)
+drainStamina(drainRate*dt)
 if(settled)return
 let elapsedNow=shiftElapsed()
 weather=skyAt(elapsedNow)
@@ -2210,7 +2211,7 @@ if(Math.abs(r.l-x)<(r.type==="cone"?.37:r.type==="coin"?.78:.52)){
 if(r.type=='cone'){drift=jumping=0;stun=1.2-data.shield*.2;combo=0;drainStamina(6);if(settled)return;if(!loaded){tone(175);toast("쿵! 빈 가방 · 체력 −6%",true);continue}hits++;loaded=false;pay-=loss;tone(120,.3);if(pay<=0){finish(true,'bankrupt');return}toast('오배달!!\n음식값 변상 −24,000원 · 체력 −6%',true)}
 else if(r.type=='coin'){pay+=1000;tips+=1000;tone(1050);toast('🪙 코인 +1,000원')}
 else if(!loaded){loaded=true;tone(740);toast('픽업 완료 · 기본 '+won(levels[runLevel].fee+data.box*800+(wearHelmet?0:riskBonus)+(nightShift?nightBonus:0)))}
-else{loaded=false;count++;combo++;let base=levels[runLevel].fee+data.box*800,extra=Math.min(combo-1,5)*200,risk=wearHelmet?0:riskBonus,nBonus=nightShift?nightBonus:0,price=base+extra+weather*1000+risk+nBonus;fares+=base;chain+=extra;dangerBonus+=risk;if(nightShift)nightCount++;if(weather===1)rain++;if(weather===2)snow++;pay+=price;tone(1200);let sub=[];if(nBonus)sub.push('야간 +1,500원');if(weather)sub.push('기상할증 '+won(weather*1000));if(risk)sub.push('위험수당 '+won(risk));toast('배달 완료 +'+won(price)+(sub.length?'\n'+sub.join(' · ')+' 포함':''))}
+else{loaded=false;count++;combo++;let base=levels[runLevel].fee+data.box*800,extra=Math.min(combo-1,5)*200,risk=wearHelmet?0:riskBonus,nBonus=nightShift?nightBonus:0,price=base+extra+weather*1000+risk+nBonus;fares+=base;chain+=extra;dangerBonus+=risk;if(nightShift)nightCount++;if(weather===1)rain++;if(weather===2)snow++;pay+=price;tone(1200);if(runLevel===0){drainStamina(.8);if(settled)return}let sub=[];if(nBonus)sub.push('야간 +1,500원');if(weather)sub.push('기상할증 '+won(weather*1000));if(risk)sub.push('위험수당 '+won(risk));toast('배달 완료 +'+won(price)+(sub.length?'\n'+sub.join(' · ')+' 포함':''))}
 }else if(r.type=='goal')combo=0;
 }}
 rows=rows.filter(r=>!r.done);if(!rows.some(r=>r.type=='goal'))nextGate();
