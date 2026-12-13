@@ -178,9 +178,6 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
 .receipt b{font-variant-numeric:tabular-nums;color:#1d1b2e}
 .receipt .debit div,.receipt .debit b{color:#e0314b}
 #card .rules{line-height:1.58;font-size:min(3.55vw,1.8vh);font-weight:600;color:#4a4560;text-align:left;padding-bottom:4px}
-.ladder{max-height:44vh;overflow-y:auto;touch-action:pan-y;text-align:left;padding:2px}
-.ladder button{text-align:left;padding:11px 13px;font-size:min(3.5vw,1.75vh);margin:6px 0;border-radius:15px}
-.ladder small{font-size:min(3vw,1.48vh)}
 
 .stamina-card{background:linear-gradient(135deg,#211d3a,#2f2952);color:#fff;border-radius:18px;padding:12px 14px;margin:10px 0;text-align:left;box-shadow:0 6px 16px rgba(33,29,58,.18)}
 .stamina-card-top{display:flex;justify-content:space-between;align-items:center;font-size:min(3.5vw,1.75vh);font-weight:850;margin-bottom:7px}
@@ -294,6 +291,53 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
  #angle button{height:22px}
  #hint{font-size:11px}
 }
+
+/* Garage */
+#card:has(.garage){padding:0;max-height:96%;overflow:hidden}
+.garage{display:flex;flex-direction:column;max-height:min(85dvh,710px);font-size:14px;text-align:left}
+.garage button{margin:0;padding:9px 10px;font-size:14px;min-height:42px;border-radius:13px;backdrop-filter:none}
+.garage header,.g-line,.g-actions,.g-tabs,.g-row,.g-stats{display:flex;align-items:center;gap:8px}
+.garage header{padding:12px 15px 9px;font-size:19px;font-weight:900}
+.garage header span{margin-left:auto;font-size:14px;font-weight:850;color:#a3450e;background:#fff1dd;border-radius:22px;padding:6px 10px}
+.garage header button{width:40px;min-height:40px;font-size:21px;line-height:1}
+.g-tabs{margin:0 15px;background:#f2f2f7;border-radius:16px;padding:4px;gap:2px}
+.g-tabs button{background:transparent;border:0;color:#625e78;white-space:nowrap;padding:5px 0;flex:1}
+.g-tabs button[aria-pressed=true]{background:#27233f;color:white;box-shadow:var(--shadow-sm)}
+.g-body{overflow-y:auto;overscroll-behavior:contain;padding:14px 15px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.g-body>*{min-width:0}
+.g-stage,.g-list{position:relative}
+.g-stage{position:relative;background:radial-gradient(ellipse at 50% 88%,#fff9ed 0%,transparent 65%),linear-gradient(160deg,#c3e7ff,#fff0dc 78%);border-radius:20px;overflow:hidden;text-align:center;padding:12px 0}
+.g-stage canvas{position:static;display:block;width:auto;height:clamp(119px,21dvh,186px);margin:0 auto}
+.g-stage strong{font-size:21px;font-weight:900;letter-spacing:-.5px}
+.g-stage small,.g-body small{font-size:12px;line-height:1.45}
+.g-stage small{color:#645745;font-weight:750;margin:0 0 2px}
+.g-stage button{position:absolute;top:42%;transform:translateY(-50%);width:42px;border-radius:50%;background:#ffffffde;font-size:26px;line-height:1;left:9px;padding:0}
+.g-stage button+button{left:auto;right:9px}
+.g-stage button:disabled{visibility:hidden}
+.g-stats{gap:0;text-align:center;font-weight:850;font-size:15px}
+.g-stats div{flex:1}
+.g-stats div+div{border-left:1px solid #e6e6ee}
+.g-stats small{margin:0 0 2px}
+.g-line{justify-content:space-between}
+.g-line small{margin:0}
+.g-actions button{flex:1}
+.garage button.primary{background:linear-gradient(120deg,#ff8536,#ff542f);color:white;border:0;font-size:15px;font-weight:900}
+.garage button.sale{color:#ae4325;background:#fff2eb;border-color:transparent}
+.garage button.g-row,.g-row{justify-content:space-between;background:#f6f6fa;padding:13px;border:0;text-align:left;border-radius:16px;min-height:60px}
+.g-row b{color:#403864;white-space:nowrap;font-size:13px}
+.g-row button{width:auto;flex-shrink:0;font-size:13px}
+.g-row small{font-weight:650}
+.g-list{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:3px}
+.g-list,.g-list *{touch-action:pan-x pan-y}
+.g-list button{flex:none;min-width:90px;border:1.5px solid transparent;font-size:13px;line-height:1.3;background:#f6f6fa}
+.g-list button[aria-pressed=true]{background:#fff5ed;border-color:#fa732d;color:#af3a0c}
+.g-list canvas{position:static;width:42px;height:40px;display:block;margin:0 auto 4px;image-rendering:pixelated}
+.g-price{text-align:center}
+.g-price .road{max-width:none;margin:6px 0}
+.g-note{background:#e3faf1;color:#14694a;border-radius:12px;padding:10px;text-align:center;font-size:13px}
+.g-empty{text-align:center;padding:25px 0}
+.g-empty strong{display:block;font-size:18px;margin-bottom:6px}
+@media(max-height:690px){.g-body{gap:8px;padding-top:9px}.g-stage{padding:6px 0}.g-stage canvas{height:112px}.garage header{padding-block:6px}.g-list canvas{height:30px;width:31px}}
 </style>
 <main id="game"><div id="boot-note">게임을 준비하고 있어요<br>이 안내가 계속 보이면 파일 미리보기에서 실행이 제한된 상태일 수 있어요<br>브라우저에서 게임 페이지를 열어 주세요</div>
 <canvas id="sky"></canvas><canvas id="world"></canvas><canvas id="front"></canvas>
@@ -399,7 +443,7 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
     </g>
   </g>
 </svg>
-</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div></div><div id="homeStage"><button id="helmetBtn" aria-pressed="true">🪖 하이바 ON</button><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button></div><div id="homeDock"><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><img src="art/dog1.webp?v=2" alt="시바견">시바견</button><button id="dog3" aria-pressed="false"><img src="art/dog3.webp?v=2" alt="실버푸들">실버푸들</button><button id="dog2" aria-pressed="false"><img src="art/dog2.webp?v=2" alt="블랙탄">블랙탄</button><button id="dog0" aria-pressed="false"><img src="art/dog0.webp?v=2" alt="바둑이">바둑이</button></div><button id="homeStamina" type="button" aria-label="하루 체력 충전"></button><div id="hint">2분 근무 + 체력 남으면 30초 야간배달!</div><div class="home-actions"><button id="shop">상점</button><button id="start" class="big">배달 시작 ▶</button></div></div></section>
+</h1><button id="rank" aria-label="탈것 목록 보기"></button><div id="career"></div></div><div id="homeStage"><button id="helmetBtn" aria-pressed="true">🪖 하이바 ON</button><button id="demo">PCX 미리보기</button><button hidden id="backRide">돌아가기</button></div><div id="homeDock"><div id="angle" role="group" aria-label="보기 방향"><button id="angle0" aria-pressed="true">앞</button><button id="angle1" aria-pressed="false">옆</button><button id="angle2" aria-pressed="false">뒤</button></div><div id="dogs" aria-label="강아지 선택"><button id="dog1" aria-pressed="false"><img src="art/dog1.webp?v=2" alt="시바견">시바견</button><button id="dog3" aria-pressed="false"><img src="art/dog3.webp?v=2" alt="실버푸들">실버푸들</button><button id="dog2" aria-pressed="false"><img src="art/dog2.webp?v=2" alt="블랙탄">블랙탄</button><button id="dog0" aria-pressed="false"><img src="art/dog0.webp?v=2" alt="바둑이">바둑이</button></div><button id="homeStamina" type="button" aria-label="하루 체력 충전"></button><div id="hint">2분 근무 + 체력 남으면 30초 야간배달!</div><div class="home-actions"><button id="shop">차고 · 상점</button><button id="start" class="big">배달 시작 ▶</button></div></div></section>
 <section id="drive" hidden><div id="copFlash"></div><div id="driveTop"><div id="daily"><div class="daily-top"><span id="income"></span><div id="skyInfo"></div></div><div class="stamina-row" id="staminaRow"><span>⚡ 하루 체력</span><div class="stamina-track"><em class="stamina-fill" id="staminaFill"></em></div><span class="stamina-pct" id="staminaPct">100%</span></div><progress id="progress" value="0" max="50000"></progress></div><div id="task"></div></div><canvas width="240" height="240" id="course"></canvas><button id="drinkBtn" type="button" hidden></button><div id="raceHud"></div><div id="danger" hidden></div><footer><button id="left">◀</button><button id="jump" aria-label="점프">↑ 점프</button><button id="right">▶</button></footer></section>
 <div id="poopWrap" hidden><canvas id="poopCanvas"></canvas><div id="poopHint">👆 문질러서 닦아내세요!</div></div><button id="brakeBtn" type="button" hidden></button><button id="bananaBtn" type="button" hidden></button><div id="toast"></div><section id="dialog" hidden><article id="card"></article></section>
 </main>
@@ -637,10 +681,10 @@ let a=document.createElement('canvas');a.width=w;a.height=h;let ctx=a.getContext
 function R(x,y,w,h,col){ctx.fillStyle=pal[col]||col;ctx.fillRect(x,y,w,h)}
 function B(x,y,w,h,col,b='k'){R(x,y,w,h,b);R(x+1,y+1,w-2,h-2,col)}
 function grid(x,y,lines){lines.forEach((row,j)=>[...row].forEach((v,i)=>{if(v!='.')R(x+i,y+j,1,1,v)}))}
-fn(R,B,grid,ctx);art[key]=a}
-function rider(){
-let L=selected,red=levels[L].color,bag=['#ffb338','#ff8052','#ff96ab','#70d8e4','#ffe557'][data.box],H=(mode==='run'||mode==='pause')?wearHelmet:data.helmet
-pixel('bike',52,50,(R,B,G,ctx)=>{
+fn(R,B,grid,ctx);if(key)art[key]=a;return a}
+function rideIcon(L,key){
+let red=levels[L].color,bag=['#ffb338','#ff8052','#ff96ab','#70d8e4','#ffe557'][data.box],H=(mode==='run'||mode==='pause')?wearHelmet:data.helmet
+return pixel(key,52,50,(R,B,G,ctx)=>{
 R(4,48,45,1,'h');R(8,49,36,1,'h')
 for(let x of [11,41]){R(x-5,39,11,8,'n');R(x-4,38,9,10,'n');R(x-3,37,7,12,'n');B(x-3,40,7,7,'m','b');R(x-1,42,3,3,'n');R(x-2,41,3,1,'w')}
 B(3,33,22,10,red);R(5,34,16,1,'w');R(2,37,3,3,'k');R(3,37,2,2,'p');R(5,40,15,2,'v');B(6,42,13,3,'h');B(18,40,19,5,red);R(21,41,15,1,'w')
@@ -688,6 +732,10 @@ if(L>=9){B(40,16,4,10,'u');R(41,17,1,7,'l');B(1,34,12,7,red);R(3,36,8,1,'w')}
 if(L>=12){B(1,32,15,9,red);R(2,34,13,2,'n');R(13,42,8,1,'y');B(43,29,4,8,red)}
 R(39,21,1,5,'n');B(38,19,5,4,'u');R(39,20,2,1,'l')
 })
+}
+function rider(){
+let L=selected,red=levels[L].color,bag=['#ffb338','#ff8052','#ff96ab','#70d8e4','#ffe557'][data.box],H=(mode==='run'||mode==='pause')?wearHelmet:data.helmet
+rideIcon(L,'bike')
 for(let step=0;step<2;step++)pixel(step?'stride':'rear',34,40,(R,B,G,ctx)=>{
 R(5,38,24,1,'h');B(13,30,8,10,'b');R(15,34,2,5,'h')
 for(let x of [1,28]){B(x,13,5,4,'u');R(x+1,14,2,1,'w');R(x+2,17,1,5,'n');B(x,20,5,4,'n');B(x+1,27,4,5,'w')}
@@ -1388,16 +1436,17 @@ studio.add(new T.HemisphereLight(0xfffaf6,0xffe4de,1.38))
 let light=new T.DirectionalLight(0xfff6ee,1.62);light.position.set(5,7,-6);studio.add(light)
 let edge=new T.DirectionalLight(0xffece0,1.18);edge.position.set(-5,4,6);studio.add(edge)
 let model=null
-function present(){
+function present(ride){
 let aspect=W/H
 function focus(size,y,z){portrait.left=-size*aspect;portrait.right=size*aspect;portrait.top=size;portrait.bottom=-size;portrait.position.set(0,y,z);portrait.lookAt(0,y,0);portrait.updateProjectionMatrix()}
-let preview=showBike?pcxIdx:selected,cLv=motorbike(preview)?data.cargo:0;if(!model||model.kind!==data.dog||model.l!==preview||model.hasHelmet!==data.helmet||(motorbike(preview)&&model.cargo!==cLv)){
+let preview=ride??(showBike?pcxIdx:selected),cLv=motorbike(preview)?data.cargo:0;if(!model||model.kind!==data.dog||model.l!==preview||model.hasHelmet!==data.helmet||(motorbike(preview)&&model.cargo!==cLv)){
 if(model)studio.remove(model.g)
 model=pilot(preview,levels[preview].color,data.dog,true,data.helmet,cLv);studio.add(model.g)}
 let walk=preview===0,cycle=preview>=1&&preview<=3
 let size=walk?6.81:8.12
 focus(Math.max(size,2.04/aspect),size*.218,-9)
-model.g.rotation.y=-viewAngle*Math.PI/2
+if(ride!==undefined)focus((walk?1.98:2.4)/Math.min(1,aspect),walk?1.55:1.96,-9)
+model.g.rotation.y=ride===undefined?-viewAngle*Math.PI/2:walk?-.3:-1.08
 model.head.rotation.y=.024*Math.sin(t*1.92)
 model.head.rotation.z=.019*Math.sin(t*2)
 if(cycle){
@@ -1664,8 +1713,8 @@ foes.forEach(a=>marker(a+4,5.5,'#00e4ff'));marker(d,8.5,'#ff3265');c.restore()}
 
 
 
-return function(){
-if(mode==='home'){present();return}
+return function(ride){
+if(mode==='home'||ride!==undefined){present(ride);return}
 let lineup=data.dog*5+Math.min(4,runLevel);if(lastKind!==lineup){for(let p of others)world.remove(p.g);others=(!motorbike(runLevel)?[runLevel,runLevel,runLevel]:[4,7,10]).map((l,i)=>pilot(l,[red,blue,green][i],(data.dog+i+1)%4));lastKind=lineup}
 let cLv=motorbike(runLevel)?data.cargo:0;if(!player||player.l!==runLevel||player.kind!==data.dog||player.hasHelmet!==wearHelmet||(motorbike(runLevel)&&player.cargo!==cLv)){if(player)world.remove(player.g);player=pilot(runLevel,levels[runLevel].color,data.dog,false,wearHelmet,cLv)}
 let d=travel+4,f=frame(d),bend=clamp((lane-x)*.27+steering*.51,-1,1)
@@ -1822,7 +1871,7 @@ async function initOneStore(){
   oneSDK.onBackPressed(()=>{
    if(mode==='run'){$('pause').click();return true}
    if(mode==='pause'){show('run');resumeBgm();return true}
-   if(['shop','gear','ladder','board','helmet','name','upgrade'].includes(mode)){home();return true}
+   if(['shop','board','helmet','name','upgrade'].includes(mode)){home();return true}
    save();return false
   })
   const info=await oneSDK.initializeAsync()
@@ -2001,6 +2050,7 @@ $('progress').max=next?nextCost:Math.max(1,data.bestDay,100000);$('progress').va
 function show(m){
 mode=m;if(m==='pause')pauseBgm();else if(m!=='run'){stopBgm();if($('copFlash'))$('copFlash').className=''}$('world').hidden=m==='home'&&!tour;$('home').hidden=m!='home';$('drive').hidden=$('pause').hidden=$('clock').hidden=m!='run';$('boardBtn').hidden=$('branchBtn').hidden=m!='home';$('dialog').hidden=['home','run'].includes(m);if($('poopWrap'))$('poopWrap').hidden=m!=='run'||poop<=0;if($('brakeBtn'))$('brakeBtn').hidden=m!=='run'||!rows.some(r=>r.type==='signal'&&!r.done&&!r.green);if($('bananaBtn'))$('bananaBtn').hidden=m!=='run'||!cats.some(c=>c.state==='chase');if(m!=='run')braking=false;$('toast').textContent='';refresh()}
 function modal(title,body,buttons){
+$('card').scrollTop=0
 let el=$('card');el.innerHTML='<h2>'+title+'</h2>'+body
 for(let [title,fn,off,style] of buttons){let bt=document.createElement('button');bt.innerHTML=title;bt.onclick=fn;bt.disabled=!!off;bt.className=style||'';el.append(bt)}
 }
@@ -2255,7 +2305,7 @@ function leaderboard(entry=null,fromRun=false,remoteRows=null,source=null,scope=
   if(fromRun){
    let nextIdx=nextPurchase(),next=levels[nextIdx],nextCost=next?(nextIdx<=data.level?repairCost(nextIdx):next.cost):0
    let canShop=(next&&data.cash>=nextCost)||(motorbike(selected)&&health(selected)<100&&data.cash>=repairCost(selected))||(data.level>=4&&data.cargo<4&&data.cash>=cargoCosts[data.cargo])||(data.stamina<=30&&data.cash>=2000)
-   buttons=[['상점으로',shop,false,canShop?'big':''],['다시 배달하기',start,false,canShop?'':'big'],['홈으로',home]]
+   buttons=[['상점으로',market,false,canShop?'big':''],['다시 배달하기',start,false,canShop?'':'big'],['홈으로',home]]
   }else{
    buttons=[['홈으로',home,false,'big']]
   }
@@ -2286,7 +2336,7 @@ function home(){if(showBike)previewRide(false);lane=x=0;stun=jumping=bump=0;cats
 function equip(i){if(!owns(i))return;selected=i;rider();home()}
 function purchase(i){
  let lv=levels[i]
- if(!lv||owns(i)||i>data.level+1||data.cash<lv.cost)return
+ if(!lv||(!isSold(i)&&i!==nextPurchase())||isWrecked(i)||data.cash<lv.cost)return
  let replace=i<=data.level
  data.cash-=lv.cost;data.level=Math.max(data.level,i)
  if(motorbike(i))data.durability[i]=100
@@ -2301,27 +2351,9 @@ function repairBike(i,after=shop){
  if(wasWreck&&i>selected)selected=i
  save();rider();tone(1040,.14);setTimeout(()=>tone(1320,.14),120)
  show('upgrade')
- modal(wasWreck?'🔧 폐차 수리 완료!':'🔧 정비 완료!','<span class="badge">Lv.'+(i+1)+' '+lv.name+'</span><div class="summary">내구도 100% 복구!<strong>−'+won(cost)+'</strong>남은 돈 '+won(data.cash)+'</div>',[['배달 시작',start,false,'big'],['차고로',after],['홈으로',home]])
+ modal(wasWreck?'🔧 폐차 수리 완료!':'🔧 정비 완료!','<span class="badge">Lv.'+(i+1)+' '+lv.name+'</span><div class="summary">내구도 100% 복구!<strong>−'+won(cost)+'</strong>남은 돈 '+won(data.cash)+'</div>',[['배달 시작',start,false,'big'],[after===repairShop?'정비소로':'차고로',after],['홈으로',home]])
 }
-function repairShop(){
- show('shop')
- let list=levels.map((lv,i)=>({lv,i,hp:data.durability[i],cost:repairCost(i)})).filter(x=>motorbike(x.i)&&x.i<=data.level&&x.hp>=0&&x.hp<100)
- if(!list.length){
-  modal('🔧 오토바이 정비소','<p>모든 오토바이의 내구도가 100%예요!</p><small>포트홀 충격으로 내구도가 줄거나 폐차되면 여기서 수리할 수 있어요</small>',[['차고로',shop,false,'big'],['홈으로',home]])
-  return
- }
- let body='보유 '+won(data.cash)+'<small>폐차 전 미리 수리하면 훨씬 저렴해요! (폐차 복구 시 차량가 15%)</small><div class="ladder" id="repairs"></div>'
- modal('🔧 오토바이 정비소',body,[['차고로',shop,false,'big'],['홈으로',home]])
- list.forEach(({lv,i,hp,cost})=>{
-  let bt=document.createElement('button')
-  bt.disabled=data.cash<cost
-  if(hp===0)bt.className='low'
-  bt.innerHTML='Lv.'+(i+1)+' '+lv.name+' · '+(hp===0?'폐차 수리 ':'내구도 '+hp+'% → 100% · ')+won(cost)+'<small>'+(data.cash<cost?won(cost-data.cash)+' 더 필요':'눌러서 즉시 내구도 100% 복구')+'</small>'
-  bt.onclick=()=>repairBike(i,repairShop)
-  $('repairs').append(bt)
- })
-}
-function sellBike(i,after=sellShop){
+function sellBike(i,after){
  if(!motorbike(i)||!owns(i))return
  let lv=levels[i],price=sellPrice(i)
  data.durability[i]=-1
@@ -2330,39 +2362,12 @@ function sellBike(i,after=sellShop){
  save();rider();tone(960,.1);setTimeout(()=>tone(1280,.14),95)
  after('💰 Lv.'+(i+1)+' '+lv.name+' 중고 판매 완료! +'+won(price)+' 입금!')
 }
-function confirmSellBike(i,after=sellShop){
+function confirmSellBike(i,after){
  if(!motorbike(i)||!owns(i))return
  let lv=levels[i],price=sellPrice(i)
  show('shop')
  const switchNotice=selected===i?'<p>판매 후 탑승할 탈것 · '+levels[bestRide(data.level,i)].name+'</p>':''
  modal('🏷️ '+lv.name+' 중고 판매','<div class="summary">중고 매입가 (정가의 50%)<strong>+'+won(price)+'</strong>판매 후 보유금 '+won(data.cash+price)+'</div><p>현재 내구도 '+health(i)+'% · 정가 '+won(lv.cost)+'</p>'+switchNotice+'<small class="low">다시 타려면 탈것 목록에서 정가로 재구매해야 해요.</small>',[['💰 '+won(price)+'에 판매하기',()=>sellBike(i,after),false,'big'],['취소',()=>after()]])
-}
-function sellShop(flashMsg=''){
- show('shop')
- let list=ownedBikes()
- if(!list.length){
-  modal('🏷️ 오토바이 중고 판매',(flashMsg?'<div class="drink-flash">'+flashMsg+'</div>':'')+'<p>판매할 수 있는 보유 오토바이가 없어요!</p><small>오토바이(Lv.5 시티 100 이상)를 보유 중이면 원가의 50% 가격으로 중고 판매할 수 있어요</small>',[['차고로',shop,false,'big'],['홈으로',home]])
-  return
- }
- let body='보유 '+won(data.cash)+(flashMsg?'<div class="drink-flash">'+flashMsg+'</div>':'')+'<small>보유 중인 오토바이를 정가의 50%에 중고로 팔 수 있어요 (폐차 차량 제외)</small><div class="ladder" id="sellList"></div>'
- modal('🏷️ 오토바이 중고 판매',body,[['차고로',shop,false,'big'],['홈으로',home]])
- list.forEach(({lv,i,hp,price})=>{
-  let bt=document.createElement('button')
-  bt.innerHTML='Lv.'+(i+1)+' '+lv.name+(i===selected?' (탑승 중)':'')+' · 중고가 '+won(price)+'<small>내구도 '+hp+'% · 원가 '+won(lv.cost)+'의 50% · 눌러서 판매</small>'
-  bt.onclick=()=>confirmSellBike(i,sellShop)
-  $('sellList').append(bt)
- })
-}
-function replaceRide(i){
- let lv=levels[i]
- if(i>data.level||owns(i))return
- show('shop')
- if(isSold(i)){
-  modal('🛵 '+lv.name+' 재구매','<div class="summary">중고 판매한 오토바이 재구매 (정가)<strong>'+won(lv.cost)+'</strong>보유 '+won(data.cash)+'</div><small>기본 '+won(lv.fee)+' / 건 · 재구매 시 내구도 100%로 차고에 입고돼요!</small>',[['🛵 '+won(lv.cost)+'에 재구매하기',()=>purchase(i),data.cash<lv.cost,'big'],['목록으로',ladder]])
-  return
- }
- let cost=repairCost(i)
- modal('🔧 '+lv.name+' 폐차 수리','<div class="summary">내구도 100% 복구 (차량가 15%)<strong>'+won(cost)+'</strong>보유 '+won(data.cash)+'</div><small>새로 사지 않고 수리해서 다시 탈 수 있어요!</small>',[['🔧 수리해서 복구하기',()=>repairBike(i,ladder),data.cash<cost,'big'],['목록으로',ladder]])
 }
 function drinkShop(returnTo=shop,flashMsg=''){
  show('shop')
@@ -2392,14 +2397,14 @@ function drinkShop(returnTo=shop,flashMsg=''){
   ['🎒 휴대용 에너지드링크 · 3,500원 ('+data.drinks+'/5)<small>배달 중 터치(또는 E키)로 체력 +50% 회복'+(data.drinks>=5?' · 최대 보유':data.cash<3500?' · 잔액 부족':'')+'</small>',buyCarry,data.drinks>=5||data.cash<3500]
  ]
  if(data.stamina<=0&&data.cash<2000&&data.drinks===0)btns.push(['😴 빈털터리 무료 쪽잠 (25% 회복)<small>드링크 살 돈이 없을 때만 비상 회복 가능</small>',restFree])
- btns.push(returnTo===home?['홈으로',home,false,data.stamina>=70?'big':'']:['상점으로',shop,false,data.stamina>=70?'big':''])
+ btns.push(returnTo===home?['홈으로',home,false,data.stamina>=70?'big':'']:['상점으로',returnTo,false,data.stamina>=70?'big':''])
  if(returnTo!==home)btns.push(['홈으로',home])
  modal('⚡ 에너지드링크 상점',body,btns)
 }
 function cargoShop(flashMsg=''){
  show('shop')
  if(data.level<4){
-  modal('🔒 오토바이 배달통','<div class="summary">도보 · 자전거는 단건배달 전용<strong>최대 1개 적재</strong>Lv.5 시티 100 오토바이 구매 후 해금!</div><p>오토바이를 구매하면 배달통을 Lv.1~Lv.5까지 업그레이드해 최대 5개 음식을 한 번에 싣고 묶음배달할 수 있어요.</p>',[['차고로',shop,false,'big'],['홈으로',home]])
+  modal('🔒 오토바이 배달통','<div class="summary">도보 · 자전거는 단건배달 전용<strong>최대 1개 적재</strong>Lv.5 시티 100 오토바이 구매 후 해금!</div><p>오토바이를 구매하면 배달통을 Lv.1~Lv.5까지 업그레이드해 최대 5개 음식을 한 번에 싣고 묶음배달할 수 있어요.</p>',[['강화로',gear,false,'big'],['홈으로',home]])
   return
  }
  let cur=data.cargo,cap=1+cur,nextCost=cargoCosts[cur]||0
@@ -2418,51 +2423,117 @@ function cargoShop(flashMsg=''){
   }
   btns.push(['📦 '+cargoNames[cur+1]+' 구매 · '+won(nextCost),buy,data.cash<nextCost,'big'])
  }
- btns.push(['차고로',shop,false,cur>=4?'big':''],['홈으로',home])
+ btns.push(['강화로',gear,false,cur>=4?'big':''],['홈으로',home])
  modal('📦 오토바이 배달통',body,btns)
 }
-function shop(){
-home();show('shop')
-let i=nextPurchase(),n=levels[i],lv=levels[selected],isWreck=n&&i<=data.level
-let body='<span class="badge">Lv.'+(selected+1)+' '+lv.name+'</span><br>보유 '+won(data.cash)+(motorbike(selected)?'<small>내구도 '+health(selected)+'% · 배달통 '+cargoNames[data.cargo]+' · 0% 시 폐차</small>':'<small>자전거까지는 무조건 단건배달(1개) · 오토바이부터 배달통 구매 가능</small>')+staminaBarHtml(data.stamina,data.drinks)
-let actions=[]
-actions.push(['⚡ 에너지드링크 상점 (체력 '+Math.round(data.stamina)+'%'+(data.drinks?' · 휴대 '+data.drinks+'개':'')+')',()=>drinkShop(shop),false,data.stamina<=30?'big':''])
-actions.push(['🏢 배달 지사 ('+(data.ownedBranchId?'👑 '+data.branchName+' 지사장':data.branchId?data.branchName+' · 수수료 300원':'가입 −200원 / 설립 2천만')+')',()=>branchHub('',shop)])
-if(data.level>=4)actions.push(['📦 오토바이 배달통 (Lv.'+(data.cargo+1)+' · 최대 '+(1+data.cargo)+'개'+(data.cargo<4?' · 다음 '+won(cargoCosts[data.cargo]):' · MAX')+')',()=>cargoShop()])
-else actions.push(['🔒 오토바이 배달통 (단건배달 전용)<small>Lv.5 시티 100 오토바이 구매 후 해금 (최대 5개 적재)</small>',()=>cargoShop()])
-if(motorbike(selected)&&health(selected)<100){
- let rc=repairCost(selected)
- actions.push(['🔧 '+lv.name+' 수리 ('+health(selected)+'%→100% · '+won(rc)+')',()=>repairBike(selected,shop),data.cash<rc,health(selected)<=40&&data.cash>=rc?'big':''])
+function shop(){home();garage('owned')}
+function market(){garage('store')}
+function gear(){garage('gear')}
+function repairShop(){garage('repair')}
+function garage(tab,focus,message=''){
+ show('shop')
+ const tabs={owned:'내 차고',store:'상점',repair:'정비소',gear:'강화'}
+ const card=$('card')
+ card.innerHTML=`<div class="garage"><header>차고 · 상점<span>🪙 ${won(data.cash)}</span><button aria-label="홈으로">×</button></header>
+ <nav class="g-tabs">${Object.entries(tabs).map(([key,title])=>`<button data-tab="${key}" aria-pressed="${tab===key}">${title}${key==='repair'&&damagedCount()?' '+damagedCount():''}</button>`).join('')}</nav>
+ <div class="g-body"></div></div>`
+ card.querySelector('header button').onclick=home
+ for(const b of card.querySelectorAll('[data-tab]'))b.onclick=()=>garage(b.dataset.tab)
+ const body=card.querySelector('.g-body')
+ function add(cls,html,parent=body,action,disabled=false){
+  const el=document.createElement(action?'button':'div')
+  el.className=cls;el.innerHTML=html
+  if(action){el.onclick=action;el.disabled=disabled}
+  parent.append(el);return el
+ }
+ if(message)add('g-note',message)
+ if(tab==='gear'){
+  add('g-line','공용 장비<small>모든 탈것에 적용</small>')
+  for(const [key,name,desc] of [['motor','⚙️ 기동력','이동 속도 +8%'],['box','🎒 보온 가방','건당 수입 +800원'],['shield','🛡️ 보호 장비','충돌 지연 0.2초 감소']]){
+   const lv=data[key],cost=[50000,120000,250000,500000][lv]
+   const row=add('g-row',`<div>${name} · Lv.${lv}<small>${lv===4?'최고 등급':desc}</small></div>`)
+   add('primary',cost?won(cost):'MAX',row,()=>{
+    if(!cost||data.cash<cost||data[key]!==lv)return
+    data.cash-=cost;data[key]++;save();tone(990);rider()
+    garage('gear',null,name+' Lv.'+(lv+1)+' 강화 완료')
+   },!cost||data.cash<cost)
+  }
+  add('g-line','오토바이 전용')
+  add('g-row','<div>📦 배달통<small>'+(data.level<4?'시티 100 구매 후 사용 가능':cargoNames[data.cargo])+'</small></div><b>상세 보기 ›</b>',body,()=>cargoShop())
+  return
+ }
+ const ids=levels.map((_,i)=>i)
+ if(tab==='repair'){
+  const damaged=ids.filter(i=>motorbike(i)&&i<=data.level&&data.durability[i]>=0&&data.durability[i]<100)
+  if(!damaged.length)add('g-empty','<strong>수리할 차량이 없어요</strong><small>'+(ownedBikes().length?'보유한 오토바이의 내구도가 모두 100%예요.':'오토바이를 구매하면 여기에서 정비할 수 있어요.')+'</small>')
+  else add('g-line','수리할 오토바이<small>수리 후 내구도 100%</small>')
+  for(const i of damaged){
+   const cost=repairCost(i)
+   const row=add('g-row',`<div>${levels[i].name}<small>${isWrecked(i)?'폐차 · 정가의 15%':'내구도 '+health(i)+'%'}${i===selected?' · 탑승 중':''}</small></div>`)
+   add('primary',(isWrecked(i)?'복구 ':'수리 ')+won(cost),row,()=>repairBike(i,repairShop),data.cash<cost)
+  }
+  return
+ }
+ const store=tab==='store',list=store?ids.slice(1):ids.filter(owns)
+ const target=nextPurchase()
+ const i=list.includes(focus)?focus:store?(levels[target]?target:list.find(isSold)??selected):selected
+ const lv=levels[i],pos=list.indexOf(i),sold=isSold(i),wreck=isWrecked(i),locked=i>target
+ const state=i===selected?'탑승 중':owns(i)?'보유 중':wreck?'폐차':sold?'판매됨':locked?'잠김':data.cash<lv.cost?'다음 탈것':'구매 가능'
+ const go=j=>garage(tab,j)
+ const stage=add('g-stage',`<canvas width="400" height="400" aria-label="${lv.name} 미리보기"></canvas><small>Lv.${i+1} · ${state}</small><strong>${lv.name}</strong>`)
+ const canvas=stage.querySelector('canvas'),ctx=canvas.getContext('2d')
+ if(tour){
+  tour(i)
+  const src=$('world'),side=Math.min(src.width,src.height)
+  ctx.drawImage(src,(src.width-side)/2,(src.height-side)/2,side,side,0,0,400,400)
+ }else{
+  ctx.imageSmoothingEnabled=false;ctx.drawImage(rideIcon(i),0,8,400,384)
+ }
+ for(const dir of [-1,1]){
+  const next=list[pos+dir]
+  const arrow=add('',dir<0?'‹':'›',stage,()=>go(next),next===undefined)
+  arrow.setAttribute('aria-label',dir<0?'이전 탈것':'다음 탈것')
+ }
+ let startX
+ stage.onpointerdown=e=>{if(!e.target.closest('button')){startX=e.clientX;stage.setPointerCapture(e.pointerId)}}
+ stage.onpointercancel=()=>startX=null
+ stage.onpointerup=e=>{
+  if(startX==null)return
+  const dx=e.clientX-startX;startX=null
+  if(Math.abs(dx)>38&&list[pos-Math.sign(dx)]!==undefined)go(list[pos-Math.sign(dx)])
+ }
+ const diff=lv.fee-levels[selected].fee
+ const stat=(label,value)=>`<div><small>${label}</small>${value}</div>`
+ add('g-stats',stat('기본 배달료',won(lv.fee))+stat('최대 적재',maxCarry(i)+'개')+(store?stat('현재 대비',(diff>0?'+':'')+won(diff)):stat('내구도',motorbike(i)?health(i)+'%':'해당 없음')))
+ if(store){
+  const gap=Math.max(0,lv.cost-data.cash)
+  if(wreck)add('primary','정비소에서 복구하기',body,repairShop)
+  else if(owns(i))add('','내 차고에서 보기',body,()=>garage('owned',i))
+  else{
+   const note=locked?levels[i-1].name+(isWrecked(i-1)?' 복구 후 해금':' 구매 후 해금'):gap?won(gap)+' 부족':'구매 후 잔액 '+won(data.cash-lv.cost)
+   add('g-price',`<div class="g-line">${won(lv.cost)}<small>${note}</small></div><div class="road"><div style="width:${Math.min(100,100*data.cash/lv.cost)}%"></div></div>`)
+   add('primary',locked?'🔒 잠긴 탈것':sold?'정가로 다시 구매하기':'구매하기',body,()=>purchase(i),locked||gap>0)
+  }
+  add('g-row',`<div>⚡ 에너지드링크<small>체력 ${Math.round(data.stamina)}% · 휴대 ${data.drinks}/5</small></div><b>충전하기 ›</b>`,body,()=>drinkShop(()=>go(i)))
+ }else{
+  if(i!==selected)add('primary',lv.name+' 타기',body,()=>equip(i))
+  if(motorbike(i)){
+   const actions=add('g-actions',''),cost=repairCost(i)
+   add('',cost?'수리 '+won(cost):'정비 완료',actions,()=>repairBike(i,shop),!cost||cost>data.cash)
+   add('sale','중고 판매 · 50%',actions,()=>confirmSellBike(i,msg=>garage('owned',msg?selected:i,msg)))
+  }else if(i===selected)add('primary',levels[target]?levels[target].name+' 보러 가기':'상점에서 탈것 보기',body,market)
+ }
+ add('g-line',(store?'전체 탈것':'보유 탈것')+`<small>${pos+1} / ${list.length}</small>`)
+ const strip=add('g-list','')
+ for(const id of list){
+  const tag=id===selected?'탑승 중':isSold(id)?'재구매':isWrecked(id)?'폐차':owns(id)?'보유':id>target?'🔒 잠김':man(levels[id].cost)
+  const item=add('',levels[id].name+'<small>'+tag+'</small>',strip,()=>go(id))
+  item.prepend(rideIcon(id))
+  item.setAttribute('aria-pressed',id===i)
+ }
+ const active=strip.children[pos]
+ strip.scrollLeft=active.offsetLeft-strip.offsetLeft-(strip.clientWidth-active.offsetWidth)/2
 }
-if(n){
-let targetCost=isWreck?repairCost(i):n.cost,gap=Math.max(0,targetCost-data.cash),feeDiff=n.fee-levels[bestRide(i-1)].fee
-body+='<div class="summary">Lv.'+(i+1)+' · '+n.name+(isWreck?' 폐차 수리 (15%)':'')+'<strong>'+won(targetCost)+'</strong><small>기본 '+won(n.fee)+' / 건'+(feeDiff>0?' (+'+won(feeDiff)+')':'')+(motorbike(i)&&!motorbike(bestRide(i-1))?' · 체력 소모 ↓':'')+'</small><div class="road"><div style="width:'+Math.min(100,100*data.cash/targetCost)+'%"></div></div>'+(gap?won(gap)+' 더 모으기':isWreck?'수리 가능':'구매 가능')+'</div>'
-actions.push([isWreck?'🔧 '+n.name+' 폐차 수리하기':n.name+' 구매하기',()=>isWreck?repairBike(i,shop):purchase(i),gap>0,data.stamina>30?'big':''])
-}else if(levels.every((_,id)=>owns(id)))body+='<p>탈것 '+levels.length+'종 수집 완료!</p>'
-else {
- if(levels.some((_,id)=>isSold(id)))body+='<p>판매한 오토바이는 탈것 목록에서 정가로 다시 살 수 있어요.</p>'
- if(levels.some((_,id)=>isWrecked(id)))body+='<p>폐차된 오토바이는 정비소에서 수리할 수 있어요.</p>'
-}
-let dmg=damagedCount(),bikesCnt=ownedBikes().length
-if(data.level>=4)actions.push(['🔧 오토바이 정비소'+(dmg?' (수리 '+dmg+'대)':''),repairShop])
-if(bikesCnt>0)actions.push(['🏷️ 오토바이 중고 판매 (50% · '+bikesCnt+'대 보유)',()=>sellShop()])
-modal('내 차고 · 상점',body,[...actions,['보유 탈것 · 전체 목록',ladder],['장비 강화',gear],['홈으로',home]])}
-function gear(){
-show('gear')
-let opts=[['motor','기동력','이동 속도 +8%'],['box','보온 가방','건당 수입 +800원'],['shield','보호 장비','충돌 지연 0.2초 감소']].map(([k,n,d])=>{
-let l=data[k],cost=[50000,120000,250000,500000][l]||0
-return [n+' Lv.'+l+'　'+(l==4?'MAX':won(cost))+'<small>'+d+'</small>',()=>{if(data.cash<cost||l>=4)return;data.cash-=cost;data[k]++;tone(990);save();rider();gear()},l>=4||data.cash<cost]})
-modal('장비 강화','보유 '+won(data.cash)+'<small>모든 탈것에 적용돼요</small>',[...opts,['차고로',shop,false,'big']])}
-function ladder(){
-if(showBike)previewRide(false);show('ladder');modal('탈것  '+levels.filter((_,i)=>owns(i)).length+' / '+levels.length,'<small>탈것을 눌러 바꿔 타거나 폐차 수리 · 중고 재구매를 할 수 있어요</small><div class="ladder" id="levels"></div>',[['🔧 정비소',repairShop,data.level<4],['🏷️ 중고 판매 (50%)',()=>sellShop(),!ownedBikes().length],['차고로',shop,false,'big'],['홈으로',home]])
-levels.forEach((lv,i)=>{
- let bt=document.createElement('button'),wreck=isWrecked(i),sold=isSold(i),lost=wreck||sold
- bt.disabled=i>data.level
- let status=bt.disabled?man(lv.cost):wreck?'폐차 · 수리 '+won(repairCost(i)):sold?'판매됨 · 재구매 '+man(lv.cost):i===selected?'선택 중':'보유'
- bt.innerHTML='Lv.'+(i+1)+' '+lv.name+' · '+status+'<small>건당 '+won(lv.fee)+' · '+(motorbike(i)&&owns(i)?'내구도 '+health(i)+'% · 중고가 '+man(sellPrice(i)):lv.quote)+'</small>'
- if(wreck)bt.className='low'
- bt.onclick=()=>lost?replaceRide(i):equip(i);$('levels').append(bt)
-})}
 function askHelmet(){
  show('helmet')
  const cancel=()=>{if(trial){trial=false;selected=oldRide;rider()}home()}
@@ -3032,7 +3103,7 @@ $('pause').onclick=()=>{
  finger=null;show('pause')
  let rule=runLevel===0?'포트홀 충격 시 하루 체력 −10%<br>하루 체력 0% 또는 수익 0원 이하 시 즉시 종료!':'포트홀 충격 시 내구도 −'+damage+'% · 체력 −5%<br>체력·내구도 0% 또는 수익 0원 이하 시 즉시 종료!'
  modal('잠깐 정차 중','<div class="rules">아침·점심·오후·저녁 각 30초(2분) 근무!<br>⚡ 하루 체력은 주행 중 서서히 줄어들고, 상점 에너지드링크로 채울 수 있어요 (주행 중 E키/버튼 사용)<br>체력이 남으면 🌙 야간배달 +30초 연장 (+1,500원/건)<br><div class="summary">⚠ 포트홀은 점프하거나 옆으로 피하세요<br>'+rule+'</div>📦 도보·자전거는 단건배달(1개) · 오토바이는 배달통 업그레이드로 최대 5개 적재 & 묶음배달!<br>🚦 빨간불 신호등: 🛑 정지(↓키) 1.7초 대기 시 +1,000원 / 무시하고 돌파 시 랜덤 경찰견 −40,000원!<br>🐦 새똥이 시야를 가리면 손가락으로 문질러 닦으세요!<br>라바콘은 옆으로 피하세요 · 픽업 후 충돌 시 −24,000원<br>🐱 도둑고양이가 뒤에서 계속 추격! 🍌 바나나 뿌리기(B키)로 퇴치 +1,500원 / 잡히면 음식 뺏김 −20,000원<br>🔥 하드모드 · 수익별 주행 속도<br>'+hardStages.map(s=>man(s.target)+' +'+s.boost+'%').join(' → ')+'<br>단계마다 새똥과 라바콘이 늘고 고양이는 1마리 → 2마리 → 2~3마리로 늘어나요!<br>하이바 미착용 +500원/건 · 경찰견 적발 −20,000원<br>비 +1,000원 · 눈 +2,000원 / 건 · 1위 +5,000원<br>정산 시 배달 수수료 건당 −500원 (🏢 지사 가입 시 200원 할인 → −300원 · 지사장 +300원 적립)<br><span class="low">🚨 중간에 나가면 불성실딸배 경고 + 오늘 일급 전액 몰수!</span></div>',[['계속 달리기',()=>{show('run');resumeBgm()},false,'big'],['근무 포기하고 나가기 (일급 0원)',()=>finish(true),false,'low']])}
-$('rank').onclick=ladder;$('start').onclick=start;$('shop').onclick=shop;$('branchBtn').onclick=()=>branchHub('',home);$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{if(isMuted()){quiet=false;ringerMuted=false}else quiet=true;$('sound').textContent=isMuted()?'×':'♪';if(isMuted())pauseBgm();else if(mode==='run')resumeBgm();tone(650)}
+$('rank').onclick=shop;$('start').onclick=start;$('shop').onclick=shop;$('branchBtn').onclick=()=>branchHub('',home);$('boardBtn').onclick=()=>leaderboard(null,false);$('sound').onclick=()=>{if(isMuted()){quiet=false;ringerMuted=false}else quiet=true;$('sound').textContent=isMuted()?'×':'♪';if(isMuted())pauseBgm();else if(mode==='run')resumeBgm();tone(650)}
 onkeydown=e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.repeat)return;if(e.key=='Escape'&&mode=='run'){$('pause').click();return}if((e.code==='KeyB'||e.code==='KeyX'||e.key==='Shift')&&mode==='run'){e.preventDefault();dropBanana();return}if((e.key==='ArrowDown'||e.code==='KeyS')&&mode==='run'){e.preventDefault();setBrake(true);return}if((e.code==='Space'||e.key==='ArrowUp')&&mode==='run'){e.preventDefault();jump()}if(e.code==='KeyE'&&mode==='run'){e.preventDefault();useDrink()}if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1)}
 onkeyup=e=>{if(e.key==='ArrowDown'||e.code==='KeyS')setBrake(false)}
 document.onvisibilitychange=()=>{if(document.hidden){pauseBgm();if(ac&&ac.state==='running')ac.suspend().catch(()=>{});if(mode=='run')$('pause').click()}else if(!isMuted()&&ac&&ac.state==='suspended'){ac.resume().catch(()=>{})}}
