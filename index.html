@@ -510,10 +510,15 @@ article button.low{background:#fff0f2;color:#d6223a;border-color:rgba(214,34,58,
 <script>
 if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){let q=Array.isArray(r)?r:[r,r,r,r];q=[0,1,2,3].map(i=>Math.max(0,Math.min(q[i]||0,w/2,h/2)));this.moveTo(x+q[0],y);this.lineTo(x+w-q[1],y);this.quadraticCurveTo(x+w,y,x+w,y+q[1]);this.lineTo(x+w,y+h-q[2]);this.quadraticCurveTo(x+w,y+h,x+w-q[2],y+h);this.lineTo(x+q[3],y+h);this.quadraticCurveTo(x,y+h,x,y+h-q[3]);this.lineTo(x,y+q[0]);this.quadraticCurveTo(x,y,x+q[0],y);this.closePath();return this}}
 const $=id=>document.getElementById(id),ink='#231d39',gold='#ffcf28',mint='#12e2c0',cream='#fff8e2'
-let data={cash:0,total:0,best:0,motor:0,box:0,shield:0,cargo:0,level:0,bestDay:0,days:0,name:'',board:[],helmet:true,stamina:100,drinks:0,branchId:null,branchName:'',branchOwner:'',ownedBranchId:null,branchToken:''}
+let data={cash:0,total:0,best:0,motor:0,box:0,shield:0,magnet:0,cargo:0,level:0,bestDay:0,days:0,name:'',board:[],helmet:true,stamina:100,drinks:0,branchId:null,branchName:'',branchOwner:'',ownedBranchId:null,branchToken:''}
 try{Object.assign(data,JSON.parse(localStorage.riderV2))}catch{}
 for(let k of ['cash','total','best','motor','box','shield','cargo','level','bestDay','days'])if(!Number.isFinite(data[k])||data[k]<0)data[k]=0;
 for(let k of ['motor','box','shield','cargo'])data[k]=Math.min(4,Math.floor(data[k]));
+const magnetTiers=[
+ {cost:50000,range:'옆 차선까지'},
+ {cost:250000,range:'모든 차선'}
+]
+if(!Number.isInteger(data.magnet)||data.magnet<0||data.magnet>magnetTiers.length)data.magnet=0
 data.helmet=data.helmet!==false
 data.stamina=Number.isFinite(data.stamina)?Math.max(0,Math.min(100,Math.round(data.stamina))):100
 data.drinks=Number.isFinite(data.drinks)?Math.max(0,Math.min(5,Math.floor(data.drinks))):0
@@ -2797,6 +2802,22 @@ function shadeShop(add,body,focus,removed){
   btn.setAttribute('aria-pressed',s.id===item.id)
  }
 }
+function magnetShop(add,body,message){
+ const lv=data.magnet,next=magnetTiers[lv]
+ if(message)add('g-note',message)
+ add('g-stage','<strong>🧲 코인 자석</strong><small>도보부터 모든 탈것까지 · 구매 즉시 자동 장착</small>')
+ for(const [i,tier] of magnetTiers.entries()){
+  const status=i<lv?'보유':won(tier.cost)
+  add('g-row','<div>Lv.'+(i+1)+' · '+tier.range+'<small>코인 자동 수집 · 개당 1,000원</small></div><b>'+status+'</b>')
+ }
+ if(!next)return add('g-note','최고 등급 장착 중 · 모든 차선에서 코인을 모아요!')
+ const gap=next.cost-data.cash
+ add('primary',gap>0?won(gap)+' 부족':won(next.cost)+(lv?'에 강화':'에 구매'),body,()=>{
+  if(data.magnet!==lv||data.cash<next.cost)return
+  data.cash-=next.cost;data.magnet++;save();tone(990)
+  garage('store',null,'코인 자석 Lv.'+data.magnet+' 장착 완료','magnet')
+ },gap>0)
+}
 function garage(tab,focus,message='',category='rides'){
  show('shop')
  const tabs={owned:'내 차고',store:'상점',repair:'정비소',gear:'강화'}
@@ -2815,10 +2836,11 @@ function garage(tab,focus,message='',category='rides'){
  }
  if(tab==='store'){
   const categories=add('g-categories','')
-  for(const [key,label] of [['rides','탈것 · 충전'],['shades','🕶️ 꾸미기']]){
+  for(const [key,label] of [['rides','탈것 · 충전'],['shades','🕶️ 꾸미기'],['magnet','🧲 자석']]){
    const btn=add('',label,categories,()=>garage('store',undefined,'',key))
    btn.setAttribute('aria-pressed',category===key)
   }
+  if(category==='magnet')return magnetShop(add,body,message)
   if(category==='shades')return shadeShop(add,body,focus,message==='removed')
  }
  if(message)add('g-note',message)
@@ -2833,6 +2855,7 @@ function garage(tab,focus,message='',category='rides'){
     garage('gear',null,name+' Lv.'+(lv+1)+' 강화 완료')
    },!cost||data.cash<cost)
   }
+  add('g-row','<div>🧲 코인 자석 · Lv.'+data.magnet+'<small>'+(data.magnet?magnetTiers[data.magnet-1].range:'주변 코인 자동 수집')+'</small></div><b>상점 보기 ›</b>',body,()=>garage('store',null,'','magnet'))
   add('g-line','오토바이 전용')
   add('g-row','<div>📦 배달통<small>'+(data.level<4?'시티 100 구매 후 사용 가능':cargoNames[data.cargo])+'</small></div><b>상세 보기 ›</b>',body,()=>cargoShop())
   return
@@ -2947,6 +2970,18 @@ catPlan=[];for(let k=0;k<catCnt;k++)catPlan.push(10+k*catSlot+Math.random()*(cat
 weatherTimes=[];for(let w=12+Math.random()*6;w<totalSpan-10;w+=22+Math.random()*10){weatherTimes.push([w,Math.min(totalSpan-3,w+10+Math.random()*7),Math.random()<.5?1:2])}
 runLevel=selected;intro=motorbike(runLevel)?1.2:0;weather=rain=snow=tips=fares=chain=0;timer=roundTime;rows=[];count=pay=x=lane=dist=stun=combo=hits=notice=0;lastGoalLane=0;orders.length=goldCount=goldPay=coneHits=0;settled=false;rush=false;spawn(Math.max(20,contact+cruise()*1.25),0,true,contact+cruise()*.62);show('run');startBgm();rider();tone(550)
 if(trial)toast('PCX 시승 · '+(wearHelmet?'하이바 착용':'하이바 미착용 +500원/건'))}
+// Once caught, a coin follows the rider through lane changes until contact.
+function pullCoin(row,remaining){
+ if(!data.magnet||remaining>6)return
+ if(!row.pulled){
+  if(data.magnet===1&&Math.abs(row.l-x)>1.5)return
+  row.pulled=true
+  row.pullStart=Math.max(remaining,.01)
+  row.origin=row.l
+ }
+ const progress=1-Math.max(0,remaining)/row.pullStart
+ row.l=row.origin+(x-row.origin)*progress*progress
+}
 function spawn(z,l=Math.floor(Math.random()*3)-1,withCoin=false,coinZ=0){
 let other=[-1,0,1].filter(v=>v!=l);if(Math.random()<.5)other.reverse();
 let p=clamp(shiftElapsed()/50,0,1)
@@ -3295,7 +3330,9 @@ cats=cats.filter(c=>!c.gone)
 foes=foes.map((v,i)=>v+dt*speed*1.83*(.866+i*.053+.035*Math.cos(t+i)))
 rank=1+foes.filter(v=>v>travel).length
 for(let r of rows){
-let before=r.z-contact;r.z-=d;if(!r.done&&r.z<=contact){r.done=true;
+let before=r.z-contact;r.z-=d
+if(r.type==='coin'&&!r.done)pullCoin(r,r.z-contact)
+if(!r.done&&r.z<=contact){r.done=true;
 if(r.type==='signal'){
  passedSignal=r;braking=false
  if(r.green){
@@ -3329,7 +3366,7 @@ if(r.type==='pit'){
 }
 if(Math.abs(r.l-x)<(r.type==="cone"?.37:r.type==="coin"?.78:.52)){
 if(r.type=='cone'){drift=jumping=0;coneHits++;stun=(1.2-data.shield*.2)/(perks[runLevel]?.recovery??1);combo=0;drainStamina(6);if(settled)return;if(!orders.length){tone(175);toast("쿵! 빈 가방 · 체력 −"+staminaCost(6)+"%",true);continue}hits++;orders.pop();pay-=loss;tone(120,.3);if(pay<=0){finish(true,'bankrupt');return}toast('오배달!! 음식 1개 파손\n음식값 변상 −24,000원 · 체력 −'+staminaCost(6)+'%'+(orders.length?' · 남은 '+orders.length+'개':''),true)}
-else if(r.type=='coin'){pay+=1000;tips+=1000;tone(1050);toast('🪙 코인 +1,000원')}
+else if(r.type=='coin'){pay+=1000;tips+=1000;tone(1050);toast(r.pulled?'🧲 코인 +1,000원':'🪙 코인 +1,000원')}
 else if(!isDropNow()){orders.push(r.gold)
 if(r.gold){tone(880);setTimeout(()=>tone(1320),90);setTimeout(()=>tone(1760),180)}
 else tone(740+Math.min(orders.length-1,4)*70)
