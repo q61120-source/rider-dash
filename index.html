@@ -699,7 +699,24 @@ let selected=owns(chosenByURL)?chosenByURL:bestRide(),runLevel=0,hits=0,settled=
 const won=n=>n.toLocaleString('ko-KR')+'원';
 const man=n=>(n/10000).toLocaleString('ko-KR')+'만 원';
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))
-function sortBoard(){data.board.sort((a,b)=>(b.pay-a.pay)||(b.count-a.count)||(b.id-a.id));if(data.board.length>50)data.board.length=50}
+const rankName=r=>(r.name||'').trim().normalize('NFC')||'익명 기사'
+// Rows arrive in rank order. Keep the first (best) run across all pages.
+function dailyLeaders(rows,best=new Map()){
+ for(const row of rows){
+  const name=rankName(row)
+  if(!best.has(name))best.set(name,row)
+  if(best.size===50)break
+ }
+ return best
+}
+function sortBoard(){
+ data.board.sort((a,b)=>(b.pay-a.pay)||(b.count-a.count)||(b.id-a.id))
+ if(data.board.length<=50)return
+ const today=todayKST()
+ const daily=dailyLeaders(data.board.filter(r=>r.play_date===today))
+ // Preserve the existing run history as well as today's distinct leaders.
+ data.board=data.board.filter((r,i)=>i<50||daily.get(rankName(r))===r)
+}
 function save(){try{localStorage.riderV2=JSON.stringify(data)}catch{}}
 let c,W,H,F,Y,scale,ratio,mode='home',t=0,dist=0,lane=0,x=0,rows=[],timer,count,pay,stun,combo,notice=0,quiet=false,ringerMuted=false,ac
 const isMuted=()=>quiet||ringerMuted
@@ -2550,13 +2567,19 @@ async function apiBoard(method='GET',payload=null,scope='today'){
  const headers={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}
  try{
   const fetchTop=async sc=>{
-   let q='?select=id,name,pay,count,ride,day,play_date&order=pay.desc,count.desc,created_at.desc&limit=50'
-   if(sc==='today')q+='&play_date=eq.'+encodeURIComponent(todayKST())
-   else if(sc==='month'){let mr=monthRangeKST();q+='&play_date=gte.'+encodeURIComponent(mr.start)+'&play_date=lt.'+encodeURIComponent(mr.next)}
-   const r=await fetch(SB_URL+q,{headers,signal:ctrl.signal})
-   if(!r.ok)return null
-   const rows=await r.json().catch(()=>null)
-   return Array.isArray(rows)?rows:null
+   const daily=sc==='today',limit=daily?100:50,best=new Map()
+   let q='?select=id,name,pay,count,ride,day,play_date&order=pay.desc,count.desc,created_at.desc'
+   if(daily)q+=',id.desc&play_date=eq.'+encodeURIComponent(todayKST())
+   else{let mr=monthRangeKST();q+='&play_date=gte.'+encodeURIComponent(mr.start)+'&play_date=lt.'+encodeURIComponent(mr.next)}
+   for(let offset=0;;offset+=limit){
+    const r=await fetch(SB_URL+q+'&limit='+limit+'&offset='+offset,{headers,signal:ctrl.signal})
+    if(!r.ok)return null
+    const rows=await r.json().catch(()=>null)
+    if(!Array.isArray(rows))return null
+    if(!daily)return rows
+    dailyLeaders(rows,best)
+    if(best.size===50||rows.length<limit)return [...best.values()]
+   }
   }
   if(method==='POST'&&payload){
    const res=await fetch(SB_URL,{
@@ -2577,9 +2600,9 @@ async function apiBoard(method='GET',payload=null,scope='today'){
 }
 function localBoardRows(scope){
  sortBoard()
- if(scope==='today'){let td=todayKST();return data.board.filter(r=>r.play_date===td)}
+ if(scope==='today'){let td=todayKST();return [...dailyLeaders(data.board.filter(r=>r.play_date===td)).values()]}
  let pf=monthRangeKST().prefix
- return data.board.filter(r=>r.play_date&&r.play_date.startsWith(pf))
+ return data.board.slice(0,50).filter(r=>r.play_date&&r.play_date.startsWith(pf))
 }
 function leaderboard(entry=null,fromRun=false,remoteRows=null,source=null,scope=boardScope){
  if(showBike)previewRide(false)
@@ -2590,25 +2613,27 @@ function leaderboard(entry=null,fromRun=false,remoteRows=null,source=null,scope=
  const drawBoard=(list,src,loading=false)=>{
   if(reqId!==boardReqId||mode!==targetMode)return
   let body='<div class="board-tabs"><button id="tabToday" aria-pressed="'+(boardScope==='today')+'">오늘 랭킹</button><button id="tabMonth" aria-pressed="'+(boardScope==='month')+'">월간 랭킹 ('+mr.label+')</button></div>'
+  const daily=boardScope==='today'
+  const rankIdx=entry?list.findIndex(r=>daily?rankName(r)===rankName(entry):String(r.id)===String(entry.id)):-1
+  const earlierBest=rankIdx>=0&&String(list[rankIdx].id)!==String(entry.id)
   if(fromRun&&entry){
-   let rankIdx=list.findIndex(r=>String(r.id)===String(entry.id))
-   let rankText=loading?'순위 계산 중...':rankIdx>=0?(rankIdx===0?'🎉 1위 달성!':'이번 기록 '+(rankIdx+1)+'위'):'순위권 밖 (상위 50위)'
+   let rankText=loading?'순위 계산 중...':rankIdx<0?'순위권 밖 (상위 50위)':earlierBest?'오늘 최고 기록 '+(rankIdx+1)+'위 · '+won(list[rankIdx].pay):rankIdx===0?'🎉 1위 달성!':'이번 기록 '+(rankIdx+1)+'위'
    body+='<div class="board-banner"><strong>'+rankText+'</strong><small>'+esc(entry.name)+' · 일급 '+won(entry.pay)+(entry.count?' · '+entry.count+'건':'')+'</small></div>'
   }else{
    body+=riderNameBar()
   }
   let srcLabel=loading?'🔄 전체 유저 순위 불러오는 중...':src==='global'?'🌐 전체 유저 실시간 '+(boardScope==='today'?'오늘':'월간')+' 랭킹':'📱 오프라인 · 이 기기 기록'
-  body+='<div class="board-source">'+srcLabel+'</div>'
+  body+='<div class="board-source">'+srcLabel+(daily?' · 닉네임별 최고 일급':'')+'</div>'
   if(loading&&!list.length){
    body+='<div class="board-empty">순위표를 불러오고 있어요...</div>'
   }else if(!list.length){
    body+='<div class="board-empty">'+(boardScope==='today'?'오늘 등록된 일급 기록이 아직 없어요.':mr.label+'에 등록된 일급 기록이 아직 없어요.')+'<br>배달을 완료하면 랭킹에 올라가요!</div>'
   }else{
    body+='<div class="board" id="boardList">'+list.map((r,i)=>{
-    let isMe=entry&&String(r.id)===String(entry.id)
+    let isMe=i===rankIdx
     let medal=i<3?['🥇','🥈','🥉'][i]:String(i+1)
     let meta=[r.ride,r.count+'건',r.day?r.day+'일차':'',shortDate(r)].filter(Boolean).join(' · ')
-    return '<div class="board-row'+(isMe?' me':'')+'"'+(isMe?' id="myRankRow"':'')+'><span class="board-rank">'+medal+'</span><div class="board-info"><div class="board-name"><span>'+esc(r.name)+'</span>'+(isMe?'<span class="board-tag">방금</span>':'')+'</div><div class="board-meta">'+esc(meta)+'</div></div><span class="board-pay'+(r.pay<0?' debit':'')+'">'+won(r.pay)+'</span></div>'
+    return '<div class="board-row'+(isMe?' me':'')+'"'+(isMe?' id="myRankRow"':'')+'><span class="board-rank">'+medal+'</span><div class="board-info"><div class="board-name"><span>'+esc(r.name)+'</span>'+(isMe?'<span class="board-tag">' + (earlierBest?'오늘 최고':'방금') + '</span>':'')+'</div><div class="board-meta">'+esc(meta)+'</div></div><span class="board-pay'+(r.pay<0?' debit':'')+'">'+won(r.pay)+'</span></div>'
    }).join('')+'</div>'
   }
   let buttons
